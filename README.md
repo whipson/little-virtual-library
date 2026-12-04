@@ -4,6 +4,12 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.6
+
+- Each book can be a hardcover (rounded corners, visible boards) or a softcover (square corners, pages flush with the cover); choose in the book details
+- Books start as softcovers
+- More variety: new colour palettes, spine designs, cover patterns, ornaments and fonts (existing books are restyled)
+
 ## v0.0.5
 
 - Titles in the book details no longer break in the middle of a word; the type shrinks to fit instead

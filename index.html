@@ -6,7 +6,7 @@
 <title>Virtual Library</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Archivo+Black&family=Bebas+Neue&family=Cinzel:wght@700&family=Cormorant+Garamond:wght@700&family=DM+Serif+Display&family=Familjen+Grotesk:wght@400;500;600&family=Instrument+Serif&family=Josefin+Sans:wght@600&family=Libre+Baskerville:wght@700&family=Lora:wght@600&family=Oswald:wght@500&family=Playfair+Display:wght@700&family=Space+Mono:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Archivo+Black&family=Bebas+Neue&family=Cinzel:wght@700&family=Cormorant+Garamond:wght@700&family=DM+Serif+Display&family=Familjen+Grotesk:wght@400;500;600&family=Instrument+Serif&family=Josefin+Sans:wght@600&family=Libre+Baskerville:wght@700&family=Lora:wght@600&family=Oswald:wght@500&family=Playfair+Display:wght@700&family=Italiana&family=Marcellus&family=Righteous&family=Rozha+One&family=Space+Mono:wght@700&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 /* Plan: night library. Slate-teal wall, pale ash shelves, lamp-gold accent.
    Layout: sticky bar, a frieze of arched windows that drifts slower than the wall, a bookcase wall that scrolls sideways, a floor. */
@@ -73,10 +73,21 @@ button:disabled:hover{background:#1b2e32}
 .book span{text-orientation:sideways}
 .book:hover{transform:translateY(calc(-4px*var(--S)))}
 .book.pulled{transform:translateY(calc(-10px*var(--S)));box-shadow:0 0 0 2px var(--lamp);z-index:3}
-.book::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(255,255,255,.12) 14%,rgba(255,255,255,0) 48%,rgba(0,0,0,.24))}
+.book::after{content:"";position:absolute;inset:0;pointer-events:none}
 .book.selected{transform:translateY(calc(-7px*var(--S)))}
-.book.selected::after{box-shadow:inset 0 0 0 2px var(--lamp);background-color:rgba(255,207,122,.25)}
+.book.selected::after{box-shadow:inset 0 0 0 2px var(--lamp),inset 0 0 0 100px rgba(255,207,122,.25)}
 .book.dragging{display:none}
+/* hardcover: rounded corners, and a groove each side where the boards hinge on the spine */
+.book.hard{border-radius:calc(8px*var(--S)) calc(8px*var(--S)) calc(4px*var(--S)) calc(4px*var(--S))}
+.book.hard::after{border-radius:inherit;background:
+  linear-gradient(90deg,transparent calc(2px*var(--S)),rgba(0,0,0,.45) calc(2px*var(--S)) calc(3.2px*var(--S)),rgba(255,255,255,.3) calc(3.2px*var(--S)) calc(4.2px*var(--S)),transparent calc(4.2px*var(--S)) calc(100% - 4.2px*var(--S)),rgba(0,0,0,.45) calc(100% - 4.2px*var(--S)) calc(100% - 3px*var(--S)),rgba(255,255,255,.22) calc(100% - 3px*var(--S)) calc(100% - 2px*var(--S)),transparent calc(100% - 2px*var(--S))),
+  linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0) calc(6px*var(--S)),rgba(0,0,0,0) calc(100% - 4px*var(--S)),rgba(0,0,0,.3)),
+  linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.16) 30%,rgba(255,255,255,0) 58%,rgba(0,0,0,.34))}
+/* softcover: square corners, a flat spine and a crisp fold at each edge */
+.book.soft{border-radius:0}
+.book.soft::after{background:
+  linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,transparent 1px calc(100% - 1px),rgba(0,0,0,.4) calc(100% - 1px)),
+  linear-gradient(90deg,rgba(0,0,0,.14),rgba(255,255,255,0) 12%,rgba(255,255,255,0) 88%,rgba(0,0,0,.14))}
 .ghost .badge{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);min-width:24px;padding:3px 6px;border-radius:12px;background:var(--lamp);color:#2a1d05;font:600 12px/1.3 var(--ui);text-align:center}
 .gap{flex:none;border:1.5px dashed var(--lamp);border-bottom:0;border-radius:2px 2px 0 0;background:rgba(255,207,122,.1)}
 .book.ghost{position:fixed;z-index:60;pointer-events:none;transform:rotate(-2deg);box-shadow:0 16px 28px rgba(0,0,0,.55);transition:none;cursor:grabbing}
@@ -102,10 +113,26 @@ button:disabled:hover{background:#1b2e32}
 @keyframes rise{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
 #detail .x,#editor .x{position:absolute;top:8px;right:8px;padding:3px 8px}
 .cover-wrap{display:flex;gap:14px}
-.cover{width:132px;aspect-ratio:2/3;flex:none;position:relative;overflow:hidden;border-radius:2px 5px 5px 2px;box-shadow:0 10px 22px rgba(0,0,0,.5),inset 4px 0 0 rgba(0,0,0,.2)}
+.vol{width:132px;height:198px;flex:none;position:relative}
+.cover{position:absolute;left:0;top:0;overflow:hidden}
+.vol .board,.vol .leaves{position:absolute}
+.vol .leaves{background:repeating-linear-gradient(90deg,#efe8d6 0 1px,#c9bfa6 1px 2px)}
+/* hardcover: boards stand proud of the page block */
+.vol.hard .cover{width:124px;height:198px;border-radius:3px 7px 7px 3px;box-shadow:2px 0 3px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.14),inset -2px -2px 0 rgba(0,0,0,.25)}
+.vol.hard .cover::after{content:"";position:absolute;left:8px;top:0;bottom:0;width:3px;background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(255,255,255,.25))}
+.vol.hard .board{left:8px;right:0;top:0;bottom:0;border-radius:3px 7px 7px 3px;filter:brightness(.7);box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.vol.hard .leaves{left:100px;right:3px;top:4px;bottom:4px}
+/* softcover: cover and pages are trimmed flush, with square corners */
+.vol.soft .cover{width:124px;height:198px;box-shadow:inset 3px 0 0 rgba(0,0,0,.16),1px 0 0 rgba(0,0,0,.35)}
+.vol.soft .board{left:131px;width:1px;top:0;bottom:0;filter:brightness(.8)}
+.vol.soft .leaves{left:124px;width:7px;top:0;bottom:0;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.format{margin:0 0 10px;display:flex;align-items:center;gap:6px;font-size:13px}
+.format span{color:var(--muted);margin-right:6px}
+.format button[aria-pressed="true"]{background:var(--lamp);color:#2a1d05;border-color:var(--lamp)}
 .cover svg{position:absolute;inset:0;width:100%;height:100%}
 .cover .ct{position:absolute;left:0;right:0;top:14%;padding:0 11%;text-align:center;line-height:1.05}
-.cover .ca{position:absolute;left:0;right:0;bottom:6%;padding:0 8%;text-align:center;font:600 8px/1.2 var(--ui);letter-spacing:.16em;text-transform:uppercase}
+.cover .ca{position:absolute;left:0;right:0;bottom:6%;padding:0 4%;text-align:center;font:600 8px/1.2 var(--ui);letter-spacing:.12em;text-transform:uppercase}
+.cover .ca span{padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .info{flex:1;min-width:0;padding-right:20px}
 .info h2{font:400 24px/1.05 var(--display);margin:0 0 6px}
 .info .au{margin:0 0 8px;color:var(--muted);font-size:14px}
@@ -270,7 +297,12 @@ var PALSETS={
  'Fantasy':[['#3a1f4a','#f3e3b0','#c99a3b'],['#1f3d2b','#f1e6bf','#b5762f'],['#5a1e2b','#f4e2c2','#d7b25a'],['#233a5e','#f4ecd6','#c9a24d'],['#40302a','#f0e0bf','#9fc0a0']],
  'History':[['#5b4636','#f1e6d0','#c4a15a'],['#35432f','#ece3cc','#b88a44'],['#6a2c2c','#efe1c6','#c9a96a'],['#2e3a4a','#e9e2cf','#b9893d'],['#8a7a5a','#1f1a12','#f0e7d0']],
  'Science':[['#f4f1ea','#1c2a39','#e4572e'],['#0e6e6e','#f6f1e1','#f2c14e'],['#fdf3d0','#222222','#2e86ab'],['#233d4d','#fe7f2d','#fcca46'],['#e9ecef','#1b263b','#c1121f']],
- 'Memoir':[['#e8c9b5','#3b2a25','#7a3b2e'],['#d9d2b8','#2f3b2a','#a65e2e'],['#c7d3d0','#27393a','#b4543a'],['#f0d98c','#3a2c1a','#9a3b26'],['#b9c2d9','#22304a','#c55a3b']]
+ 'Memoir':[['#e8c9b5','#3b2a25','#7a3b2e'],['#d9d2b8','#2f3b2a','#a65e2e'],['#c7d3d0','#27393a','#b4543a'],['#f0d98c','#3a2c1a','#9a3b26'],['#b9c2d9','#22304a','#c55a3b']],
+ 'Jewel':[['#0f5c4a','#f3ead2','#d8ab4c'],['#27348b','#f1eede','#e3b23c'],['#6d1f5c','#f7e6ee','#e0a458'],['#8f1438','#f8e9e0','#e9b872'],['#045a78','#eefaf8','#f28f3b']],
+ 'Bright':[['#d7263d','#fff6e9','#ffd23f'],['#f4b400','#23180a','#c1272d'],['#1565c0','#f5f9ff','#ffca3a'],['#2e8b57','#fbfff4','#ffdd57'],['#ff7a59','#2a1410','#fff1d6'],['#7b4fc9','#fbf7ff','#ffd166']],
+ 'Pastel':[['#f4c6cf','#43202a','#a8455c'],['#bfe3d0','#1d3b30','#3d8168'],['#cfe0f5','#1e2d4a','#5273b0'],['#e3d4f1','#33224a','#7d5ba6'],['#fbe7b2','#47350f','#c0812b']],
+ 'Earth':[['#a4542f','#fbeedd','#f0c987'],['#6b7a45','#f7f2dc','#e0a84e'],['#c8923f','#23180b','#5d2e1a'],['#7f6a55','#f8efe2','#e5b181'],['#3f5b5a','#eef1e6','#d68c5b']],
+ 'Neutral':[['#f7f5f0','#161616','#b0302a'],['#101010','#f5f2ea','#c9a227'],['#8d949a','#14181b','#f4f1ea'],['#3d4145','#eceae4','#8fc1b5'],['#d8d3c8','#26231e','#365f7d']]
 };
 /* f = average character width as a fraction of font size; up = set in capitals */
 var FONTS=[
@@ -278,7 +310,8 @@ var FONTS=[
  {name:"'Oswald'",w:500,f:.46,up:1},{name:"'Abril Fatface'",w:400,f:.55},{name:"'Libre Baskerville'",w:700,f:.58},
  {name:"'DM Serif Display'",w:400,f:.50},{name:"'Special Elite'",w:400,f:.60},{name:"'Space Mono'",w:700,f:.62},
  {name:"'Alfa Slab One'",w:400,f:.64},{name:"'Josefin Sans'",w:600,f:.50,up:1},{name:"'Cinzel'",w:700,f:.62,up:1},
- {name:"'Archivo Black'",w:400,f:.66},{name:"'Lora'",w:600,f:.52}
+ {name:"'Archivo Black'",w:400,f:.66},{name:"'Lora'",w:600,f:.52},
+ {name:"'Italiana'",w:400,f:.48},{name:"'Marcellus'",w:400,f:.54},{name:"'Righteous'",w:400,f:.58},{name:"'Rozha One'",w:400,f:.54}
 ];
 
 /* ---------- library data (from the CSV export) ---------- */
@@ -333,7 +366,7 @@ function stars(n){
 }
 
 /* ---------- state ---------- */
-var state={cases:[],cart:[],variants:{}};
+var state={cases:[],cart:[],variants:{},formats:{}};
 var undoStack=[], pulled=null, lastStatus='';
 var S=1;
 function $(id){return document.getElementById(id);}
@@ -397,7 +430,7 @@ function copyPlaces(){return JSON.parse(JSON.stringify({cases:state.cases,cart:s
 function snapshot(){undoStack.push(copyPlaces());if(undoStack.length>30)undoStack.shift();$('undo').disabled=false;}
 function layoutData(){
   var keys={};BOOKS.forEach(function(b){keys[b.id]=b.key;});
-  return {cases:state.cases,cart:state.cart,variants:state.variants,keys:keys};
+  return {cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,keys:keys};
 }
 function say(t){$('msg').textContent=t;}
 function save(){if(!BOOKS.length)return;try{localStorage.setItem(STORE,JSON.stringify(layoutData()));}catch(e){say('Could not save the layout in this browser.');}}
@@ -423,12 +456,13 @@ function fromLongShelves(rows){
 /* Fit a saved layout to the current book list: keep what still exists, send the rest to the cart. */
 function restore(saved){
   undoStack=[];$('undo').disabled=true;
-  state.cases=[];state.cart=[];state.variants={};
+  state.cases=[];state.cart=[];state.variants={};state.formats={};
   if(!saved){arrange(BOOKS.slice().sort(byAuthor));return;}
   var byKey={};BOOKS.forEach(function(b){byKey[b.key]=b.id;});
   function now(old){return byId[old]?old:byKey[(saved.keys||{})[old]];}
   var placed={},cart=[];
   Object.keys(saved.variants||{}).forEach(function(old){var id=now(old);if(id)state.variants[id]=saved.variants[old];});
+  Object.keys(saved.formats||{}).forEach(function(old){var id=now(old);if(id)state.formats[id]=saved.formats[old];});
   function keep(old){var id=now(old);if(!id||placed[id])return null;placed[id]=1;return id;}
   var source=saved.cases||fromLongShelves(saved.shelves.map(function(row){
     return row.map(function(old){var id=now(old);return id?{id:old,w:byId[id].w}:null;}).filter(Boolean);
@@ -471,9 +505,9 @@ function readable(hex){var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=
 function look(b){
   var r=rng(hash(b.key+':'+(state.variants[b.id]||0)));
   var pal=pick(PAL,r), font=pick(FONTS,r);
-  var names=['classic','banded','split','ornate','minimal'];
+  var names=['classic','banded','split','ornate','minimal','label','raised','stripes','edge','capped','diamond'];
   if(b.w>=40&&b.spine.length<=24)names.push('stack','stack');
-  var layout=pick(names,r), mark=Math.floor(r()*5), invert=r()<.16, pat=Math.floor(r()*4);
+  var layout=pick(names,r), mark=Math.floor(r()*7), invert=r()<.16, pat=Math.floor(r()*10);
   var bg=pal[0],fg=pal[1],ac=pal[2];
   if(invert){var t=bg;bg=fg;fg=t;}
   return {bg:bg,fg:fg,ac:ac,font:font,layout:layout,mark:mark,pat:pat};
@@ -503,14 +537,18 @@ function markCss(type,color,u){
     case 1:return 'background:'+color+';clip-path:polygon(50% 0,100% 100%,0 100%)';
     case 2:return 'background:'+color;
     case 3:return 'background:'+color+';clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)';
+    case 5:return 'background:'+color+';clip-path:polygon(50% 0,63% 36%,100% 38%,71% 61%,81% 98%,50% 77%,19% 98%,29% 61%,0 38%,37% 36%)';
+    case 6:return 'background:'+color+';clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)';
     default:return 'border:'+Math.max(1.5,2*u)+'px solid '+color+';border-radius:50%';
   }
 }
 
+/* softcover unless the book has been marked as a hardcover */
+function formatOf(b){return state.formats[b.id]==='hard'?'hard':'soft';}
 function buildSpine(b){
   var L=look(b),u=S,w=b.w*u,h=b.h*u,font=L.font;
   var el=document.createElement('div');
-  el.className='book';
+  el.className='book '+formatOf(b);
   el.dataset.id=b.id;el.tabIndex=0;el.setAttribute('role','button');
   el.setAttribute('aria-label',b.title+', '+b.author);
   el.title=b.title+' by '+b.author;
@@ -558,6 +596,47 @@ function buildSpine(b){
       vtext(.14*h,.58*h,T,w*.66);
       vtext(.76*h,.2*h,A,w*.4,{noWrap:1,op:.8});
     },
+    label:function(){
+      add('left:'+(w*.08)+'px;right:'+(w*.08)+'px;top:'+(.1*h)+'px;height:'+(.56*h)+'px;background:'+L.fg+';box-shadow:0 0 0 '+u+'px '+L.ac);
+      vtext(.12*h,.52*h,T,w*.55,{wf:.7,color:L.bg});
+      vtext(.73*h,.22*h,A,w*.4,{noWrap:1});
+    },
+    raised:function(){
+      [.07,.22,.7,.85].forEach(function(y){
+        add('left:0;right:0;top:'+(y*h)+'px;height:'+(5*u)+'px;background:linear-gradient(rgba(255,255,255,.35),rgba(0,0,0,.4)),'+L.bg);
+        add('left:0;right:0;top:'+(y*h+7*u)+'px;height:'+u+'px;background:'+L.ac);
+      });
+      vtext(.27*h,.41*h,T,w*.58);
+      vtext(.74*h,.1*h,A,w*.34,{noWrap:1,op:.85});
+    },
+    stripes:function(){
+      [0,1,2].forEach(function(i){
+        add('left:0;right:0;top:'+(.05*h+i*5*u)+'px;height:'+(2.5*u)+'px;background:'+L.ac);
+        add('left:0;right:0;bottom:'+(.04*h+i*5*u)+'px;height:'+(2.5*u)+'px;background:'+L.ac);
+      });
+      vtext(.17*h,.5*h,T,w*.64);
+      vtext(.69*h,.17*h,A,w*.4,{noWrap:1,op:.85});
+    },
+    edge:function(){
+      add('left:0;top:0;bottom:0;width:'+(w*.18)+'px;background:'+L.ac);
+      var inner='left:'+(w*.18)+'px;width:'+(w*.82)+'px;';
+      vtext(.07*h,.62*h,T,w*.55,{wf:.65}); el.lastChild.style.cssText+=';'+inner;
+      vtext(.73*h,.22*h,A,w*.36,{noWrap:1,wf:.65,op:.85}); el.lastChild.style.cssText+=';'+inner;
+    },
+    capped:function(){
+      add('left:0;right:0;top:0;height:'+(.08*h)+'px;background:'+L.ac);
+      add('left:0;right:0;bottom:0;height:'+(.26*h)+'px;background:'+L.ac);
+      vtext(.12*h,.58*h,T,w*.64);
+      vtext(.76*h,.22*h,A,w*.42,{noWrap:1,color:readable(L.ac)});
+    },
+    diamond:function(){
+      var d=Math.min(w*.8,24*u);
+      add('left:'+((w-d)/2)+'px;top:'+(.14*h-d/2)+'px;width:'+d+'px;height:'+d+'px;background:'+L.ac+';clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)');
+      mark(.14*h-d*.18,d*.36,readable(L.ac));
+      vtext(.24*h,.5*h,T,w*.62);
+      add('left:'+(w*.2)+'px;right:'+(w*.2)+'px;top:'+(.76*h)+'px;height:'+u+'px;background:'+L.ac);
+      vtext(.78*h,.19*h,A,w*.38,{noWrap:1,op:.85});
+    },
     stack:function(){
       var words=(font.up?T.toUpperCase():T).split(' '),longest=Math.max.apply(null,words.map(function(x){return x.length;}));
       var f=font.f*(font.up?1.12:1);
@@ -578,11 +657,17 @@ function coverHTML(b){
   if(L.pat===0){for(i=0;i<6;i++)art+='<circle cx="100" cy="195" r="'+(22+i*17)+'" fill="none" stroke="'+ac+'" stroke-width="'+(i%2?1:3)+'" opacity="'+(.95-i*.1)+'"/>';}
   else if(L.pat===1){for(i=0;i<7;i++){var wd=40+r()*120;art+='<rect x="'+(i%2?200-wd:0)+'" y="'+(172+i*16)+'" width="'+wd+'" height="9" fill="'+ac+'" opacity="'+(.5+r()*.5)+'"/>';}}
   else if(L.pat===2){for(i=-4;i<16;i++)art+='<line x1="'+(i*16)+'" y1="300" x2="'+(i*16+110)+'" y2="170" stroke="'+ac+'" stroke-width="2" opacity=".6"/>';}
+  else if(L.pat===4){for(i=0;i<13;i++){var an=Math.PI*(i+.5)/13;art+='<line x1="100" y1="262" x2="'+(100-Math.cos(an)*95)+'" y2="'+(262-Math.sin(an)*85)+'" stroke="'+ac+'" stroke-width="3" opacity=".75"/>';}art+='<circle cx="100" cy="262" r="26" fill="'+ac+'"/>';}
+  else if(L.pat===5){for(i=0;i<40;i++)art+='<circle cx="'+(30+(i%8)*20)+'" cy="'+(185+Math.floor(i/8)*18)+'" r="'+(2+r()*5)+'" fill="'+ac+'"/>';}
+  else if(L.pat===6){for(i=0;i<6;i++){var y=182+i*18;art+='<path d="M0 '+y+' q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="'+ac+'" stroke-width="3" opacity="'+(.95-i*.1)+'"/>';}}
+  else if(L.pat===7){art+='<rect x="12" y="12" width="176" height="276" fill="none" stroke="'+ac+'" stroke-width="3"/><rect x="19" y="19" width="162" height="262" fill="none" stroke="'+ac+'" stroke-width="1"/><polygon points="100,185 118,215 100,245 82,215" fill="'+ac+'"/>';}
+  else if(L.pat===8){for(i=0;i<4;i++){var rr=62-i*15;art+='<path d="M'+(100-rr)+' 248 V'+(218-(3-i)*3)+' a'+rr+' '+rr+' 0 0 1 '+(rr*2)+' 0 V248" fill="none" stroke="'+ac+'" stroke-width="5" opacity="'+(1-i*.18)+'"/>';}}
+  else if(L.pat===9){for(i=0;i<24;i++)if(r()<.7)art+='<rect x="'+(40+(i%6)*20)+'" y="'+(180+Math.floor(i/6)*20)+'" width="18" height="18" fill="'+ac+'" opacity="'+(.4+r()*.6)+'"/>';}
   else{for(i=0;i<5;i++)art+='<polygon points="'+(i*40)+',300 '+(i*40+20)+','+(200+r()*60)+' '+(i*40+40)+',300" fill="'+ac+'" opacity="'+(.5+r()*.5)+'"/>';}
   var f=L.font,t=f.up?b.spine.toUpperCase():b.spine,fs=Math.max(11,Math.min(22,22-Math.max(0,b.spine.length-16)*.5));
-  return '<div class="cover" style="background:'+L.bg+';color:'+L.fg+'"><svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">'+art+'</svg>'+
+  return '<div class="vol '+formatOf(b)+'"><div class="board" style="background:'+L.bg+'"></div><div class="leaves"></div><div class="cover" style="background:'+L.bg+';color:'+L.fg+'"><svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">'+art+'</svg>'+
     '<div class="ct" style="font-family:'+f.name+';font-weight:'+f.w+';font-size:'+fs+'px">'+esc(t)+'</div>'+
-    '<div class="ca">'+esc(b.author)+'</div></div>';
+    '<div class="ca"><span style="background:'+L.bg+'">'+esc(b.author)+'</span></div></div></div>';
 }
 
 /* ---------- rendering ---------- */
@@ -991,6 +1076,9 @@ function fillDetail(){
    stars(b.rating)+'</div></div>'+
    '<dl><dt>Pages</dt><dd>'+(b.pages||'Unknown')+'</dd><dt>Published</dt><dd>'+year(b.pub)+'</dd>'+
    '<dt>Read</dt><dd>'+esc(b.read||'Unknown')+'</dd><dt>Shelved</dt><dd>'+(on?esc(caseName(at.c))+', shelf '+(at.r+1)+', position '+(at.p+1)+' of '+n:'In the unshelved cart')+'</dd></dl>'+
+   '<div class="format" role="group" aria-label="Format"><span>Format</span>'+[['hard','Hardcover'],['soft','Softcover']].map(function(f){
+     return '<button data-act="'+f[0]+'" aria-pressed="'+(formatOf(b)===f[0])+'">'+f[1]+'</button>';
+   }).join('')+'</div>'+
    '<div class="acts">'+(on?
    '<button data-act="left"'+(at.p===0?' disabled':'')+'>← Left</button><button data-act="right"'+(at.p===n-1?' disabled':'')+'>Right →</button>'+
    '<button data-act="up"'+(at.r===0?' disabled':'')+'>Shelf ↑</button><button data-act="down"'+(at.r===rows.length-1?' disabled':'')+'>Shelf ↓</button>':
@@ -1017,6 +1105,8 @@ detail.addEventListener('click',function(e){
     state.cases.some(function(c,ci){return c.shelves.some(function(r,ri){if(hasRoom(ci,ri,id)){spot={c:ci,r:ri};return true;}return false;});});
     if(!spot)lastStatus='No shelf has room. Add a bookcase.';
     else{snapshot();takeOut(id);state.cases[spot.c].shelves[spot.r].push(id);}
+  }else if(act==='hard'||act==='soft'){
+    state.formats[id]=act;
   }else if(act==='look'){
     state.variants[id]=(state.variants[id]||0)+1;
   }
