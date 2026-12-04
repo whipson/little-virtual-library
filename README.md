@@ -4,6 +4,12 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.3
+
+- Separate bookcases in place of three long shelves, each with its own width, shelf count, finish and name plate
+- Add, reorder, remove and lock bookcases; arranging flows books across the unlocked ones
+- A v0.0.2 layout is carried over into standard bookcases
+
 ## v0.0.2
 
 - CSV import from a refined Goodreads export, replacing the generated sample books
@@ -18,6 +24,7 @@ Open `index.html` and choose **Import CSV**. Required columns: `Title`, `Spine T
 
 - `Spine Title` goes on spines and covers; `Title` shows in the book details.
 - Half-star ratings are supported, negative years show as BCE, and a blank page count gets the median width.
+- Click a name plate to style, resize, lock, move or remove that bookcase.
 - The first import shelves everything by author. Later imports keep your arrangement and put new books in the cart.
 - The books and layout are stored only in this browser. Don't commit your CSV.
 
