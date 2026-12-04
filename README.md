@@ -4,6 +4,10 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.5
+
+- Titles in the book details no longer break in the middle of a word; the type shrinks to fit instead
+
 ## v0.0.4
 
 - Bookcase style is split into material, finish and ornamentation
