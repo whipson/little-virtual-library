@@ -4,6 +4,11 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.9
+
+- Each book's design is split into parts you can change in the book details: font and palette (shared by spine and cover), then typesetting and motif for the spine and for the cover
+- Pick a part from its list or shuffle it alone; New look still redeals everything
+
 ## v0.0.8
 
 - A contemporary family of book designs alongside the classic one: flat colour, large soft shapes, gradients, bold modern type and left-set covers
