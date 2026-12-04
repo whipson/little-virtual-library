@@ -55,9 +55,12 @@ button:disabled:hover{background:#1b2e32}
 .book:hover{transform:translateY(calc(-4px*var(--S)))}
 .book.pulled{transform:translateY(calc(-10px*var(--S)));box-shadow:0 0 0 2px var(--lamp);z-index:3}
 .book::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(255,255,255,.12) 14%,rgba(255,255,255,0) 48%,rgba(0,0,0,.24))}
+.book.selected{transform:translateY(calc(-7px*var(--S)))}
+.book.selected::after{box-shadow:inset 0 0 0 2px var(--lamp);background-color:rgba(255,207,122,.25)}
 .book.dragging{display:none}
+.ghost .badge{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);min-width:24px;padding:3px 6px;border-radius:12px;background:var(--lamp);color:#2a1d05;font:600 12px/1.3 var(--ui);text-align:center}
 .gap{flex:none;border:1.5px dashed var(--lamp);border-bottom:0;border-radius:2px 2px 0 0;background:rgba(255,207,122,.1)}
-.ghost{position:fixed;z-index:60;pointer-events:none;transform:rotate(-2deg);box-shadow:0 16px 28px rgba(0,0,0,.55);transition:none;cursor:grabbing}
+.book.ghost{position:fixed;z-index:60;pointer-events:none;transform:rotate(-2deg);box-shadow:0 16px 28px rgba(0,0,0,.55);transition:none;cursor:grabbing}
 
 .hint{flex:none;padding:7px 16px;font-size:12px;color:var(--muted);background:var(--panel);border-top:1px solid rgba(255,255,255,.08)}
 
@@ -143,7 +146,7 @@ dd{margin:0}
   </div>
 </main>
 <div class="cart" id="cart" hidden><p id="cartlbl"></p><div class="books" id="cartbooks"></div></div>
-<div class="hint">Drag a book to reshelve it (press and hold on touch). Click a book to pull it out, or a name plate to style its bookcase. Arrow keys walk the room. Layout is saved in this browser. <span id="msg" role="status"></span></div>
+<div class="hint">Drag a book to reshelve it (press and hold on touch). Click a book to pull it out, or a name plate to style its bookcase. Shift+click selects a range, Ctrl/⌘+click picks single books. Arrow keys walk the room. Layout is saved in this browser. <span id="msg" role="status"></span></div>
 
 <aside id="detail" role="dialog" aria-label="Book details" hidden></aside>
 <aside id="editor" role="dialog" aria-label="Bookcase settings" hidden></aside>
@@ -370,6 +373,10 @@ function takeOut(id){
   var k=state.cart.indexOf(id);if(k>-1)state.cart.splice(k,1);
 }
 function hasRoom(c,r,id){return usedUnits(state.cases[c].shelves[r],id)+byId[id].w<=state.cases[c].width+.01;}
+function hasRoomFor(c,r,ids){
+  var stay=state.cases[c].shelves[r].filter(function(id){return ids.indexOf(id)<0;});
+  return usedUnits(stay.concat(ids))<=state.cases[c].width+.01;
+}
 
 /* ---------- looks ---------- */
 function readable(hex){var n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (0.299*r+0.587*g+0.114*b)/255>.58?'#14110c':'#f6f1e4';}
@@ -536,6 +543,7 @@ function render(){
   $('addcase').disabled=!BOOKS.length;
   fitText();
   if(pulled){var el=bookEl(pulled);if(el)el.classList.add('pulled');}
+  markSelected();
   $('count').textContent=BOOKS.length?BOOKS.length+' books':'';
   scroller.scrollTop=scroller.scrollHeight-scroller.clientHeight-fromFloor;
   updateBays();
@@ -583,7 +591,7 @@ function setZoom(ns){
 $('zin').onclick=function(){setZoom(S+.1);};$('zout').onclick=function(){setZoom(S-.1);};
 document.addEventListener('keydown',function(e){
   var tn=e.target&&e.target.tagName;
-  if(e.key==='Escape'&&(pulled||editing!==null)){closeDetail();closeEditor();return;}
+  if(e.key==='Escape'){if(drag&&drag.started){endDrag(false);return;}closeDetail();closeEditor();clearSelection();return;}
   if(tn==='SELECT'||tn==='INPUT')return;
   if(tn==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='ArrowLeft'){walk(-1);e.preventDefault();}
@@ -681,7 +689,7 @@ function importText(text){
   var list;
   try{list=readBooks(text);}catch(e){say('Import failed. '+e.message);return;}
   var prev=BOOKS.length?layoutData():loadSaved();
-  closeDetail();closeEditor();setBooks(list);restore(prev);save();rendered=false;
+  closeDetail();closeEditor();selected={};anchor=null;setBooks(list);restore(prev);save();rendered=false;
   try{localStorage.setItem(DATA,text);}catch(e){say('Imported, but the browser could not keep a copy.');autoZoom();render();return;}
   say('Imported '+list.length+' books'+(state.cart.length?', '+state.cart.length+' in the cart.':'.'));
   autoZoom();render();
@@ -691,6 +699,34 @@ $('file').onchange=function(){
   var f=this.files[0];this.value='';if(!f)return;
   var fr=new FileReader();fr.onload=function(){importText(fr.result);};fr.readAsText(f);
 };
+
+/* ---------- multi-select ---------- */
+var selected={}, anchor=null;
+/* Selected books in the order they stand: wall left to right, top to bottom, then the cart. */
+function wallOrder(){return state.cases.reduce(function(a,c){return c.shelves.reduce(function(x,r){return x.concat(r);},a);},[]);}
+function selection(){return wallOrder().concat(state.cart).filter(function(id){return selected[id];});}
+function markSelected(){Array.prototype.forEach.call(document.querySelectorAll('.book:not(.ghost)'),function(el){el.classList.toggle('selected',!!selected[el.dataset.id]);});}
+function sayCount(){var n=selection().length;say(n?n+(n===1?' book':' books')+' selected. Drag one to move '+(n===1?'it':'them')+'; Esc clears.':'');}
+function clearSelection(){if(!selection().length)return;selected={};markSelected();say('');}
+function selectClick(id,range,toggle){
+  var from=pulled||anchor;
+  closeDetail();closeEditor();
+  if(range){
+    var list=state.cart.indexOf(id)>-1?state.cart:wallOrder(),i=list.indexOf(from),j=list.indexOf(id);
+    if(!toggle)selected={};
+    if(i<0){selected[id]=1;anchor=id;}
+    else{list.slice(Math.min(i,j),Math.max(i,j)+1).forEach(function(x){selected[x]=1;});anchor=from;}
+  }else{
+    if(!selection().length&&from)selected[from]=1;
+    if(selected[id])delete selected[id];else selected[id]=1;
+    anchor=id;
+  }
+  markSelected();sayCount();
+}
+scroller.addEventListener('pointerdown',function(e){
+  if(e.target===scroller||e.shiftKey||e.ctrlKey||e.metaKey||e.target.closest('.book,.plate'))return;
+  clearSelection();
+});
 
 /* ---------- drag to reshelve ---------- */
 var drag=null,raf=0;
@@ -710,9 +746,10 @@ function updateDrop(){
   if(!drag||!drag.started)return;
   var sec=shelfAt(drag.x,drag.y);
   Array.prototype.forEach.call(wall.querySelectorAll('.shelf'),function(s){s.classList.remove('target','full');});
-  if(!sec){drag.valid=false;return;}
+  if(!sec){drag.valid=false;drag.noRoom=false;return;}
   var ci=+sec.dataset.c,ri=+sec.dataset.r,books=sec.querySelector('.books');
-  if(!hasRoom(ci,ri,drag.id)){drag.valid=false;sec.classList.add('full');return;}
+  if(!hasRoomFor(ci,ri,drag.ids)){drag.valid=false;drag.noRoom=true;sec.classList.add('full');return;}
+  drag.noRoom=false;
   var items=Array.prototype.filter.call(books.children,function(c){return c.classList.contains('book')&&!c.classList.contains('dragging');});
   var px=drag.x-books.getBoundingClientRect().left,pos=0,idx=0;
   for(var k=0;k<items.length;k++){var iw=items[k].offsetWidth;if(pos+iw/2<px)idx++;pos+=iw;}
@@ -724,11 +761,16 @@ function startDrag(){
   var d=drag,rect=d.el.getBoundingClientRect();
   d.started=true;d.valid=false;closeEditor();
   d.offX=d.sx-rect.left;d.offY=d.sy-rect.top;
-  var g=document.createElement('div');g.className='gap';g.style.width=rect.width+'px';g.style.height=rect.height+'px';
+  if(!selected[d.id])clearSelection();
+  d.ids=selected[d.id]?selection():[d.id];
+  var total=usedUnits(d.ids)*S;
+  var g=document.createElement('div');g.className='gap';g.style.width=total+'px';g.style.height=rect.height+'px';
   d.gap=g;d.el.parentNode.insertBefore(g,d.el);
   var ghost=d.el.cloneNode(true);ghost.classList.remove('pulled');ghost.classList.add('ghost');ghost.style.width=rect.width+'px';ghost.style.height=rect.height+'px';
   document.body.appendChild(ghost);d.ghost=ghost;
-  d.el.classList.add('dragging');
+  if(d.ids.length>1){var tag=document.createElement('div');tag.className='badge';tag.textContent=d.ids.length;ghost.appendChild(tag);}
+  ghost.classList.remove('selected');
+  Array.prototype.forEach.call(document.querySelectorAll('.book:not(.ghost)'),function(el){if(d.ids.indexOf(el.dataset.id)>-1)el.classList.add('dragging');});
   if(pulled)closeDetail();
   moveGhost();tick();
 }
@@ -751,17 +793,20 @@ function endDrag(commit){
     if(d.ghost)d.ghost.remove();
     if(commit&&d.valid){
       snapshot();
-      takeOut(d.id);
-      state.cases[d.c].shelves[d.r].splice(d.index,0,d.id);
+      d.ids.forEach(takeOut);
+      Array.prototype.splice.apply(state.cases[d.c].shelves[d.r],[d.index,0].concat(d.ids));
       save();
     }
     render();
+    if(commit&&!d.valid&&d.noRoom)say(d.ids.length>1?'Those '+d.ids.length+' books do not fit on that shelf.':'That book does not fit on that shelf.');
+    else if(d.ids.length>1)sayCount();
   }
 }
 function press(e){
   var bk=e.target.closest&&e.target.closest('.book');
   if(!bk||(e.pointerType==='mouse'&&e.button!==0))return;
-  drag={id:bk.dataset.id,el:bk,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,started:false,touch:e.pointerType==='touch',ready:e.pointerType!=='touch',timer:0};
+  if(e.shiftKey)e.preventDefault();
+  drag={id:bk.dataset.id,el:bk,range:e.shiftKey,toggle:e.ctrlKey||e.metaKey,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,started:false,touch:e.pointerType==='touch',ready:e.pointerType!=='touch',timer:0};
   if(drag.touch){drag.timer=setTimeout(function(){if(drag&&!drag.started){drag.ready=true;startDrag();}},320);}
 }
 wall.addEventListener('pointerdown',press);
@@ -779,7 +824,12 @@ window.addEventListener('pointermove',function(e){
 });
 window.addEventListener('pointerup',function(e){
   if(!drag)return;
-  if(!drag.started){var id=drag.id;clearTimeout(drag.timer);drag=null;openDetail(id);return;}
+  if(!drag.started){
+    var d=drag;clearTimeout(d.timer);drag=null;
+    if(d.range||d.toggle)selectClick(d.id,d.range,d.toggle);
+    else{clearSelection();anchor=d.id;openDetail(d.id);}
+    return;
+  }
   drag.x=e.clientX;drag.y=e.clientY;updateDrop();endDrag(true);
 });
 window.addEventListener('pointercancel',function(){if(drag)endDrag(false);});

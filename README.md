@@ -9,6 +9,7 @@ Single self-contained page: open `index.html` in a browser.
 - Separate bookcases in place of three long shelves, each with its own width, shelf count, finish and name plate
 - Add, reorder, remove and lock bookcases; arranging flows books across the unlocked ones
 - A v0.0.2 layout is carried over into standard bookcases
+- Multi-select: Shift+click for a range, Ctrl/⌘+click for single books, drag to move them together
 
 ## v0.0.2
 
