@@ -4,6 +4,11 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.8
+
+- A contemporary family of book designs alongside the classic one: flat colour, large soft shapes, gradients, bold modern type and left-set covers
+- About half of books take a contemporary look; the rest look as before. New look redraws from both
+
 ## v0.0.7
 
 - Resize a book's height with a slider in the book details; it stops on tick marks so books can be matched, and Reset restores the original
