@@ -39,13 +39,32 @@ button:disabled:hover{background:#1b2e32}
   background-image:radial-gradient(ellipse calc(320px*var(--S)) calc(300px*var(--S)) at 50% 0,rgba(255,207,122,.2),rgba(255,207,122,0) 72%);
   background-size:calc(640px*var(--S)) 100%;background-repeat:repeat-x}
 .inner{display:flex;flex-direction:column;min-height:100%;width:max-content;min-width:100%}
-.case{flex:none;display:flex;flex-direction:column;background:var(--back);border:solid var(--frame);border-width:0 calc(12px*var(--S));box-shadow:0 14px 26px rgba(0,0,0,.5)}
-.plate-row{display:flex;justify-content:center;align-items:center;height:calc(34px*var(--S));background:var(--frame);margin:0 calc(-12px*var(--S));border-bottom:2px solid rgba(0,0,0,.3);border-radius:3px 3px 0 0}
+.case{flex:none;display:flex;flex-direction:column;position:relative;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.case.beadboard .body{background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,rgba(255,255,255,.1) 1px 2px,transparent 2px calc(17px*var(--S))),var(--back)}
+.plate-row{display:flex;justify-content:center;align-items:center;height:calc(34px*var(--S));background:var(--grain-h),var(--frame);border-bottom:2px solid rgba(0,0,0,.3);border-radius:3px 3px 0 0}
 .plate{max-width:86%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 calc(17px*var(--S))/1.15 var(--display);color:#2a1d05;background:linear-gradient(#f6dda4,#c9a35c);border:1px solid #7d6130;border-radius:3px;padding:calc(1px*var(--S)) calc(12px*var(--S))}
 .plate:hover{background:linear-gradient(#ffeabb,#d8b36b)}
+.body{position:relative;background:var(--back);border:solid var(--frame);border-width:0 calc(12px*var(--S))}
+.side{position:absolute;top:0;bottom:0;width:calc(12px*var(--S));background:var(--grain-v),var(--frame);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.side.l,.corbel.l{left:calc(-12px*var(--S))}
+.side.r,.corbel.r{right:calc(-12px*var(--S))}
+.side.fluted{background:repeating-linear-gradient(90deg,transparent 0 calc(2px*var(--S)),rgba(0,0,0,.38) calc(2px*var(--S)) calc(3px*var(--S)),rgba(255,255,255,.22) calc(3px*var(--S)) calc(4px*var(--S))) center calc(14px*var(--S))/calc(8px*var(--S)) calc(100% - 28px*var(--S)) no-repeat,var(--grain-v),var(--frame)}
+.corbel{position:absolute;top:0;width:calc(18px*var(--S));height:calc(30px*var(--S));z-index:2;pointer-events:none;background:linear-gradient(rgba(255,255,255,.22),rgba(0,0,0,.28)),var(--frame);clip-path:polygon(0 0,100% 0,95% 22%,68% 38%,62% 68%,30% 100%,0 100%)}
+.corbel.r{transform:scaleX(-1)}
+.crown{height:calc(13px*var(--S));margin:0 calc(-8px*var(--S));background:linear-gradient(rgba(255,255,255,.28) 0 25%,rgba(0,0,0,.25) 25% 33%,rgba(255,255,255,.12) 33% 66%,rgba(0,0,0,.3) 66%),var(--frame);clip-path:polygon(0 0,100% 0,100% 30%,calc(100% - 8px*var(--S)) 100%,calc(8px*var(--S)) 100%,0 30%)}
+.dentil{height:calc(8px*var(--S));background:repeating-linear-gradient(90deg,var(--plank) 0 calc(7px*var(--S)),rgba(0,0,0,.55) calc(7px*var(--S)) calc(12px*var(--S))),var(--frame)}
+.pediment{height:calc(34px*var(--S));margin:0 calc(-4px*var(--S));background:linear-gradient(rgba(255,255,255,.2),rgba(0,0,0,.18)),var(--grain-h),var(--frame);clip-path:polygon(50% 0,100% 76%,100% 100%,0 100%,0 76%)}
+.pediment.arch{clip-path:ellipse(50% 100% at 50% 100%)}
+.plinth{height:calc(16px*var(--S));margin:0 calc(-7px*var(--S));background:linear-gradient(rgba(255,255,255,.22) 0 18%,rgba(0,0,0,0) 18%,rgba(0,0,0,.35)),var(--grain-h),var(--frame)}
+.case.steel .plank{height:calc(7px*var(--S));margin-bottom:calc(8px*var(--S))}
+.case.glass .plank{height:calc(7px*var(--S));margin-bottom:calc(8px*var(--S));box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(140,220,215,.9),0 4px 8px rgba(0,0,0,.3)}
+.case.steel .side,.case.glass .side{width:calc(7px*var(--S))}
+.case.steel .body,.case.glass .body{border-color:transparent}
+.case.steel .side.l,.case.glass .side.l{left:calc(-9px*var(--S))}
+.case.steel .side.r,.case.glass .side.r{right:calc(-9px*var(--S))}
 .shelf{position:relative}
 .books{display:flex;align-items:flex-end;width:100%;height:calc(214px*var(--S));padding-top:calc(8px*var(--S))}
-.plank{height:calc(15px*var(--S));background:var(--plank);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.28),0 6px 10px rgba(0,0,0,.3);position:relative;z-index:1}
+.plank{height:calc(15px*var(--S));background:var(--grain-h,linear-gradient(transparent,transparent)),var(--plank);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.28),0 6px 10px rgba(0,0,0,.3);position:relative;z-index:1}
 .shelf.full .books{background:rgba(226,87,63,.2);outline:2px solid #e2573f}
 .shelf.target .plank{filter:brightness(1.2)}
 .floor{flex:none;height:calc(26px*var(--S));background:repeating-linear-gradient(90deg,#3a2f22 0 calc(120px*var(--S)),#2f2519 calc(120px*var(--S)) calc(122px*var(--S))),#2f2519;box-shadow:inset 0 14px 14px -8px rgba(0,0,0,.6)}
@@ -74,6 +93,9 @@ button:disabled:hover{background:#1b2e32}
 #editor select{width:100%}
 .swatches{display:flex;flex-wrap:wrap;gap:6px}
 .swatches button{width:34px;height:34px;padding:0;background:var(--frame);border:2px solid rgba(255,255,255,.18)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px}
+#editor .checks label{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:var(--ink)}
+.note{margin:0;font-size:12px;color:var(--muted)}
 .swatches button:hover{background:var(--frame);filter:brightness(1.15)}
 .swatches button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--lamp)}
 #editor .acts{margin-top:14px}
@@ -158,15 +180,80 @@ dd{margin:0}
 /* ---------- constants (all sizes in "units"; multiplied by zoom S for pixels) ---------- */
 var SH=214, PLANK=15, FLOOR=26, PLATE=34, SIDE=12, TOP=18, FILL=.85;
 var WIDTHS={Narrow:400,Standard:600,Wide:900}, ROWS=[2,3,4,5];
-var FINISHES={
-  ash:{name:'Pale ash',frame:'#bba983',plank:'#d9c89f',back:'#2a3b3d'},
-  oak:{name:'Honey oak',frame:'#a8743c',plank:'#bd8a4e',back:'#3b2a18'},
-  walnut:{name:'Walnut',frame:'#4e3323',plank:'#664430',back:'#21150e'},
-  sage:{name:'Sage paint',frame:'#7d9479',plank:'#92a98d',back:'#2f3d30'},
-  navy:{name:'Navy paint',frame:'#243a5e',plank:'#2f4a75',back:'#121c30'},
-  oxblood:{name:'Oxblood',frame:'#6b2a2c',plank:'#843739',back:'#2a1011'},
-  white:{name:'Chalk white',frame:'#e6e3da',plank:'#f4f2ea',back:'#8c9291'}
+/* wood species and their natural colour; MDF is paint grade; steel and glass take metal finishes */
+var MATERIALS={
+  ash:{name:'Ash',kind:'wood',color:'#bba983',grain:.13},
+  oak:{name:'Oak',kind:'wood',color:'#a8743c',grain:.18},
+  maple:{name:'Maple',kind:'wood',color:'#caa472',grain:.07},
+  cherry:{name:'Cherry',kind:'wood',color:'#93482c',grain:.1},
+  walnut:{name:'Walnut',kind:'wood',color:'#553725',grain:.17},
+  mahogany:{name:'Mahogany',kind:'wood',color:'#6e2c20',grain:.13},
+  pine:{name:'Knotty pine',kind:'wood',color:'#c99a55',grain:.2,knots:1},
+  mdf:{name:'MDF (paint grade)',kind:'mdf'},
+  steel:{name:'Steel',kind:'steel'},
+  glass:{name:'Glass shelves, metal frame',kind:'glass'}
 };
+var PAINTS={chalk:['Chalk white','#e6e3da'],sage:['Sage','#7d9479'],navy:['Navy','#243a5e'],oxblood:['Oxblood','#6b2a2c'],charcoal:['Charcoal','#34383b'],ochre:['Ochre','#b5852f']};
+function paints(prefix){var o={};Object.keys(PAINTS).forEach(function(k){o[k]={name:prefix+PAINTS[k][0].toLowerCase(),color:PAINTS[k][1],type:'solid'};});return o;}
+/* finishes on offer for each kind of material; the first is the default */
+var FINISHES={
+  wood:Object.assign({
+    natural:{name:'Natural clear coat',type:'clear'},
+    golden:{name:'Golden oak stain',color:'#b9771f',type:'stain'},
+    espresso:{name:'Espresso stain',color:'#2b1a12',type:'stain'},
+    ebonized:{name:'Ebonized',color:'#141212',type:'stain',strength:.86},
+    limed:{name:'Whitewash',color:'#e9e4d8',type:'stain'}
+  },paints('Painted ')),
+  mdf:paints('Painted '),
+  steel:Object.assign({
+    black:{name:'Matte black powder coat',color:'#222426',type:'solid'},
+    brushed:{name:'Brushed steel',color:'#9aa1a6',type:'brushed'}
+  },paints('Powder coat, ')),
+  glass:{
+    chrome:{name:'Chrome frame',color:'#b9c1c7',type:'brushed'},
+    brass:{name:'Brass frame',color:'#b08d4c',type:'brushed'},
+    black:{name:'Matte black frame',color:'#222426',type:'solid'}
+  }
+};
+var ORNAMENTS=[
+  ['crown','Crown moulding'],['dentil','Dentil moulding'],['pediment','Triangular pediment'],['arch','Arched pediment'],
+  ['pilasters','Fluted pilasters'],['corbels','Corbels'],['beadboard','Beadboard back'],['plinth','Plinth base']
+];
+/* carved trim only suits wood and MDF */
+function takesOrnament(material){var k=MATERIALS[material].kind;return k==='wood'||k==='mdf';}
+/* v0.0.3 stored a single finish per case */
+var OLD_FINISH={ash:['ash','natural'],oak:['oak','natural'],walnut:['walnut','natural'],sage:['mdf','sage'],navy:['mdf','navy'],oxblood:['mdf','oxblood'],white:['mdf','chalk']};
+function styleOf(o){
+  var material=o.material,finish=o.finish;
+  if(!material&&OLD_FINISH[finish]){material=OLD_FINISH[finish][0];finish=OLD_FINISH[finish][1];}
+  if(!MATERIALS[material])material='ash';
+  var set=FINISHES[MATERIALS[material].kind];
+  if(!set[finish])finish=Object.keys(set)[0];
+  var trim=(o.trim||[]).filter(function(t){return ORNAMENTS.some(function(x){return x[0]===t;});});
+  return {material:material,finish:finish,trim:trim};
+}
+function mix(a,b,t){
+  var x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);
+  return '#'+[16,8,0].map(function(n){var v=Math.round((x>>n&255)*(1-t)+(y>>n&255)*t);return (v<16?'0':'')+v.toString(16);}).join('');
+}
+/* colours and surface texture for a case */
+function surface(c){
+  var m=MATERIALS[c.material],f=FINISHES[m.kind][c.finish];
+  var base=f.type==='clear'?m.color:(f.type==='stain'?mix(m.color,f.color,f.strength||.65):f.color);
+  var h='linear-gradient(transparent,transparent)',v=h,a;
+  if(f.type==='clear'||f.type==='stain'){
+    a=m.grain;
+    function grain(deg){
+      var g='repeating-linear-gradient('+deg+'deg,transparent 0 3px,rgba(45,22,6,'+a+') 3px 4px,transparent 4px 9px,rgba(255,240,210,'+a*.6+') 9px 10px,transparent 10px 13px)';
+      return m.knots?'radial-gradient(ellipse 5px 3px at 50% 50%,rgba(60,28,5,.6) 60%,transparent) 0 0/'+(deg?'61px 47px':'23px 71px')+','+g:g;
+    }
+    h=grain(0);v=grain(90);
+  }else if(f.type==='brushed'){
+    h='repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1px,transparent 1px 3px)';
+    v='repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1px,transparent 1px 3px)';
+  }
+  return {frame:base,plank:m.kind==='glass'?'rgba(190,232,236,.42)':mix(base,'#ffffff',.14),back:mix(base,'#050505',m.kind==='glass'?.82:.56),h:h,v:v};
+}
 var STORE='virtual-library-v3', OLD_STORE='virtual-library-v2', DATA='virtual-library-csv';
 
 /* ---------- seeded random ---------- */
@@ -274,7 +361,8 @@ function emptyRows(n){var a=[];while(n--)a.push([]);return a;}
 function newCase(o){
   o=o||{};
   var n=1;while(state.cases.some(function(c){return c.id==='c'+n;}))n++;
-  return {id:'c'+n,name:o.name||'',finish:FINISHES[o.finish]?o.finish:'ash',width:o.width||600,locked:!!o.locked,shelves:emptyRows(o.rows||3)};
+  var st=styleOf(o);
+  return {id:'c'+n,name:o.name||'',material:st.material,finish:st.finish,trim:st.trim,width:o.width||600,locked:!!o.locked,shelves:emptyRows(o.rows||3)};
 }
 function caseName(i){return state.cases[i].name||'Bookcase '+(i+1);}
 /* Pour books, in order, into the given cases (left to right, top to bottom). Returns the ones that did not fit. */
@@ -322,7 +410,7 @@ function loadSaved(){
 /* A v0.0.2 layout is three long rows. Cut them into standard cases, keeping order and shelf number. */
 function fromLongShelves(rows){
   var cases=[];
-  function at(i){while(cases.length<=i)cases.push({name:'',finish:'ash',width:600,shelves:[[],[],[]]});return cases[i];}
+  function at(i){while(cases.length<=i)cases.push({name:'',width:600,shelves:[[],[],[]]});return cases[i];}
   rows.slice(0,3).forEach(function(row,r){
     var i=0,used=0;
     row.forEach(function(item){
@@ -346,7 +434,7 @@ function restore(saved){
     return row.map(function(old){var id=now(old);return id?{id:old,w:byId[id].w}:null;}).filter(Boolean);
   }));
   source.forEach(function(sc){
-    var c=newCase({name:sc.name,finish:sc.finish,width:sc.width,locked:sc.locked,rows:sc.shelves.length});
+    var c=newCase({name:sc.name,material:sc.material,finish:sc.finish,trim:sc.trim,width:sc.width,locked:sc.locked,rows:sc.shelves.length});
     sc.shelves.forEach(function(row,r){
       var used=0;
       row.forEach(function(old){
@@ -517,21 +605,34 @@ function render(){
   var fromFloor=scroller.scrollHeight-scroller.clientHeight-scroller.scrollTop;
   wall.textContent='';
   state.cases.forEach(function(c,ci){
-    var f=FINISHES[c.finish],box=document.createElement('section');
-    box.className='case';box.dataset.c=ci;box.setAttribute('aria-label',caseName(ci));
-    box.style.cssText='width:'+((c.width+2*SIDE)*S)+'px;--frame:'+f.frame+';--plank:'+f.plank+';--back:'+f.back;
+    var look_=surface(c),m=MATERIALS[c.material],box=document.createElement('section');
+    var trim={};if(takesOrnament(c.material))c.trim.forEach(function(t){trim[t]=1;});
+    box.className='case '+m.kind+(trim.beadboard?' beadboard':'');box.dataset.c=ci;box.setAttribute('aria-label',caseName(ci));
+    box.style.cssText='width:'+((c.width+2*SIDE)*S)+'px;--frame:'+look_.frame+';--plank:'+look_.plank+';--back:'+look_.back;
+    box.style.setProperty('--grain-h',look_.h);box.style.setProperty('--grain-v',look_.v);
+    function part(cls,parent){var d=document.createElement('div');d.className=cls;d.setAttribute('aria-hidden','true');(parent||box).appendChild(d);return d;}
+    if(trim.pediment)part('pediment');
+    if(trim.arch)part('pediment arch');
+    if(trim.crown)part('crown');
     var top=document.createElement('div');top.className='plate-row';
     var plate=document.createElement('button');plate.className='plate';plate.dataset.c=ci;
     plate.textContent=caseName(ci)+(c.locked?' 🔒':'');
     plate.title='Style this bookcase';
     top.appendChild(plate);box.appendChild(top);
+    if(trim.dentil)part('dentil');
+    var body=part('body');body.removeAttribute('aria-hidden');
+    ['l','r'].forEach(function(side){
+      part('side '+side+(trim.pilasters?' fluted':''),body);
+      if(trim.corbels)part('corbel '+side,body);
+    });
     c.shelves.forEach(function(ids,r){
       var sec=document.createElement('div');sec.className='shelf';sec.dataset.c=ci;sec.dataset.r=r;
       var bk=document.createElement('div');bk.className='books';
       ids.forEach(function(id){bk.appendChild(buildSpine(byId[id]));});
       var pl=document.createElement('div');pl.className='plank';
-      sec.appendChild(bk);sec.appendChild(pl);box.appendChild(sec);
+      sec.appendChild(bk);sec.appendChild(pl);body.appendChild(sec);
     });
+    if(trim.plinth)part('plinth');
     wall.appendChild(box);
   });
   var cb=$('cartbooks');cb.textContent='';
@@ -554,7 +655,12 @@ function bookEl(id){return Array.prototype.filter.call(document.querySelectorAll
 function autoZoom(){
   var avail=window.innerHeight-document.querySelector('.bar').offsetHeight-92-7-document.querySelector('.hint').offsetHeight-6;
   var rows=state.cases.reduce(function(a,c){return Math.max(a,c.shelves.length);},3);
-  var total=TOP+PLATE+rows*(SH+PLANK)+FLOOR;
+  var extra=state.cases.reduce(function(a,c){
+    if(!takesOrnament(c.material))return a;
+    var h={pediment:34,arch:34,crown:13,dentil:8,plinth:16};
+    return Math.max(a,c.trim.reduce(function(x,t){return x+(h[t]||0);},0));
+  },0);
+  var total=TOP+PLATE+extra+rows*(SH+PLANK)+FLOOR;
   if(state.cart.length){total+=SH;avail-=30;}
   S=Math.max(.6,Math.min(1.1,Math.round(avail/total*20)/20));
 }
@@ -620,13 +726,19 @@ function fillEditor(){
   var c=state.cases[editing];if(!c)return;
   function options(list,current){return list.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===current?' selected':'')+'>'+o[1]+'</option>';}).join('');}
   var count=c.shelves.reduce(function(a,r){return a+r.length;},0);
+  var set=FINISHES[MATERIALS[c.material].kind],keepScroll=editor.scrollTop;
   editor.innerHTML=
     '<button class="x" data-act="close" aria-label="Close bookcase settings">✕</button>'+
     '<h2>'+esc(caseName(editing))+'</h2>'+
     '<label for="cname">Name plate</label><input type="text" id="cname" maxlength="40" value="'+esc(c.name)+'" placeholder="Bookcase '+(editing+1)+'">'+
-    '<label>Finish: '+FINISHES[c.finish].name+'</label><div class="swatches">'+Object.keys(FINISHES).map(function(k){
-      return '<button data-finish="'+k+'" title="'+FINISHES[k].name+'" aria-label="'+FINISHES[k].name+'" aria-pressed="'+(k===c.finish)+'" style="--frame:'+FINISHES[k].frame+'"></button>';
+    '<label for="cmaterial">Material</label><select id="cmaterial">'+options(Object.keys(MATERIALS).map(function(k){return [k,MATERIALS[k].name];}),c.material)+'</select>'+
+    '<label>Finish: '+set[c.finish].name+'</label><div class="swatches">'+Object.keys(set).map(function(k){
+      var look_=surface({material:c.material,finish:k});
+      return '<button data-finish="'+k+'" title="'+set[k].name+'" aria-label="'+set[k].name+'" aria-pressed="'+(k===c.finish)+'" style="--frame:'+look_.frame+'"></button>';
     }).join('')+'</div>'+
+    '<label>Ornamentation</label>'+(takesOrnament(c.material)?'<div class="checks">'+ORNAMENTS.map(function(o){
+      return '<label><input type="checkbox" data-trim="'+o[0]+'"'+(c.trim.indexOf(o[0])>-1?' checked':'')+'>'+o[1]+'</label>';
+    }).join('')+'</div>':'<p class="note">Carved trim is only offered on wood and MDF.</p>')+
     '<div class="row"><div><label for="cwidth">Width</label><select id="cwidth">'+options(Object.keys(WIDTHS).map(function(k){return [WIDTHS[k],k];}),c.width)+'</select></div>'+
     '<div><label for="crows">Shelves</label><select id="crows">'+options(ROWS.map(function(n){return [n,n];}),c.shelves.length)+'</select></div></div>'+
     '<dl><dt>Books</dt><dd>'+count+'</dd></dl>'+
@@ -635,6 +747,7 @@ function fillEditor(){
     '<button data-act="earlier"'+(editing===0?' disabled':'')+'>← Move</button>'+
     '<button data-act="later"'+(editing===state.cases.length-1?' disabled':'')+'>Move →</button>'+
     '<button data-act="remove"'+(state.cases.length===1?' disabled':'')+'>Remove bookcase</button></div>';
+  editor.scrollTop=keepScroll;
 }
 /* Change width or shelf count; books that no longer fit go to the cart. */
 function resize(c,width,rows){
@@ -653,6 +766,18 @@ editor.addEventListener('change',function(e){
     var v=e.target.value.trim();if(v===c.name)return;
     snapshot();c.name=v;save();render();
     editor.querySelector('h2').textContent=caseName(editing);
+  }else if(e.target.id==='cmaterial'){
+    snapshot();
+    var st=styleOf({material:e.target.value,finish:c.finish,trim:c.trim});
+    c.material=st.material;c.finish=st.finish;
+    autoZoom();changed();$('cmaterial').focus();
+  }else if(e.target.dataset.trim){
+    var t=e.target.dataset.trim,on=e.target.checked;
+    /* one pediment at a time */
+    var drop=on&&t==='arch'?'pediment':(on&&t==='pediment'?'arch':'');
+    snapshot();c.trim=c.trim.filter(function(x){return x!==t&&x!==drop;});
+    if(on)c.trim.push(t);
+    autoZoom();changed();editor.querySelector('[data-trim="'+t+'"]').focus();
   }else if(e.target.id==='cwidth'||e.target.id==='crows'){
     snapshot();
     var n=resize(c,+$('cwidth').value,+$('crows').value);

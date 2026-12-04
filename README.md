@@ -4,6 +4,14 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.4
+
+- Bookcase style is split into material, finish and ornamentation
+- Materials: seven wood species, MDF, steel, and glass shelves on a metal frame
+- Finishes depend on the material: clear coat, stains, paint, powder coat or metal
+- Ornamentation (wood and MDF): crown and dentil moulding, pediments, fluted pilasters, corbels, beadboard back, plinth
+- v0.0.3 finishes carry over
+
 ## v0.0.3
 
 - Separate bookcases in place of three long shelves, each with its own width, shelf count, finish and name plate
