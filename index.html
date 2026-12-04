@@ -126,6 +126,13 @@ button:disabled:hover{background:#1b2e32}
 .vol.soft .cover{width:124px;height:198px;box-shadow:inset 3px 0 0 rgba(0,0,0,.16),1px 0 0 rgba(0,0,0,.35)}
 .vol.soft .board{left:131px;width:1px;top:0;bottom:0;filter:brightness(.8)}
 .vol.soft .leaves{left:124px;width:7px;top:0;bottom:0;box-shadow:0 10px 22px rgba(0,0,0,.5)}
+.height{margin:0 0 10px;display:flex;align-items:center;gap:8px;font-size:13px}
+.height label{color:var(--muted)}
+.height .scale{flex:1;min-width:0}
+.height input{display:block;width:100%;margin:0;accent-color:var(--lamp)}
+/* inset by half the thumb so each tick sits under a stopping point */
+.ticks{display:flex;justify-content:space-between;padding:0 7.5px;height:6px}
+.ticks i{width:1px;background:var(--muted)}
 .format{margin:0 0 10px;display:flex;align-items:center;gap:6px;font-size:13px}
 .format span{color:var(--muted);margin-right:6px}
 .format button[aria-pressed="true"]{background:var(--lamp);color:#2a1d05;border-color:var(--lamp)}
@@ -366,7 +373,12 @@ function stars(n){
 }
 
 /* ---------- state ---------- */
-var state={cases:[],cart:[],variants:{},formats:{}};
+var state={cases:[],cart:[],variants:{},formats:{},heights:{}};
+/* Height limits for a spine: the tallest still clears the shelf above (214 less 8 of headroom). */
+var MIN_H=140,MAX_H=206,TICK_H=6;
+/* the slider stops only on ticks, so two books set to the same tick match exactly */
+function toTick(v){return Math.max(MIN_H,Math.min(MAX_H,MIN_H+Math.round((v-MIN_H)/TICK_H)*TICK_H));}
+function ticks(){var s='';for(var v=MIN_H;v<=MAX_H;v+=TICK_H)s+='<i></i>';return '<div class="ticks" aria-hidden="true">'+s+'</div>';}
 var undoStack=[], pulled=null, lastStatus='';
 var S=1;
 function $(id){return document.getElementById(id);}
@@ -430,7 +442,7 @@ function copyPlaces(){return JSON.parse(JSON.stringify({cases:state.cases,cart:s
 function snapshot(){undoStack.push(copyPlaces());if(undoStack.length>30)undoStack.shift();$('undo').disabled=false;}
 function layoutData(){
   var keys={};BOOKS.forEach(function(b){keys[b.id]=b.key;});
-  return {cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,keys:keys};
+  return {cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,keys:keys};
 }
 function say(t){$('msg').textContent=t;}
 function save(){if(!BOOKS.length)return;try{localStorage.setItem(STORE,JSON.stringify(layoutData()));}catch(e){say('Could not save the layout in this browser.');}}
@@ -456,13 +468,14 @@ function fromLongShelves(rows){
 /* Fit a saved layout to the current book list: keep what still exists, send the rest to the cart. */
 function restore(saved){
   undoStack=[];$('undo').disabled=true;
-  state.cases=[];state.cart=[];state.variants={};state.formats={};
+  state.cases=[];state.cart=[];state.variants={};state.formats={};state.heights={};
   if(!saved){arrange(BOOKS.slice().sort(byAuthor));return;}
   var byKey={};BOOKS.forEach(function(b){byKey[b.key]=b.id;});
   function now(old){return byId[old]?old:byKey[(saved.keys||{})[old]];}
   var placed={},cart=[];
   Object.keys(saved.variants||{}).forEach(function(old){var id=now(old);if(id)state.variants[id]=saved.variants[old];});
   Object.keys(saved.formats||{}).forEach(function(old){var id=now(old);if(id)state.formats[id]=saved.formats[old];});
+  Object.keys(saved.heights||{}).forEach(function(old){var id=now(old),h=saved.heights[old];if(id&&isFinite(h))state.heights[id]=Math.max(MIN_H,Math.min(MAX_H,+h));});
   function keep(old){var id=now(old);if(!id||placed[id])return null;placed[id]=1;return id;}
   var source=saved.cases||fromLongShelves(saved.shelves.map(function(row){
     return row.map(function(old){var id=now(old);return id?{id:old,w:byId[id].w}:null;}).filter(Boolean);
@@ -545,8 +558,10 @@ function markCss(type,color,u){
 
 /* softcover unless the book has been marked as a hardcover */
 function formatOf(b){return state.formats[b.id]==='hard'?'hard':'soft';}
+/* the height chosen for a book, or its generated one */
+function heightOf(b){return state.heights[b.id]||b.h;}
 function buildSpine(b){
-  var L=look(b),u=S,w=b.w*u,h=b.h*u,font=L.font;
+  var L=look(b),u=S,w=b.w*u,h=heightOf(b)*u,font=L.font;
   var el=document.createElement('div');
   el.className='book '+formatOf(b);
   el.dataset.id=b.id;el.tabIndex=0;el.setAttribute('role','button');
@@ -560,6 +575,29 @@ function buildSpine(b){
     add('left:0;width:'+w+'px;top:'+y+'px;height:'+len+'px;display:flex;align-items:center;justify-content:center;overflow:hidden',
       '<span style="writing-mode:vertical-rl;white-space:nowrap;text-align:center;font-family:'+font.name+';font-weight:'+font.w+';font-size:'+t.fs+'px;line-height:1.08;color:'+(o.color||L.fg)+';opacity:'+(o.op||1)+'">'+t.lines.map(esc).join('<br>')+'</span>');
   }
+  /* The author goes whichever way reads largest: sideways on one line, sideways on two, or upright.
+     If even that is tiny, only the surname is used. */
+  function author(y,len,o){
+    var f=font.f*(font.up?1.12:1),max=11*u,wide=w*(o.wf?.82:1);
+    function longest(l){return Math.max.apply(null,l.map(function(x){return x.length;}));}
+    function best(name){
+      var words=(font.up?name.toUpperCase():name).split(' ');
+      var all=[{lines:[words.join(' ')],side:true}];
+      if(words.length>1)all.push({lines:[words.slice(0,-1).join(' '),words[words.length-1]],side:true},{lines:words,side:false});
+      else all.push({lines:words,side:false});
+      all.forEach(function(c){
+        var n=c.lines.length,l=longest(c.lines)*f;
+        c.fs=c.side?Math.min(max,len/l,wide*.8/(n*1.1)):Math.min(max,wide*.84/l,len/(n*1.1));
+      });
+      return all.reduce(function(a,c){return c.fs>a.fs*1.05?c:a;});
+    }
+    var t=best(A);
+    if(t.fs<8*u){var short=best(lastName(b.author));if(short.fs>t.fs)t=short;}
+    var type='font-family:'+font.name+';font-weight:'+font.w+';font-size:'+Math.max(t.fs,5.5*u)+'px;line-height:1.08;color:'+(o.color||L.fg)+';opacity:'+(o.op||1);
+    var box='left:0;width:'+w+'px;top:'+y+'px;height:'+len+'px;display:flex;align-items:center;justify-content:center;overflow:hidden';
+    if(t.side)add(box,'<span style="writing-mode:vertical-rl;white-space:nowrap;text-align:center;'+type+'">'+t.lines.map(esc).join('<br>')+'</span>');
+    else add(box+';flex-direction:column;'+type,t.lines.map(function(x){return '<span style="white-space:nowrap">'+esc(x)+'</span>';}).join(''));
+  }
   function mark(y,size,color){add('left:'+((w-size)/2)+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px;'+markCss(L.mark,color,u));}
   var T=b.spine,A=shortName(b.author);
   var layouts={
@@ -569,7 +607,7 @@ function buildSpine(b){
       add('left:0;right:0;bottom:'+(.06*h)+'px;height:'+(3*u)+'px;background:'+L.ac);
       add('left:0;right:0;bottom:'+(.06*h+6*u)+'px;height:'+u+'px;background:'+L.ac);
       vtext(.15*h,.5*h,T,w*.6);
-      vtext(.69*h,.17*h,A,w*.4,{noWrap:1,op:.85});
+      author(.69*h,.17*h,{op:.85});
     },
     banded:function(){
       add('left:0;right:0;top:0;height:'+(.2*h)+'px;background:'+L.ac);
@@ -581,25 +619,25 @@ function buildSpine(b){
       add('left:0;right:0;top:'+(.62*h)+'px;height:'+(.38*h)+'px;background:'+L.ac);
       add('left:0;right:0;top:'+(.62*h)+'px;height:'+(2*u)+'px;background:'+L.fg);
       vtext(.07*h,.52*h,T,w*.62);
-      vtext(.65*h,.31*h,A,w*.45,{noWrap:1,color:readable(L.ac)});
+      author(.65*h,.31*h,{color:readable(L.ac)});
     },
     ornate:function(){
       add('left:'+(3*u)+'px;right:'+(3*u)+'px;top:'+(3*u)+'px;bottom:'+(3*u)+'px;border:'+Math.max(1,u)+'px solid '+L.ac);
       vtext(.11*h,.52*h,T,w*.55,{wf:.7});
       var s=Math.min(w*.3,6*u);
       add('left:'+((w-s)/2)+'px;top:'+(.67*h)+'px;width:'+s+'px;height:'+s+'px;background:'+L.ac+';clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)');
-      vtext(.73*h,.18*h,A,w*.38,{noWrap:1,wf:.7,op:.85});
+      author(.73*h,.18*h,{wf:.7,op:.85});
     },
     minimal:function(){
       var d=Math.min(w*.35,7*u);
       add('left:'+((w-d)/2)+'px;top:'+(.06*h)+'px;width:'+d+'px;height:'+d+'px;border-radius:50%;background:'+L.ac);
       vtext(.14*h,.58*h,T,w*.66);
-      vtext(.76*h,.2*h,A,w*.4,{noWrap:1,op:.8});
+      author(.76*h,.2*h,{op:.8});
     },
     label:function(){
       add('left:'+(w*.08)+'px;right:'+(w*.08)+'px;top:'+(.1*h)+'px;height:'+(.56*h)+'px;background:'+L.fg+';box-shadow:0 0 0 '+u+'px '+L.ac);
       vtext(.12*h,.52*h,T,w*.55,{wf:.7,color:L.bg});
-      vtext(.73*h,.22*h,A,w*.4,{noWrap:1});
+      author(.73*h,.22*h,{});
     },
     raised:function(){
       [.07,.22,.7,.85].forEach(function(y){
@@ -607,7 +645,7 @@ function buildSpine(b){
         add('left:0;right:0;top:'+(y*h+7*u)+'px;height:'+u+'px;background:'+L.ac);
       });
       vtext(.27*h,.41*h,T,w*.58);
-      vtext(.74*h,.1*h,A,w*.34,{noWrap:1,op:.85});
+      author(.74*h,.1*h,{op:.85});
     },
     stripes:function(){
       [0,1,2].forEach(function(i){
@@ -615,19 +653,19 @@ function buildSpine(b){
         add('left:0;right:0;bottom:'+(.04*h+i*5*u)+'px;height:'+(2.5*u)+'px;background:'+L.ac);
       });
       vtext(.17*h,.5*h,T,w*.64);
-      vtext(.69*h,.17*h,A,w*.4,{noWrap:1,op:.85});
+      author(.69*h,.17*h,{op:.85});
     },
     edge:function(){
       add('left:0;top:0;bottom:0;width:'+(w*.18)+'px;background:'+L.ac);
       var inner='left:'+(w*.18)+'px;width:'+(w*.82)+'px;';
       vtext(.07*h,.62*h,T,w*.55,{wf:.65}); el.lastChild.style.cssText+=';'+inner;
-      vtext(.73*h,.22*h,A,w*.36,{noWrap:1,wf:.65,op:.85}); el.lastChild.style.cssText+=';'+inner;
+      author(.73*h,.22*h,{wf:.65,op:.85}); el.lastChild.style.cssText+=';'+inner;
     },
     capped:function(){
       add('left:0;right:0;top:0;height:'+(.08*h)+'px;background:'+L.ac);
       add('left:0;right:0;bottom:0;height:'+(.26*h)+'px;background:'+L.ac);
       vtext(.12*h,.58*h,T,w*.64);
-      vtext(.76*h,.22*h,A,w*.42,{noWrap:1,color:readable(L.ac)});
+      author(.76*h,.22*h,{color:readable(L.ac)});
     },
     diamond:function(){
       var d=Math.min(w*.8,24*u);
@@ -635,7 +673,7 @@ function buildSpine(b){
       mark(.14*h-d*.18,d*.36,readable(L.ac));
       vtext(.24*h,.5*h,T,w*.62);
       add('left:'+(w*.2)+'px;right:'+(w*.2)+'px;top:'+(.76*h)+'px;height:'+u+'px;background:'+L.ac);
-      vtext(.78*h,.19*h,A,w*.38,{noWrap:1,op:.85});
+      author(.78*h,.19*h,{op:.85});
     },
     stack:function(){
       var words=(font.up?T.toUpperCase():T).split(' '),longest=Math.max.apply(null,words.map(function(x){return x.length;}));
@@ -1079,6 +1117,8 @@ function fillDetail(){
    '<div class="format" role="group" aria-label="Format"><span>Format</span>'+[['hard','Hardcover'],['soft','Softcover']].map(function(f){
      return '<button data-act="'+f[0]+'" aria-pressed="'+(formatOf(b)===f[0])+'">'+f[1]+'</button>';
    }).join('')+'</div>'+
+   '<div class="height"><label for="bookh">Height</label><div class="scale"><input type="range" id="bookh" min="'+MIN_H+'" max="'+MAX_H+'" step="0.5" value="'+heightOf(b)+'">'+ticks()+'</div>'+
+   '<button data-act="autoh"'+(state.heights[b.id]?'':' disabled')+'>Reset</button></div>'+
    '<div class="acts">'+(on?
    '<button data-act="left"'+(at.p===0?' disabled':'')+'>← Left</button><button data-act="right"'+(at.p===n-1?' disabled':'')+'>Right →</button>'+
    '<button data-act="up"'+(at.r===0?' disabled':'')+'>Shelf ↑</button><button data-act="down"'+(at.r===rows.length-1?' disabled':'')+'>Shelf ↓</button>':
@@ -1107,11 +1147,33 @@ detail.addEventListener('click',function(e){
     else{snapshot();takeOut(id);state.cases[spot.c].shelves[spot.r].push(id);}
   }else if(act==='hard'||act==='soft'){
     state.formats[id]=act;
+  }else if(act==='autoh'){
+    delete state.heights[id];
   }else if(act==='look'){
     state.variants[id]=(state.variants[id]||0)+1;
   }
   save();render();fillDetail();
   var el=bookEl(id);if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+});
+
+/* Resize the spine live while the slider moves; only that book is rebuilt, so the slider keeps focus. */
+detail.addEventListener('input',function(e){
+  if(e.target.id!=='bookh'||!pulled)return;
+  e.target.value=toTick(+e.target.value);
+  state.heights[pulled]=+e.target.value;
+  var old=bookEl(pulled);
+  if(old){var el=buildSpine(byId[pulled]);el.classList.add('pulled');old.parentNode.replaceChild(el,old);fitText();markSelected();}
+  detail.querySelector('[data-act="autoh"]').disabled=false;
+});
+detail.addEventListener('change',function(e){if(e.target.id==='bookh')save();});
+/* arrow keys step from tick to tick, including from a generated height that sits between two */
+detail.addEventListener('keydown',function(e){
+  var dir={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];
+  if(e.target.id!=='bookh'||!dir)return;
+  e.preventDefault();
+  var at=(+e.target.value-MIN_H)/TICK_H,next=dir>0?Math.floor(at)+1:Math.ceil(at)-1;
+  e.target.value=toTick(MIN_H+next*TICK_H);
+  e.target.dispatchEvent(new Event('input',{bubbles:true}));save();
 });
 
 /* ---------- boot ---------- */

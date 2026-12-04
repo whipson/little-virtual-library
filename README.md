@@ -4,6 +4,11 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.7
+
+- Resize a book's height with a slider in the book details; it stops on tick marks so books can be matched, and Reset restores the original
+- Larger author names on spines: they turn upright or wrap when that reads bigger, falling back to the surname
+
 ## v0.0.6
 
 - Each book can be a hardcover (rounded corners, visible boards) or a softcover (square corners, pages flush with the cover); choose in the book details
@@ -47,4 +52,4 @@ Open `index.html` and choose **Import CSV**. Required columns: `Title`, `Spine T
 - The first import shelves everything by author. Later imports keep your arrangement and put new books in the cart.
 - The books and layout are stored only in this browser. Don't commit your CSV.
 
-Not yet: layout backup, per-book edits, cross-device persistence.
+Not yet: layout backup, editing book data, cross-device persistence.
