@@ -4,6 +4,12 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.11
+
+- Drop a book (or a selection) anywhere away from the shelves to unshelve it; Undo brings it back
+- The unshelved section is always there as a drop target, and collapses to a single bar
+- Books can be reordered within the unshelved section
+
 ## v0.0.10
 
 - Placards on any shelf: click the front edge of a shelf to add one, in a left, centre or right position
@@ -65,7 +71,7 @@ Open `index.html` and choose **Import CSV**. Required columns: `Title`, `Spine T
 - `Spine Title` goes on spines and covers; `Title` shows in the book details.
 - Half-star ratings are supported, negative years show as BCE, and a blank page count gets the median width.
 - Click a name plate to style, resize, lock, move or remove that bookcase.
-- The first import shelves everything by author. Later imports keep your arrangement and put new books in the cart.
+- The first import shelves everything by author. Later imports keep your arrangement and put new books in the unshelved section.
 - The books and layout are stored only in this browser. Don't commit your CSV.
 
 Not yet: layout backup, editing book data, cross-device persistence.

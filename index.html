@@ -179,10 +179,18 @@ button:disabled:hover{background:#1b2e32}
 .info .au{margin:0 0 8px;color:var(--muted);font-size:14px}
 .stars{position:relative;display:inline-block;color:rgba(255,255,255,.2);letter-spacing:.1em;font-size:15px;white-space:nowrap}
 .stars span{position:absolute;left:0;top:0;overflow:hidden;color:var(--lamp)}
-.cart{flex:none;background:var(--panel);border-top:2px solid var(--ash-d);padding:6px 16px 0}
+.cart{-webkit-user-select:none;user-select:none;flex:none;background:var(--panel);border-top:2px solid var(--ash-d);padding:6px 16px 0}
 .cart[hidden],.empty[hidden]{display:none}
-.cart p{margin:0 0 4px;font-size:12px;color:var(--muted)}
+.cart.closed{padding-bottom:6px}
+.cart-bar{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 4px;padding:2px 0;font-size:12px;text-align:left;color:var(--muted);background:none;border:0;border-radius:4px}
+.cart.closed .cart-bar{margin:0}
+.cart-bar:hover{background:none;color:var(--ink)}
+.cart-bar i{width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.cart-bar[aria-expanded="false"] i{transform:rotate(-45deg)}
 .cart .books{height:auto;overflow-x:auto;gap:2px}
+.cart .books[hidden]{display:none}
+.cart.target{background:#264044;outline:1.5px dashed var(--lamp);outline-offset:-3px}
+.cart.target .cart-bar{color:var(--lamp)}
 .empty{position:absolute;inset:0;margin:auto;width:min(420px,calc(100% - 32px));height:max-content;z-index:5;background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:20px;text-align:center}
 .bays{flex-wrap:wrap}
 dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:14px 0;font-size:13px}
@@ -235,8 +243,8 @@ dd{margin:0}
     <div class="inner"><div class="wall" id="wall"></div><div class="floor"></div></div>
   </div>
 </main>
-<div class="cart" id="cart" hidden><p id="cartlbl"></p><div class="books" id="cartbooks"></div></div>
-<div class="hint">Drag a book to reshelve it (press and hold on touch). Click a book to pull it out, or a name plate to style its bookcase. Click a shelf’s front edge to add a placard. Shift+click selects a range, Ctrl/⌘+click picks single books. Arrow keys walk the room. Layout is saved in this browser. <span id="msg" role="status"></span></div>
+<div class="cart" id="cart" hidden><button class="cart-bar" id="cartbar" aria-expanded="true" aria-controls="cartbooks"><i aria-hidden="true"></i><span id="cartlbl"></span></button><div class="books" id="cartbooks"></div></div>
+<div class="hint">Drag a book to reshelve it (press and hold on touch), or drop it away from the shelves to unshelve it. Click a book to pull it out, or a name plate to style its bookcase. Click a shelf’s front edge to add a placard. Shift+click selects a range, Ctrl/⌘+click picks single books. Arrow keys walk the room. Layout is saved in this browser. <span id="msg" role="status"></span></div>
 
 <aside id="detail" role="dialog" aria-label="Book details" hidden></aside>
 <aside id="editor" role="dialog" aria-label="Bookcase settings" hidden></aside>
@@ -953,9 +961,22 @@ function fitDetail(){
     while((el.scrollWidth>el.clientWidth||el.offsetHeight>max)&&fs>6){fs-=.5;el.style.fontSize=fs+'px';}
   });
 }
-var hadCart=false,rendered=false;
+/* whether the unshelved panel is folded away: a view preference, not part of the layout */
+var CART_PREF='virtual-library-cart-closed',cartClosed=false,rendered=false;
+try{cartClosed=localStorage.getItem(CART_PREF)==='1';}catch(e){}
+function cartLabel(){
+  var n=state.cart.length;
+  $('cartlbl').textContent='Unshelved · '+n+(n===1?' book':' books')+(cartClosed||!n?'':'. Drag onto a shelf.');
+}
+function showCart(){
+  $('cart').hidden=!BOOKS.length;
+  $('cartbar').setAttribute('aria-expanded',String(!cartClosed));
+  $('cartbooks').hidden=cartClosed||!state.cart.length;
+  $('cart').classList.toggle('closed',$('cartbooks').hidden);
+  $('cartbar').title=cartClosed?'Show unshelved books':'Hide unshelved books';
+  cartLabel();
+}
 function render(){
-  if(hadCart!==!!state.cart.length){hadCart=!!state.cart.length;autoZoom();}
   document.documentElement.style.setProperty('--S',S);
   /* stay anchored to the floor when case heights change */
   var fromFloor=scroller.scrollHeight-scroller.clientHeight-scroller.scrollTop;
@@ -995,10 +1016,11 @@ function render(){
     if(trim.plinth)part('plinth');
     wall.appendChild(box);
   });
-  var cb=$('cartbooks');cb.textContent='';
+  var cb=$('cartbooks'),cartAt=cb.scrollLeft;cb.textContent='';cb.style.minHeight='';
   state.cart.forEach(function(id){cb.appendChild(buildSpine(byId[id]));});
-  $('cart').hidden=!state.cart.length;
-  $('cartlbl').textContent='Unshelved cart · '+state.cart.length+(state.cart.length===1?' book':' books')+'. Drag onto a shelf.';
+  $('cart').classList.remove('target');
+  showCart();
+  cb.scrollLeft=cartAt;
   $('empty').hidden=!!BOOKS.length;
   buildBayButtons();
   $('addcase').disabled=!BOOKS.length;
@@ -1023,7 +1045,8 @@ function autoZoom(){
     return Math.max(a,c.trim.reduce(function(x,t){return x+(h[t]||0);},0));
   },0);
   var total=TOP+PLATE+extra+rows*(SH+PLANK)+FLOOR;
-  if(state.cart.length){total+=SH;avail-=30;}
+  if(BOOKS.length)avail-=30;
+  if(state.cart.length&&!cartClosed)total+=SH;
   S=Math.max(.6,Math.min(1.1,Math.round(avail/total*20)/20));
 }
 
@@ -1145,7 +1168,7 @@ editor.addEventListener('change',function(e){
     snapshot();
     var had=c.placards.length,n=resize(c,+$('cwidth').value,+$('crows').value),gone=had-c.placards.length;
     autoZoom();changed();
-    say((n?n+(n===1?' book':' books')+' no longer fit and moved to the cart. ':'')+(gone?gone+(gone===1?' placard':' placards')+' removed with the shelves; Undo brings '+(gone===1?'it':'them')+' back.':''));
+    say((n?n+(n===1?' book':' books')+' no longer fit and were unshelved. ':'')+(gone?gone+(gone===1?' placard':' placards')+' removed with the shelves; Undo brings '+(gone===1?'it':'them')+' back.':''));
   }
 });
 editor.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='cname')e.target.blur();});
@@ -1326,7 +1349,7 @@ function importText(text){
   var prev=BOOKS.length?layoutData():loadSaved();
   closeDetail();closeEditor();plEdit=null;selected={};anchor=null;setBooks(list);restore(prev);save();rendered=false;
   try{localStorage.setItem(DATA,text);}catch(e){say('Imported, but the browser could not keep a copy.');autoZoom();render();return;}
-  say('Imported '+list.length+' books'+(state.cart.length?', '+state.cart.length+' in the cart.':'.'));
+  say('Imported '+list.length+' books'+(state.cart.length?', '+state.cart.length+' unshelved.':'.'));
   autoZoom();render();
 }
 $('import').onclick=function(){$('file').click();};
@@ -1365,15 +1388,18 @@ scroller.addEventListener('pointerdown',function(e){
 
 /* ---------- drag to reshelve ---------- */
 var drag=null,raf=0;
+/* how far (in units) from a shelf a drop still counts as aimed at it */
+var REACH=24;
+function within(el,x,y){var r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;}
 function shelfAt(x,y){
-  var sr=scroller.getBoundingClientRect();
+  var reach=REACH*S,sr=scroller.getBoundingClientRect();
   if(x<sr.left||x>sr.right||y<sr.top||y>sr.bottom)return null;
   var best=null,bd=1e9;
   Array.prototype.forEach.call(wall.querySelectorAll('.shelf'),function(sec){
     var r=sec.getBoundingClientRect();
-    if(x<r.left||x>r.right)return;
+    if(x<r.left-reach||x>r.right+reach)return;
     var d=y<r.top?r.top-y:(y>r.bottom?y-r.bottom:0);
-    if(d<bd){bd=d;best=sec;}
+    if(d<=reach&&d<bd){bd=d;best=sec;}
   });
   return best;
 }
@@ -1381,7 +1407,9 @@ function updateDrop(){
   if(!drag||!drag.started)return;
   var sec=shelfAt(drag.x,drag.y);
   Array.prototype.forEach.call(wall.querySelectorAll('.shelf'),function(s){s.classList.remove('target','full');});
-  if(!sec){drag.valid=false;drag.noRoom=false;return;}
+  $('cart').classList.remove('target');drag.unshelve=false;
+  if(!sec){drag.valid=false;drag.noRoom=false;aimUnshelved();return;}
+  cartLabel();
   var ci=+sec.dataset.c,ri=+sec.dataset.r,books=sec.querySelector('.books');
   if(!hasRoomFor(ci,ri,drag.ids)){drag.valid=false;drag.noRoom=true;sec.classList.add('full');return;}
   drag.noRoom=false;
@@ -1392,6 +1420,34 @@ function updateDrop(){
   sec.classList.add('target');
   drag.valid=true;drag.c=ci;drag.r=ri;drag.index=idx;
 }
+/* Away from every shelf: the books will be unshelved. Over the open panel they can be placed among the others. */
+function aimUnshelved(){
+  var d=drag,cb=$('cartbooks'),open=!cb.hidden&&within(cb,d.x,d.y);
+  var inside=d.x>=0&&d.y>=0&&d.x<window.innerWidth&&d.y<window.innerHeight;
+  d.unshelve=inside&&(open||d.ids.some(function(id){return !!locate(id);}));
+  d.cartIndex=null;
+  if(open){
+    var items=Array.prototype.filter.call(cb.children,function(c){return c.classList.contains('book')&&!c.classList.contains('dragging');});
+    var idx=0;
+    items.forEach(function(c){var r=c.getBoundingClientRect();if(r.left+r.width/2<d.x)idx++;});
+    cb.insertBefore(d.gap,items[idx]||null);d.cartIndex=idx;
+  }else if(d.gap.parentNode)d.gap.parentNode.removeChild(d.gap);
+  if(d.unshelve){$('cart').classList.add('target');$('cartlbl').textContent='Release to unshelve '+(d.ids.length>1?d.ids.length+' books':'this book');}
+  else cartLabel();
+}
+/* Over the open panel the books go where the gap is; anywhere else away from the shelves, to the front. */
+function unshelve(d){
+  var moving=d.cartIndex===null?d.ids.filter(function(id){return !!locate(id);}):d.ids;
+  var before=JSON.stringify(state.cart),shelved=moving.some(function(id){return !!locate(id);});
+  var next=state.cart.filter(function(id){return moving.indexOf(id)<0;});
+  Array.prototype.splice.apply(next,[d.cartIndex||0,0].concat(moving));
+  if(!shelved&&JSON.stringify(next)===before)return 0;
+  snapshot();
+  moving.forEach(takeOut);
+  state.cart=next;
+  save();
+  return shelved?moving.length:0;
+}
 function startDrag(){
   var d=drag,rect=d.el.getBoundingClientRect();
   d.started=true;d.valid=false;closeEditor();
@@ -1400,6 +1456,7 @@ function startDrag(){
   d.ids=selected[d.id]?selection():[d.id];
   var total=usedUnits(d.ids)*S;
   var g=document.createElement('div');g.className='gap';g.style.width=total+'px';g.style.height=rect.height+'px';
+  var cb=$('cartbooks');if(!cb.hidden)cb.style.minHeight=cb.offsetHeight+'px';
   d.gap=g;d.el.parentNode.insertBefore(g,d.el);
   var ghost=d.el.cloneNode(true);ghost.classList.remove('pulled');ghost.classList.add('ghost');ghost.style.width=rect.width+'px';ghost.style.height=rect.height+'px';
   document.body.appendChild(ghost);d.ghost=ghost;
@@ -1415,7 +1472,12 @@ function tick(){
   var sr=scroller.getBoundingClientRect(),edge=70,v=0;
   if(drag.x<sr.left+edge)v=-Math.ceil((sr.left+edge-drag.x)/6);
   else if(drag.x>sr.right-edge)v=Math.ceil((drag.x-(sr.right-edge))/6);
-  if(v)scroller.scrollLeft+=v;
+  var cb=$('cartbooks');
+  if(!cb.hidden&&within(cb,drag.x,drag.y)){
+    var cr=cb.getBoundingClientRect();
+    if(drag.x<cr.left+edge)cb.scrollLeft-=Math.ceil((cr.left+edge-drag.x)/6);
+    else if(drag.x>cr.right-edge)cb.scrollLeft+=Math.ceil((drag.x-(cr.right-edge))/6);
+  }else if(v)scroller.scrollLeft+=v;
   if(drag.y>sr.top&&drag.y<sr.top+40)scroller.scrollTop-=8;
   else if(drag.y<sr.bottom&&drag.y>sr.bottom-40)scroller.scrollTop+=8;
   updateDrop();
@@ -1426,14 +1488,20 @@ function endDrag(commit){
   if(d.timer)clearTimeout(d.timer);
   if(d.started){
     if(d.ghost)d.ghost.remove();
-    if(commit&&d.valid){
+    var gone=0;
+    if(commit&&d.unshelve){
+      gone=unshelve(d);
+      if(gone&&d.cartIndex===null)$('cartbooks').scrollLeft=0;
+    }else if(commit&&d.valid){
       snapshot();
       d.ids.forEach(takeOut);
       Array.prototype.splice.apply(state.cases[d.c].shelves[d.r],[d.index,0].concat(d.ids));
       save();
     }
     render();
+    if(gone&&d.cartIndex===null)$('cartbooks').scrollLeft=0;
     if(commit&&!d.valid&&d.noRoom)say(d.ids.length>1?'Those '+d.ids.length+' books do not fit on that shelf.':'That book does not fit on that shelf.');
+    else if(gone)say((gone>1?gone+' books':'Book')+' unshelved. Undo brings '+(gone>1?'them':'it')+' back.');
     else if(d.ids.length>1)sayCount();
   }
 }
@@ -1446,6 +1514,15 @@ function press(e){
 }
 wall.addEventListener('pointerdown',press);
 $('cartbooks').addEventListener('pointerdown',press);
+/* a stray text selection must not turn a book drag into the browser's own drag, which cancels it */
+window.addEventListener('dragstart',function(e){if(drag)e.preventDefault();});
+$('cartbar').onclick=function(){
+  cartClosed=!cartClosed;
+  try{localStorage.setItem(CART_PREF,cartClosed?'1':'0');}catch(e){}
+  /* don't leave hidden books selected, where a drag would carry them along unseen */
+  if(cartClosed){state.cart.forEach(function(id){delete selected[id];});markSelected();sayCount();}
+  render();
+};
 window.addEventListener('pointermove',function(e){
   if(!drag)return;
   drag.x=e.clientX;drag.y=e.clientY;
@@ -1534,7 +1611,7 @@ function fillDetail(){
    '<div class="cover-wrap">'+coverHTML(b)+'<div class="info"><h2>'+esc(b.title)+'</h2><p class="au">'+esc(b.author)+'</p>'+
    stars(b.rating)+'</div></div>'+
    '<dl><dt>Pages</dt><dd>'+(b.pages||'Unknown')+'</dd><dt>Published</dt><dd>'+year(b.pub)+'</dd>'+
-   '<dt>Read</dt><dd>'+esc(b.read||'Unknown')+'</dd><dt>Shelved</dt><dd>'+(on?esc(caseName(at.c))+', shelf '+(at.r+1)+', position '+(at.p+1)+' of '+n:'In the unshelved cart')+'</dd></dl>'+
+   '<dt>Read</dt><dd>'+esc(b.read||'Unknown')+'</dd><dt>Shelved</dt><dd>'+(on?esc(caseName(at.c))+', shelf '+(at.r+1)+', position '+(at.p+1)+' of '+n:'Unshelved')+'</dd></dl>'+
    '<div class="format" role="group" aria-label="Format"><span>Format</span>'+[['hard','Hardcover'],['soft','Softcover']].map(function(f){
      return '<button data-act="'+f[0]+'" aria-pressed="'+(formatOf(b)===f[0])+'">'+f[1]+'</button>';
    }).join('')+'</div>'+
