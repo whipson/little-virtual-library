@@ -4,6 +4,12 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.10
+
+- Placards on any shelf: click the front edge of a shelf to add one, in a left, centre or right position
+- Faint plus marks show the free positions while you move or scroll, and fade when you pause
+- Click a placard to rename or remove it; drag it to another position, shelf or bookcase
+
 ## v0.0.9
 
 - Each book's design is split into parts you can change in the book details: font and palette (shared by spine and cover), then typesetting and motif for the spine and for the cover

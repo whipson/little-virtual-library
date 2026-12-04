@@ -67,6 +67,22 @@ button:disabled:hover{background:#1b2e32}
 .plank{height:calc(15px*var(--S));background:var(--grain-h,linear-gradient(transparent,transparent)),var(--plank);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.28),0 6px 10px rgba(0,0,0,.3);position:relative;z-index:1}
 .shelf.full .books{background:rgba(226,87,63,.2);outline:2px solid #e2573f}
 .shelf.target .plank{filter:brightness(1.2)}
+/* placards: three equal slots hanging from the front edge of each shelf board, below the books */
+.slot{position:absolute;z-index:2;top:calc(214px*var(--S));height:calc(16px*var(--S));width:calc(100%/3);display:flex;justify-content:center;align-items:stretch}
+.slot>*{font:400 calc(13px*var(--S))/1 var(--display);border-radius:2px;padding:0 calc(8px*var(--S))}
+.slot .add{width:calc(28px*var(--S));padding:0;opacity:0;color:#2a1d05;background:rgba(246,221,164,.9);border:0;box-shadow:0 1px 4px rgba(0,0,0,.4);transition:opacity .9s ease}
+/* a faint hint while the visitor is moving about; it fades once they settle */
+.wall.active .slot .add{opacity:.38;transition-duration:.25s}
+.wall .slot .add:hover,.wall .slot .add:focus-visible{opacity:1;transition-duration:.12s}
+.slot .placard,.slot input{max-width:calc(100% - 8px*var(--S));min-width:calc(54px*var(--S));color:#2a1d05;background:linear-gradient(#fbf3dc,#e9dab2);border:1px solid #7d6130;box-shadow:0 0 0 1px #c9a35c,0 2px 4px rgba(0,0,0,.45)}
+.slot .placard{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:grab;touch-action:none;line-height:calc(14px*var(--S))}
+.slot .placard:hover{background:#fff8e4}
+.slot input{width:calc(100% - 30px*var(--S));text-align:center;user-select:text;-webkit-user-select:text}
+.slot .del{margin-left:3px;padding:0 calc(5px*var(--S));font:600 calc(10px*var(--S))/1 var(--ui);color:#2a1d05;background:#e9dab2;border:1px solid #7d6130}
+.slot.moving .placard{opacity:.35}
+.slot.drop{background:rgba(255,207,122,.35);outline:1.5px dashed var(--lamp)}
+.slot.taken{background:rgba(226,87,63,.45);outline:1.5px solid #e2573f}
+.placard.ghost{position:fixed;z-index:60;pointer-events:none;overflow:hidden;white-space:nowrap;color:#2a1d05;background:#fbf3dc;border:1px solid #7d6130;border-radius:2px;text-align:center;box-shadow:0 10px 18px rgba(0,0,0,.5)}
 .floor{flex:none;height:calc(26px*var(--S));background:repeating-linear-gradient(90deg,#3a2f22 0 calc(120px*var(--S)),#2f2519 calc(120px*var(--S)) calc(122px*var(--S))),#2f2519;box-shadow:inset 0 14px 14px -8px rgba(0,0,0,.6)}
 
 .book{position:relative;flex:none;overflow:hidden;border-radius:2px 2px 0 0;cursor:grab;transition:transform .16s ease;touch-action:manipulation}
@@ -220,7 +236,7 @@ dd{margin:0}
   </div>
 </main>
 <div class="cart" id="cart" hidden><p id="cartlbl"></p><div class="books" id="cartbooks"></div></div>
-<div class="hint">Drag a book to reshelve it (press and hold on touch). Click a book to pull it out, or a name plate to style its bookcase. Shift+click selects a range, Ctrl/⌘+click picks single books. Arrow keys walk the room. Layout is saved in this browser. <span id="msg" role="status"></span></div>
+<div class="hint">Drag a book to reshelve it (press and hold on touch). Click a book to pull it out, or a name plate to style its bookcase. Click a shelf’s front edge to add a placard. Shift+click selects a range, Ctrl/⌘+click picks single books. Arrow keys walk the room. Layout is saved in this browser. <span id="msg" role="status"></span></div>
 
 <aside id="detail" role="dialog" aria-label="Book details" hidden></aside>
 <aside id="editor" role="dialog" aria-label="Bookcase settings" hidden></aside>
@@ -472,7 +488,7 @@ function newCase(o){
   o=o||{};
   var n=1;while(state.cases.some(function(c){return c.id==='c'+n;}))n++;
   var st=styleOf(o);
-  return {id:'c'+n,name:o.name||'',material:st.material,finish:st.finish,trim:st.trim,width:o.width||600,locked:!!o.locked,shelves:emptyRows(o.rows||3)};
+  return {id:'c'+n,name:o.name||'',material:st.material,finish:st.finish,trim:st.trim,width:o.width||600,locked:!!o.locked,shelves:emptyRows(o.rows||3),placards:[]};
 }
 function caseName(i){return state.cases[i].name||'Bookcase '+(i+1);}
 /* Pour books, in order, into the given cases (left to right, top to bottom). Returns the ones that did not fit. */
@@ -558,6 +574,11 @@ function restore(saved){
         var id=keep(old);if(!id)return;
         if(used+byId[id].w>c.width+.01)cart.push(id);else{c.shelves[r].push(id);used+=byId[id].w;}
       });
+    });
+    (sc.placards||[]).forEach(function(p){
+      if(!p||typeof p.text!=='string'||!p.text.trim())return;
+      if(!(p.r>=0&&p.r<c.shelves.length&&p.r%1===0)||[0,1,2].indexOf(p.slot)<0||placardAt(c,p.r,p.slot))return;
+      c.placards.push({r:p.r,slot:p.slot,text:p.text.slice(0,PLACARD_MAX)});
     });
     state.cases.push(c);
   });
@@ -938,7 +959,9 @@ function render(){
   document.documentElement.style.setProperty('--S',S);
   /* stay anchored to the floor when case heights change */
   var fromFloor=scroller.scrollHeight-scroller.clientHeight-scroller.scrollTop;
-  wall.textContent='';
+  /* keep a half-typed placard across redraws (fonts arriving, window resizing) */
+  if(plEdit){var typing=wall.querySelector('.slot input');if(typing)plEdit.value=typing.value;}
+  redrawing=true;wall.textContent='';redrawing=false;
   state.cases.forEach(function(c,ci){
     var look_=surface(c),m=MATERIALS[c.material],box=document.createElement('section');
     var trim={};if(takesOrnament(c.material))c.trim.forEach(function(t){trim[t]=1;});
@@ -965,7 +988,9 @@ function render(){
       var bk=document.createElement('div');bk.className='books';
       ids.forEach(function(id){bk.appendChild(buildSpine(byId[id]));});
       var pl=document.createElement('div');pl.className='plank';
-      sec.appendChild(bk);sec.appendChild(pl);body.appendChild(sec);
+      sec.appendChild(bk);sec.appendChild(pl);
+      for(var s=0;s<3;s++)sec.appendChild(slotEl(ci,r,s));
+      body.appendChild(sec);
     });
     if(trim.plinth)part('plinth');
     wall.appendChild(box);
@@ -981,6 +1006,7 @@ function render(){
   fitDetail();
   if(pulled){var el=bookEl(pulled);if(el)el.classList.add('pulled');}
   markSelected();
+  var field=wall.querySelector('.slot input');if(field)field.focus({preventScroll:true});
   $('count').textContent=BOOKS.length?BOOKS.length+' books':'';
   scroller.scrollTop=scroller.scrollHeight-scroller.clientHeight-fromFloor;
   updateBays();
@@ -1033,7 +1059,7 @@ function setZoom(ns){
 $('zin').onclick=function(){setZoom(S+.1);};$('zout').onclick=function(){setZoom(S-.1);};
 document.addEventListener('keydown',function(e){
   var tn=e.target&&e.target.tagName;
-  if(e.key==='Escape'){if(drag&&drag.started){endDrag(false);return;}closeDetail();closeEditor();clearSelection();return;}
+  if(e.key==='Escape'){if(drag&&drag.started){endDrag(false);return;}if(plDrag&&plDrag.started){endPlacardDrag(false);return;}closeDetail();closeEditor();clearSelection();return;}
   if(tn==='SELECT'||tn==='INPUT')return;
   if(tn==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='ArrowLeft'){walk(-1);e.preventDefault();}
@@ -1091,6 +1117,7 @@ function resize(c,width,rows){
   while(c.shelves.length>rows)out=c.shelves.pop().concat(out);
   while(c.shelves.length<rows)c.shelves.push([]);
   c.width=width;
+  c.placards=c.placards.filter(function(p){return p.r<rows;});
   c.shelves.forEach(function(r){while(usedUnits(r)>width+.01)out.unshift(r.pop());});
   state.cart=state.cart.concat(out);
   return out.length;
@@ -1116,9 +1143,9 @@ editor.addEventListener('change',function(e){
     autoZoom();changed();editor.querySelector('[data-trim="'+t+'"]').focus();
   }else if(e.target.id==='cwidth'||e.target.id==='crows'){
     snapshot();
-    var n=resize(c,+$('cwidth').value,+$('crows').value);
+    var had=c.placards.length,n=resize(c,+$('cwidth').value,+$('crows').value),gone=had-c.placards.length;
     autoZoom();changed();
-    say(n?n+(n===1?' book':' books')+' no longer fit and moved to the cart.':'');
+    say((n?n+(n===1?' book':' books')+' no longer fit and moved to the cart. ':'')+(gone?gone+(gone===1?' placard':' placards')+' removed with the shelves; Undo brings '+(gone===1?'it':'them')+' back.':''));
   }
 });
 editor.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='cname')e.target.blur();});
@@ -1145,12 +1172,159 @@ $('addcase').onclick=function(){
   openEditor(state.cases.length-1);goBay(state.cases.length-1);
 };
 
+/* ---------- shelf placards ---------- */
+/* Stored on the bookcase as {r: shelf, slot: 0 left, 1 centre, 2 right, text}; they belong to the shelf, not its books. */
+var plEdit=null,redrawing=false,plDrag=null,PLACARD_MAX=40,SLOT_NAMES=['left','centre','right'];
+function placardAt(c,r,slot){return c.placards.filter(function(p){return p.r===r&&p.slot===slot;})[0]||null;}
+function slotEl(ci,r,slot){
+  var p=placardAt(state.cases[ci],r,slot),box=document.createElement('div');
+  box.className='slot';box.dataset.c=ci;box.dataset.r=r;box.dataset.s=slot;box.style.left=(slot*100/3)+'%';
+  var where=SLOT_NAMES[slot]+' of shelf '+(r+1)+', '+caseName(ci);
+  function make(tag,cls,text,label){
+    var el=document.createElement(tag);el.className=cls;el.textContent=text;el.setAttribute('aria-label',label);box.appendChild(el);return el;
+  }
+  if(plEdit&&plEdit.c===ci&&plEdit.r===r&&plEdit.slot===slot){
+    var input=make('input','','','Placard text, '+where);input.type='text';input.maxLength=PLACARD_MAX;input.placeholder='Label';
+    input.value=plEdit.value;
+    if(p){var del=make('button','del','✕','Remove placard');del.title='Remove placard';}
+  }else if(p){
+    var tag=make('button','placard',p.text,'Placard: '+p.text+', '+where);tag.title=p.text+' (click to edit, drag to move)';
+  }else{
+    var add=make('button','add','+','Add a placard, '+where);add.title='Add a placard';
+  }
+  return box;
+}
+function slotNode(c,r,slot){return wall.querySelector('.slot[data-c="'+c+'"][data-r="'+r+'"][data-s="'+slot+'"]');}
+function redrawSlot(c,r,slot){var old=slotNode(c,r,slot);if(old)old.parentNode.replaceChild(slotEl(c,r,slot),old);}
+function editPlacard(c,r,slot){
+  var p=placardAt(state.cases[c],r,slot);
+  closeDetail();closeEditor();clearSelection();
+  plEdit={c:c,r:r,slot:slot,value:p?p.text:''};redrawSlot(c,r,slot);
+  var input=slotNode(c,r,slot).querySelector('input');input.focus({preventScroll:true});input.select();
+}
+/* Close the text box. Keeping an empty label removes the placard; Escape (keep=false) changes nothing. */
+function finishPlacard(keep,remove){
+  var e=plEdit;if(!e)return;
+  var input=wall.querySelector('.slot input'),text=remove?'':(input?input.value:e.value).trim();
+  plEdit=null;
+  var c=state.cases[e.c],p=c&&placardAt(c,e.r,e.slot);
+  if(c&&(keep||remove)&&text!==(p?p.text:'')){
+    snapshot();
+    if(!text)c.placards.splice(c.placards.indexOf(p),1);
+    else if(p)p.text=text;
+    else c.placards.push({r:e.r,slot:e.slot,text:text});
+    save();
+    if(!text)say('Placard removed. Undo brings it back.');
+  }
+  redrawSlot(e.c,e.r,e.slot);
+}
+function refocusSlot(c,r,slot){var el=slotNode(c,r,slot);if(el)el.querySelector('button').focus({preventScroll:true});}
+wall.addEventListener('focusout',function(e){
+  if(redrawing||!plEdit||e.target.tagName!=='INPUT')return;
+  var box=e.target.parentNode;
+  if(e.relatedTarget&&box.contains(e.relatedTarget))return;
+  /* wait for the focus change to finish before swapping elements */
+  var mine=plEdit;setTimeout(function(){if(plEdit===mine&&!box.contains(document.activeElement))finishPlacard(true);},0);
+});
+wall.addEventListener('keydown',function(e){
+  if(!plEdit||!e.target.closest('.slot'))return;
+  var at=plEdit;
+  if(e.key==='Escape'){finishPlacard(false);}
+  else if(e.key==='Enter'&&e.target.tagName==='INPUT'){finishPlacard(true);}
+  else return;
+  e.preventDefault();e.stopPropagation();refocusSlot(at.c,at.r,at.slot);
+});
+/* pressing ✕ must not blur the text box first */
+wall.addEventListener('pointerdown',function(e){if(e.target.classList.contains('del'))e.preventDefault();});
+wall.addEventListener('click',function(e){
+  var t=e.target,box=t.closest&&t.closest('.slot');if(!box)return;
+  var c=+box.dataset.c,r=+box.dataset.r,s=+box.dataset.s;
+  if(t.classList.contains('del')){finishPlacard(false,true);return;}
+  /* e.detail is 0 for keyboard clicks; pointer clicks on a placard are handled on pointerup */
+  if(t.classList.contains('add')||(t.classList.contains('placard')&&e.detail===0)){
+    if(plEdit)finishPlacard(true);
+    editPlacard(c,r,s);
+  }
+});
+
+/* "+" hints show while there is activity and fade after a short pause */
+var idleT=0,IDLE_MS=2000;
+function stirred(){
+  wall.classList.add('active');
+  clearTimeout(idleT);idleT=setTimeout(function(){wall.classList.remove('active');},IDLE_MS);
+}
+['pointermove','pointerdown','wheel','touchmove','keydown'].forEach(function(t){window.addEventListener(t,stirred,{passive:true});});
+scroller.addEventListener('scroll',stirred,{passive:true});
+
+/* dragging a placard: it snaps to whichever free slot is nearest */
+wall.addEventListener('pointerdown',function(e){
+  if(!e.target.classList.contains('placard')||(e.pointerType==='mouse'&&e.button!==0))return;
+  var box=e.target.parentNode;
+  plDrag={c:+box.dataset.c,r:+box.dataset.r,slot:+box.dataset.s,el:e.target,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,started:false,to:null};
+});
+function placardTarget(){
+  var d=plDrag;
+  Array.prototype.forEach.call(wall.querySelectorAll('.slot'),function(s){s.classList.remove('drop','taken');});
+  d.to=null;
+  var sec=shelfAt(d.x,d.y);if(!sec)return;
+  var rect=sec.getBoundingClientRect(),slot=Math.max(0,Math.min(2,Math.floor((d.x-rect.left)/rect.width*3)));
+  var c=+sec.dataset.c,r=+sec.dataset.r,own=c===d.c&&r===d.r&&slot===d.slot;
+  var taken=!own&&!!placardAt(state.cases[c],r,slot);
+  slotNode(c,r,slot).classList.add(taken?'taken':'drop');
+  d.to={c:c,r:r,slot:slot,taken:taken,own:own};
+}
+function placardTick(){
+  if(!plDrag||!plDrag.started)return;
+  var sr=scroller.getBoundingClientRect(),d=plDrag;
+  if(d.x<sr.left+70)scroller.scrollLeft-=Math.ceil((sr.left+70-d.x)/6);
+  else if(d.x>sr.right-70)scroller.scrollLeft+=Math.ceil((d.x-(sr.right-70))/6);
+  if(d.y>sr.top&&d.y<sr.top+40)scroller.scrollTop-=8;
+  else if(d.y<sr.bottom&&d.y>sr.bottom-40)scroller.scrollTop+=8;
+  d.ghost.style.left=(d.x-d.offX)+'px';d.ghost.style.top=(d.y-d.offY)+'px';
+  placardTarget();
+  d.raf=requestAnimationFrame(placardTick);
+}
+function endPlacardDrag(commit){
+  var d=plDrag;plDrag=null;if(!d||!d.started)return;
+  cancelAnimationFrame(d.raf);d.ghost.remove();
+  var to=d.to;
+  if(commit&&to&&!to.taken&&!to.own){
+    snapshot();
+    var from=state.cases[d.c],p=placardAt(from,d.r,d.slot);
+    from.placards.splice(from.placards.indexOf(p),1);
+    state.cases[to.c].placards.push({r:to.r,slot:to.slot,text:p.text});
+    save();
+  }
+  render();
+  if(commit&&to&&to.taken)say('There is already a placard there.');
+}
+window.addEventListener('pointermove',function(e){
+  var d=plDrag;if(!d)return;
+  d.x=e.clientX;d.y=e.clientY;
+  if(d.started||Math.hypot(d.x-d.sx,d.y-d.sy)<=5)return;
+  if(plEdit)finishPlacard(true);
+  closeDetail();closeEditor();
+  var rect=d.el.getBoundingClientRect(),cs=getComputedStyle(d.el),g=document.createElement('div');
+  g.className='placard ghost';g.textContent=d.el.textContent;
+  g.style.cssText='width:'+rect.width+'px;height:'+rect.height+'px;font:'+cs.fontWeight+' '+cs.fontSize+'/'+rect.height+'px '+cs.fontFamily;
+  document.body.appendChild(g);
+  d.ghost=g;d.offX=d.sx-rect.left;d.offY=d.sy-rect.top;d.started=true;
+  d.el.parentNode.classList.add('moving');
+  placardTick();
+});
+window.addEventListener('pointerup',function(e){
+  var d=plDrag;if(!d)return;
+  if(!d.started){plDrag=null;editPlacard(d.c,d.r,d.slot);return;}
+  d.x=e.clientX;d.y=e.clientY;placardTarget();endPlacardDrag(true);
+});
+window.addEventListener('pointercancel',function(){endPlacardDrag(false);});
+
 /* ---------- import ---------- */
 function importText(text){
   var list;
   try{list=readBooks(text);}catch(e){say('Import failed. '+e.message);return;}
   var prev=BOOKS.length?layoutData():loadSaved();
-  closeDetail();closeEditor();selected={};anchor=null;setBooks(list);restore(prev);save();rendered=false;
+  closeDetail();closeEditor();plEdit=null;selected={};anchor=null;setBooks(list);restore(prev);save();rendered=false;
   try{localStorage.setItem(DATA,text);}catch(e){say('Imported, but the browser could not keep a copy.');autoZoom();render();return;}
   say('Imported '+list.length+' books'+(state.cart.length?', '+state.cart.length+' in the cart.':'.'));
   autoZoom();render();
@@ -1185,7 +1359,7 @@ function selectClick(id,range,toggle){
   markSelected();sayCount();
 }
 scroller.addEventListener('pointerdown',function(e){
-  if(e.target===scroller||e.shiftKey||e.ctrlKey||e.metaKey||e.target.closest('.book,.plate'))return;
+  if(e.target===scroller||e.shiftKey||e.ctrlKey||e.metaKey||e.target.closest('.book,.plate,.slot'))return;
   clearSelection();
 });
 
@@ -1440,7 +1614,7 @@ function start(data){
     '<circle cx="198" cy="30" r="1.4" fill="#f3ecd0"/><circle cx="206" cy="52" r="1.2" fill="#f3ecd0"/><circle cx="170" cy="76" r="1.2" fill="#f3ecd0"/><circle cx="200" cy="78" r="1.5" fill="#f3ecd0"/></svg>';
   frieze.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
   autoZoom();render();
-  if(document.fonts){document.fonts.ready.then(render);document.fonts.addEventListener('loadingdone',function(){if(!drag)render();});}
+  if(document.fonts){document.fonts.ready.then(render);document.fonts.addEventListener('loadingdone',function(){if(!drag&&!plDrag)render();});}
 }
 var hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(function(){return layoutData();});
