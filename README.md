@@ -4,6 +4,12 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.12
+
+- Add a book by hand: title, author, page count, date read and rating; it lands in the unshelved section
+- Hand-added books are kept through later CSV imports, and can be removed from their book details
+- Warmer, softer look: umber walls, lamplight, muted book colours and gentler edges
+
 ## v0.0.11
 
 - Drop a book (or a selection) anywhere away from the shelves to unshelve it; Undo brings it back
@@ -65,13 +71,14 @@ Single self-contained page: open `index.html` in a browser.
 
 ## Using it
 
-Open `index.html` and choose **Import CSV**. Required columns: `Title`, `Spine Title`, `Author`,
+Open `index.html` and choose **Import CSV** or **Add book**. Required columns: `Title`, `Spine Title`, `Author`,
 `Publication Year`, `Page Count`, `Date Read`, `Star Rating`. `Book Id` is optional but recommended.
 
 - `Spine Title` goes on spines and covers; `Title` shows in the book details.
 - Half-star ratings are supported, negative years show as BCE, and a blank page count gets the median width.
 - Click a name plate to style, resize, lock, move or remove that bookcase.
 - The first import shelves everything by author. Later imports keep your arrangement and put new books in the unshelved section.
+- **Add book** needs a title and author; the other fields are optional. If a later CSV has the same title and author, the CSV's version replaces the hand-added one.
 - The books and layout are stored only in this browser. Don't commit your CSV.
 
 Not yet: layout backup, editing book data, cross-device persistence.
