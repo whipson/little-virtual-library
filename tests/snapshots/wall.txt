@@ -10,10 +10,10 @@ div.wall id="wall"
         div.books
           div.book.soft title="Marsh Letters by L. Abara" role="button" aria-label="Marsh Letters, L. Abara" data-id="t:marsh letters|l. abara" {background-color: rgb(36, 56, 214); color: rgb(255, 244, 230); height: 152.1px; width: 15.3px}
             div {align-items: center; display: flex; height: 76.1px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 7.6px; width: 15.3px}
-              span {color:#fff4e6; font-family:'DM Sans'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(255, 244, 230); font-family: "DM Sans"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Marsh Letters"
             div {align-items: center; display: flex; height: 30.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 85.2px; width: 15.3px}
-              span {color:#fff4e6; font-family:'DM Sans'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(255, 244, 230); font-family: "DM Sans"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Abara"
             div {background: rgb(255, 138, 92); border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; height: 25.9px; left: -3.8px; position: absolute; top: 121.7px; width: 16.1px}
             div {background: rgb(201, 242, 77); border-radius: 45% 55% 40% 60% / 60% 45% 55% 40%; height: 24.3px; left: 6.1px; position: absolute; top: 133.8px; width: 13px}
@@ -21,10 +21,10 @@ div.wall id="wall"
             div {background: linear-gradient(transparent, rgb(255, 90, 54) 62%); border-radius: 0px; height: 97.5px; left: 0px; position: absolute; top: 79.8px; width: 25.7px}
             div {background: rgb(47, 107, 255); border-radius: 50%; height: 10.8px; left: 7.4px; position: absolute; top: 8.9px; width: 10.8px}
             div {align-items: center; display: flex; height: 97.5px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 26.6px; width: 25.7px}
-              span {color:#171717; font-family:'Fraunces'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(23, 23, 23); font-family: Fraunces; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Copper Almanac"
             div {align-items: center; display: flex; height: 39px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 134.7px; width: 25.7px}
-              span {color:#f6f1e4; font-family:'Fraunces'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: Fraunces; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "N."
                 br
                 "Abara"
@@ -32,10 +32,10 @@ div.wall id="wall"
             div {background: rgb(47, 107, 255); border-radius: 0px; clip-path: polygon(0px 22%, 20% 12%, 42% 5%, 60% 10%, 80% 20%, 100% 16%, 100% 100%, 0px 100%); height: 46px; left: 0px; position: absolute; top: 124.5px; width: 35.6px}
             div {background: rgb(255, 90, 54); border-radius: 0px; clip-path: polygon(0px 8%, 22% 16%, 45% 22%, 65% 16%, 85% 5%, 100% 2%, 100% 100%, 0px 100%); height: 40.9px; left: 0px; position: absolute; top: 129.6px; width: 35.6px}
             div {align-items: center; display: flex; height: 105.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 11.9px; width: 35.6px}
-              span {color:#171717; font-family:'DM Sans'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(23, 23, 23); font-family: "DM Sans"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Winter Crossing"
             div {align-items: center; display: flex; height: 30.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 138.1px; width: 35.6px}
-              span {color:#f6f1e4; font-family:'DM Sans'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: "DM Sans"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "P."
                 br
                 "Abara"
@@ -59,20 +59,20 @@ div.wall id="wall"
             div {background: rgb(242, 193, 78); height: 2.3px; left: 0px; position: absolute; right: 0px; top: 17.3px}
             div {background: rgb(242, 193, 78); bottom: 15.7px; height: 2.3px; left: 0px; position: absolute; right: 0px}
             div {align-items: center; display: flex; height: 83.3px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 28.3px; width: 22.5px}
-              span {color:#f6f1e1; font-family:'Alfa Slab One'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 225); font-family: "Alfa Slab One"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Violet Signal"
             div {align-items: center; display: flex; height: 28.3px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 114.9px; width: 22.5px}
-              span {color:#f6f1e1; font-family:'Alfa Slab One'; font-weight:400; line-height:1.1; opacity:0.9; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 225); font-family: "Alfa Slab One"; font-weight: 400; line-height: 1.1; opacity: 0.9; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "W."
                 br
                 "Abara"
           div.book.soft title="Granite Signal by L. Brandt" role="button" aria-label="Granite Signal, L. Brandt" data-id="t:granite signal|l. brandt" {background-color: rgb(15, 124, 140); color: rgb(242, 255, 251); height: 174.6px; width: 26.6px}
             div {align-items: center; display: flex; height: 129.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 5.2px; width: 26.6px}
-              span {color:#f2fffb; font-family:'Syne'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(242, 255, 251); font-family: Syne; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Granite Signal"
             div {background: rgb(255, 209, 102); border-radius: 0px; height: 36.7px; left: 0px; position: absolute; top: 137.9px; width: 26.6px}
             div {align-items: center; display: flex; height: 33.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 139.7px; width: 26.6px}
-              span {color:#14110c; font-family:'Syne'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(20, 17, 12); font-family: Syne; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "L."
                 br
                 "Brandt"
@@ -80,30 +80,30 @@ div.wall id="wall"
             div {background: rgb(201, 242, 77); border-radius: 0px; clip-path: polygon(0px 22%, 20% 12%, 42% 5%, 60% 10%, 80% 20%, 100% 16%, 100% 100%, 0px 100%); height: 46px; left: 0px; position: absolute; top: 124.5px; width: 19.4px}
             div {background: rgb(255, 138, 92); border-radius: 0px; clip-path: polygon(0px 8%, 22% 16%, 45% 22%, 65% 16%, 85% 5%, 100% 2%, 100% 100%, 0px 100%); height: 40.9px; left: 0px; position: absolute; top: 129.6px; width: 19.4px}
             div {align-items: center; display: flex; height: 105.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 11.9px; width: 19.4px}
-              span {color:#fff4e6; font-family:'Space Grotesk'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(255, 244, 230); font-family: "Space Grotesk"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Copper Letters"
             div {align-items: center; display: flex; height: 30.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 138.1px; width: 19.4px}
-              span {color:#14110c; font-family:'Space Grotesk'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(20, 17, 12); font-family: "Space Grotesk"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Brandt"
           div.book.soft title="Winter Almanac by O. Brandt" role="button" aria-label="Winter Almanac, O. Brandt" data-id="t:winter almanac|o. brandt" {background-color: rgb(22, 22, 22); color: rgb(245, 241, 232); height: 159.3px; width: 29.3px}
             div {background: rgb(201, 242, 77); border-radius: 0px; height: 27.1px; left: 0px; position: absolute; top: 0px; width: 29.3px}
             div {background: rgb(255, 95, 162); border-radius: 0px; height: 8.8px; left: 0px; position: absolute; top: 27.1px; width: 29.3px}
             div {align-items: center; display: flex; height: 79.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 39.8px; width: 29.3px}
-              span {color:#f5f1e8; font-family:'Fraunces'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(245, 241, 232); font-family: Fraunces; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Winter Almanac"
             div {background: rgb(201, 242, 77); border-radius: 0px; height: 38.2px; left: 0px; position: absolute; top: 121.1px; width: 29.3px}
             div {align-items: center; display: flex; height: 35px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 122.7px; width: 29.3px}
-              span {color:#14110c; font-family:'Fraunces'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(20, 17, 12); font-family: Fraunces; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "O."
                 br
                 "Brandt"
           div.book.soft title="Harbour Crossing by R. Brandt" role="button" aria-label="Harbour Crossing, R. Brandt" data-id="t:harbour crossing|r. brandt" {background-color: rgb(46, 58, 74); color: rgb(233, 226, 207); height: 156.6px; width: 39.2px}
             div {background: rgb(233, 226, 207); box-shadow: rgb(185, 137, 61) 0px 0px 0px 0.9px; height: 87.7px; left: 3.1px; position: absolute; right: 3.1px; top: 15.7px}
             div {align-items: center; display: flex; height: 81.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 18.8px; width: 39.2px}
-              span {color:#2e3a4a; font-family:'Italiana'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(46, 58, 74); font-family: Italiana; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Harbour Crossing"
             div {align-items: center; display: flex; height: 34.5px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 114.3px; width: 39.2px}
-              span {color:#e9e2cf; font-family:'Italiana'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(233, 226, 207); font-family: Italiana; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "R."
                 br
                 "Brandt"
@@ -111,17 +111,17 @@ div.wall id="wall"
             div {background: rgb(31, 111, 84); border-radius: 0px; clip-path: polygon(0px 22%, 20% 12%, 42% 5%, 60% 10%, 80% 20%, 100% 16%, 100% 100%, 0px 100%); height: 46.2px; left: 0px; position: absolute; top: 124.8px; width: 16.7px}
             div {background: rgb(255, 95, 162); border-radius: 0px; clip-path: polygon(0px 8%, 22% 16%, 45% 22%, 65% 16%, 85% 5%, 100% 2%, 100% 100%, 0px 100%); height: 41px; left: 0px; position: absolute; top: 130px; width: 16.7px}
             div {align-items: center; display: flex; height: 106px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 12px; width: 16.7px}
-              span {color:#14210f; font-family:'Gloock'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(20, 33, 15); font-family: Gloock; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Violet Garden"
             div {align-items: center; display: flex; height: 30.8px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 138.5px; width: 16.7px}
-              span {color:#14110c; font-family:'Gloock'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(20, 17, 12); font-family: Gloock; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Brandt"
           div.book.soft title="Ember Signal by M. Castell" role="button" aria-label="Ember Signal, M. Castell" data-id="t:ember signal|m. castell" {background-color: rgb(122, 60, 255); color: rgb(253, 247, 255); height: 179.1px; width: 30.6px}
             div {align-items: center; display: flex; height: 89.6px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 9px; width: 30.6px}
-              span {color:#fdf7ff; font-family:'Syne'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(253, 247, 255); font-family: Syne; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Ember Signal"
             div {align-items: center; display: flex; height: 32.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 100.3px; width: 30.6px}
-              span {color:#fdf7ff; font-family:'Syne'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(253, 247, 255); font-family: Syne; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "M."
                 br
                 "Castell"
@@ -152,10 +152,10 @@ div.wall id="wall"
             div {background: rgb(82, 115, 176); height: 2.3px; left: 0px; position: absolute; right: 0px; top: 17.4px}
             div {background: rgb(82, 115, 176); bottom: 15.7px; height: 2.3px; left: 0px; position: absolute; right: 0px}
             div {align-items: center; display: flex; height: 83.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 28.5px; width: 33.3px}
-              span {color:#1e2d4a; font-family:'DM Serif Display'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(30, 45, 74); font-family: "DM Serif Display"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Harbour Almanac"
             div {align-items: center; display: flex; height: 28.5px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 115.5px; width: 33.3px}
-              span {color:#1e2d4a; font-family:'DM Serif Display'; font-weight:400; line-height:1.1; opacity:0.9; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(30, 45, 74); font-family: "DM Serif Display"; font-weight: 400; line-height: 1.1; opacity: 0.9; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "P."
                 br
                 "Castell"
@@ -171,21 +171,21 @@ div.wall id="wall"
             div {background: rgb(217, 139, 58); clip-path: polygon(50% 0px, 100% 50%, 50% 100%, 0px 50%); height: 16.2px; left: 2px; position: absolute; top: 14.6px; width: 16.2px}
             div {background: rgb(20, 17, 12); clip-path: polygon(50% 0px, 100% 100%, 0px 100%); height: 5.8px; left: 7.2px; position: absolute; top: 19.8px; width: 5.8px}
             div {align-items: center; display: flex; height: 81px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 38.9px; width: 20.3px}
-              span {color:#efe6d2; font-family:'Cormorant Garamond'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(239, 230, 210); font-family: "Cormorant Garamond"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Granite Garden"
             div {background: rgb(217, 139, 58); height: 0.9px; left: 4.1px; position: absolute; right: 4.1px; top: 123.1px}
             div {align-items: center; display: flex; height: 30.8px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 126.4px; width: 20.3px}
-              span {color:#efe6d2; font-family:'Cormorant Garamond'; font-weight:700; line-height:1.1; opacity:0.9; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(239, 230, 210); font-family: "Cormorant Garamond"; font-weight: 700; line-height: 1.1; opacity: 0.9; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "W."
                 br
                 "Castell"
           div.book.soft title="Onyx by Dee" role="button" aria-label="Onyx, Dee" data-id="t:onyx|dee" {background-color: rgb(58, 42, 34); color: rgb(239, 224, 200); height: 171.5px; width: 19.8px}
             div {background: rgb(239, 224, 200); box-shadow: rgb(207, 158, 74) 0px 0px 0px 0.9px; height: 96px; left: 1.6px; position: absolute; right: 1.6px; top: 17.1px}
             div {align-items: center; display: flex; height: 89.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 20.6px; width: 19.8px}
-              span {color:#3a2a22; font-family:'Rozha One'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(58, 42, 34); font-family: "Rozha One"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Onyx"
             div {align-items: center; display: flex; height: 37.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 125.2px; width: 19.8px}
-              span {color:#efe0c8; font-family:'Rozha One'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(239, 224, 200); font-family: "Rozha One"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Dee"
         div.plank
         div.slot data-c="0" data-r="0" data-s="0" {left: 0%}
@@ -203,7 +203,7 @@ div.wall id="wall"
             div {background: linear-gradient(transparent, rgb(255, 138, 92) 62%); border-radius: 0px; height: 89.8px; left: 0px; position: absolute; top: 73.5px; width: 24.3px}
             div {background: rgb(201, 242, 77); border-radius: 50%; height: 10.8px; left: 6.8px; position: absolute; top: 8.2px; width: 10.8px}
             div {align-items: center; display: flex; height: 89.8px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 24.5px; width: 24.3px}
-              span {color:#fff4e6; font-family:'Bricolage Grotesque'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(255, 244, 230); font-family: "Bricolage Grotesque"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Ember Garden"
             div {align-items: center; display: flex; height: 35.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 124.1px; width: 24.3px}
               span {color: rgb(20, 17, 12); font-family: "Bricolage Grotesque"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
@@ -213,7 +213,7 @@ div.wall id="wall"
           div.book.soft title="Willow Signal by N. Dunmore" role="button" aria-label="Willow Signal, N. Dunmore" data-id="t:willow signal|n. dunmore" {background-color: rgb(47, 62, 70); color: rgb(242, 232, 207); height: 177.3px; width: 34.2px}
             div {border: 1px solid rgb(200, 168, 106); inset: 2.7px; position: absolute}
             div {align-items: center; display: flex; height: 92.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 19.5px; width: 34.2px}
-              span {color:#f2e8cf; font-family:'Rozha One'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(242, 232, 207); font-family: "Rozha One"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Willow Signal"
             div {background: rgb(200, 168, 106); clip-path: polygon(50% 0px, 100% 50%, 50% 100%, 0px 50%); height: 5.4px; left: 14.4px; position: absolute; top: 118.8px; width: 5.4px}
             div {align-items: center; display: flex; height: 31.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 129.4px; width: 34.2px}
@@ -224,7 +224,7 @@ div.wall id="wall"
           div.book.soft title="Harbour Letters by O. Dunmore" role="button" aria-label="Harbour Letters, O. Dunmore" data-id="t:harbour letters|o. dunmore" {background-color: rgb(15, 124, 140); color: rgb(242, 255, 251); height: 163.8px; width: 27px}
             div {background: rgb(255, 209, 102); border-radius: 50%; height: 36.5px; left: -4.7px; position: absolute; top: -13.9px; width: 36.5px}
             div {align-items: center; display: flex; height: 78.6px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 44.2px; width: 27px}
-              span {color:#f2fffb; font-family:'Space Grotesk'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(242, 255, 251); font-family: "Space Grotesk"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Harbour Letters"
             div {align-items: center; display: flex; height: 34.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 126.1px; width: 27px}
               span {color: rgb(242, 255, 251); font-family: "Space Grotesk"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
@@ -242,22 +242,22 @@ div.wall id="wall"
                 "R. DUNMORE"
           div.book.soft title="Granite Crossing by T. Dunmore" role="button" aria-label="Granite Crossing, T. Dunmore" data-id="t:granite crossing|t. dunmore" {background-color: rgb(15, 124, 140); color: rgb(242, 255, 251); height: 171.5px; width: 47.3px}
             div {align-items: center; display: flex; height: 126.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 5.1px; width: 47.3px}
-              span {color:#f2fffb; font-family:'Space Grotesk'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(242, 255, 251); font-family: "Space Grotesk"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Granite Crossing"
             div {background: rgb(255, 209, 102); border-radius: 0px; height: 36px; left: 0px; position: absolute; top: 135.4px; width: 47.3px}
             div {align-items: center; color: rgb(20, 17, 12); display: flex; flex-direction: column; font-family: "Space Grotesk"; font-weight: 700; height: 32.6px; justify-content: center; left: 0px; line-height: 1.1; opacity: 1; overflow: hidden; position: absolute; top: 137.2px; width: 47.3px}
-              span {white-space:nowrap}
+              span {white-space: nowrap}
                 "T."
-              span {white-space:nowrap}
+              span {white-space: nowrap}
                 "Dunmore"
           div.book.soft title="Willow Garden by M. Ellery" role="button" aria-label="Willow Garden, M. Ellery" data-id="t:willow garden|m. ellery" {background-color: rgb(185, 194, 217); color: rgb(34, 48, 74); height: 171.5px; width: 28.4px}
             div {background: rgb(197, 90, 59); height: 13.7px; left: 0px; position: absolute; right: 0px; top: 0px}
             div {background: rgb(197, 90, 59); bottom: 0px; height: 44.6px; left: 0px; position: absolute; right: 0px}
             div {align-items: center; display: flex; height: 99.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 20.6px; width: 28.4px}
-              span {color:#22304a; font-family:'Special Elite'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(34, 48, 74); font-family: "Special Elite"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Willow Garden"
             div {align-items: center; display: flex; height: 37.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 130.3px; width: 28.4px}
-              span {color:#f6f1e4; font-family:'Special Elite'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: "Special Elite"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "M."
                 br
                 "Ellery"
@@ -265,22 +265,22 @@ div.wall id="wall"
             div {background: rgb(255, 198, 217); border-radius: 0px; height: 30.1px; left: 0px; position: absolute; top: 0px; width: 38.3px}
             div {background: rgb(36, 56, 214); border-radius: 0px; height: 9.7px; left: 0px; position: absolute; top: 30.1px; width: 38.3px}
             div {align-items: center; display: flex; height: 88.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 44.2px; width: 38.3px}
-              span {color:#1c0f0a; font-family:'Fraunces'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(28, 15, 10); font-family: Fraunces; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Cobalt Signal"
             div {background: rgb(255, 198, 217); border-radius: 0px; height: 42.4px; left: 0px; position: absolute; top: 134.4px; width: 38.3px}
             div {align-items: center; display: flex; height: 38.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 136.2px; width: 38.3px}
-              span {color:#14110c; font-family:'Fraunces'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(20, 17, 12); font-family: Fraunces; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "O."
                 br
                 "Ellery"
           div.book.soft title="Violet Letters by P. Ellery" role="button" aria-label="Violet Letters, P. Ellery" data-id="t:violet letters|p. ellery" {background-color: rgb(232, 201, 181); color: rgb(59, 42, 37); height: 163.4px; width: 31.1px}
             div {border: 1px solid rgb(122, 59, 46); inset: 2.7px; position: absolute}
             div {align-items: center; display: flex; height: 84.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 18px; width: 31.1px}
-              span {color:#3b2a25; font-family:'DM Serif Display'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(59, 42, 37); font-family: "DM Serif Display"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Violet Letters"
             div {background: rgb(122, 59, 46); clip-path: polygon(50% 0px, 100% 50%, 50% 100%, 0px 50%); height: 5.4px; left: 12.8px; position: absolute; top: 109.4px; width: 5.4px}
             div {align-items: center; display: flex; height: 29.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 119.2px; width: 31.1px}
-              span {color:#3b2a25; font-family:'DM Serif Display'; font-weight:400; line-height:1.1; opacity:0.9; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(59, 42, 37); font-family: "DM Serif Display"; font-weight: 400; line-height: 1.1; opacity: 0.9; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "P."
                 br
                 "Ellery"
@@ -294,11 +294,11 @@ div.wall id="wall"
             div {background: rgb(244, 241, 234); clip-path: polygon(50% 0px, 100% 50%, 50% 100%, 0px 50%); height: 8.1px; left: 16.4px; position: absolute; top: 126.4px; width: 8.1px}
           div.book.soft title="Ember Crossing by W. Ellery" role="button" aria-label="Ember Crossing, W. Ellery" data-id="t:ember crossing|w. ellery" {background-color: rgb(255, 176, 0); color: rgb(35, 21, 0); height: 149px; width: 18.5px}
             div {align-items: center; display: flex; height: 110.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 4.5px; width: 18.5px}
-              span {color:#231500; font-family:'Anton'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(35, 21, 0); font-family: Anton; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "EMBER CROSSING"
             div {background: rgb(232, 54, 93); border-radius: 0px; height: 31.3px; left: 0px; position: absolute; top: 117.7px; width: 18.5px}
             div {align-items: center; display: flex; height: 28.3px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 119.2px; width: 18.5px}
-              span {color:#f6f1e4; font-family:'Anton'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: Anton; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "ELLERY"
           div.book.soft title="A Very Long Title About the Habits of Migratory Teacups by Bartholomew Fennimore-Oakes" role="button" aria-label="A Very Long Title About the Habits of Migratory Teacups, Bartholomew Fennimore-Oakes" data-id="t:a very long title about the habits of migratory teacups|bartholomew fennimore-oakes" {background-color: rgb(58, 31, 74); color: rgb(243, 227, 176); height: 166.1px; width: 14.4px}
             div {background: rgb(201, 154, 59); height: 2.7px; left: 0px; position: absolute; right: 0px; top: 10px}
@@ -306,7 +306,7 @@ div.wall id="wall"
             div {background: rgb(201, 154, 59); bottom: 10px; height: 2.7px; left: 0px; position: absolute; right: 0px}
             div {background: rgb(201, 154, 59); bottom: 15.4px; height: 0.9px; left: 0px; position: absolute; right: 0px}
             div {align-items: center; display: flex; height: 83px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 24.9px; width: 14.4px}
-              span {color:#f3e3b0; font-family:'Cinzel'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(243, 227, 176); font-family: Cinzel; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "MIGRATORY TEACUPS"
             div {align-items: center; display: flex; height: 28.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 114.6px; width: 14.4px}
               span {color: rgb(243, 227, 176); font-family: Cinzel; font-weight: 700; line-height: 1.1; opacity: 0.9; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
@@ -317,30 +317,30 @@ div.wall id="wall"
             div {background: linear-gradient(transparent, rgb(255, 107, 74) 62%); border-radius: 0px; height: 96px; left: 0px; position: absolute; top: 78.6px; width: 22.1px}
             div {background: rgb(61, 90, 254); border-radius: 50%; height: 10.1px; left: 6px; position: absolute; top: 8.7px; width: 10.1px}
             div {align-items: center; display: flex; height: 96px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 26.2px; width: 22.1px}
-              span {color:#0d1b3d; font-family:'Unbounded'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(13, 27, 61); font-family: Unbounded; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Willow Crossing"
             div {align-items: center; display: flex; height: 38.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 132.7px; width: 22.1px}
-              span {color:#f6f1e4; font-family:'Unbounded'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: Unbounded; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "L."
                 br
                 "Foss"
           div.book.soft title="Cobalt Garden by N. Foss" role="button" aria-label="Cobalt Garden, N. Foss" data-id="t:cobalt garden|n. foss" {background-color: rgb(255, 198, 217); color: rgb(58, 13, 34); height: 156.6px; width: 32px}
             div {align-items: center; display: flex; height: 115.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 4.7px; width: 32px}
-              span {color:#3a0d22; font-family:'Shrikhand'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(58, 13, 34); font-family: Shrikhand; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Cobalt Garden"
             div {background: rgb(255, 75, 43); border-radius: 0px; height: 32.9px; left: 0px; position: absolute; top: 123.7px; width: 32px}
             div {align-items: center; display: flex; height: 29.8px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 125.3px; width: 32px}
-              span {color:#f6f1e4; font-family:'Shrikhand'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: Shrikhand; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "N."
                 br
                 "Foss"
           div.book.soft title="Juniper Signal by P. Foss" role="button" aria-label="Juniper Signal, P. Foss" data-id="t:juniper signal|p. foss" {background-color: rgb(42, 20, 16); color: rgb(255, 122, 89); height: 171.9px; width: 41.9px}
             div {background: rgb(255, 122, 89); box-shadow: rgb(255, 241, 214) 0px 0px 0px 0.9px; height: 96.3px; left: 3.3px; position: absolute; right: 3.3px; top: 17.2px}
             div {align-items: center; display: flex; height: 89.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 20.6px; width: 41.9px}
-              span {color:#2a1410; font-family:'Abril Fatface'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(42, 20, 16); font-family: "Abril Fatface"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Juniper Signal"
             div {align-items: center; display: flex; height: 37.8px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 125.5px; width: 41.9px}
-              span {color:#ff7a59; font-family:'Abril Fatface'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(255, 122, 89); font-family: "Abril Fatface"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "P. Foss"
         div.plank
         div.slot data-c="0" data-r="1" data-s="0" {left: 0%}
@@ -356,11 +356,11 @@ div.wall id="wall"
         div.books
           div.book.soft title="Granite Letters by R. Foss" role="button" aria-label="Granite Letters, R. Foss" data-id="t:granite letters|r. foss" {background-color: rgb(255, 198, 217); color: rgb(58, 13, 34); height: 167.9px; width: 35.1px}
             div {align-items: center; display: flex; height: 124.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 5px; width: 35.1px}
-              span {color:#3a0d22; font-family:'DM Sans'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(58, 13, 34); font-family: "DM Sans"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Granite Letters"
             div {background: rgb(255, 75, 43); border-radius: 0px; height: 35.2px; left: 0px; position: absolute; top: 132.6px; width: 35.1px}
             div {align-items: center; display: flex; height: 31.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 134.3px; width: 35.1px}
-              span {color:#f6f1e4; font-family:'DM Sans'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: "DM Sans"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "R."
                 br
                 "Foss"
@@ -374,7 +374,7 @@ div.wall id="wall"
             div {background: rgb(201, 162, 77); height: 8.1px; left: 18.5px; position: absolute; top: 131px; width: 8.1px}
           div.book.soft title="Salt & "Vinegar" <Notes> by Carmen García Márquez" role="button" aria-label="Salt & "Vinegar" <Notes>, Carmen García Márquez" data-id="t:salt & "vinegar" <notes>|carmen garcía márquez" {background-color: rgb(255, 90, 54); color: rgb(28, 15, 10); height: 180.9px; width: 30.6px}
             div {align-items: center; display: flex; height: 90.5px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 9px; width: 30.6px}
-              span {color:#1c0f0a; font-family:'DM Sans'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(28, 15, 10); font-family: "DM Sans"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Salt & "Vinegar""
                 br
                 "<Notes>"
@@ -388,10 +388,10 @@ div.wall id="wall"
           div.book.soft title="Cobalt Crossing by M. Grieve" role="button" aria-label="Cobalt Crossing, M. Grieve" data-id="t:cobalt crossing|m. grieve" {background-color: rgb(15, 124, 140); color: rgb(242, 255, 251); height: 157.1px; width: 26.1px}
             div {background: rgb(255, 209, 102); border-radius: 50%; height: 35.2px; left: -4.6px; position: absolute; top: -13.4px; width: 35.2px}
             div {align-items: center; display: flex; height: 75.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 42.4px; width: 26.1px}
-              span {color:#f2fffb; font-family:'Bricolage Grotesque'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(242, 255, 251); font-family: "Bricolage Grotesque"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Cobalt Crossing"
             div {align-items: center; display: flex; height: 33px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 120.9px; width: 26.1px}
-              span {color:#f2fffb; font-family:'Bricolage Grotesque'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(242, 255, 251); font-family: "Bricolage Grotesque"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "M."
                 br
                 "Grieve"
@@ -399,14 +399,14 @@ div.wall id="wall"
             div {background: rgb(255, 202, 58); height: 34.8px; left: 0px; position: absolute; right: 0px; top: 0px}
             div {background: rgb(20, 17, 12); border-radius: 50%; height: 11.7px; left: 12.2px; position: absolute; top: 11.6px; width: 11.7px}
             div {align-items: center; display: flex; height: 108px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 43.5px; width: 36px}
-              span {color:#f5f9ff; font-family:'Righteous'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(245, 249, 255); font-family: Righteous; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Juniper Garden"
             div {background: rgb(255, 202, 58); bottom: 8.7px; height: 1.8px; left: 0px; position: absolute; right: 0px}
           div.book.soft title="Marsh Letters 50 by R. Grieve" role="button" aria-label="Marsh Letters 50, R. Grieve" data-id="t:marsh letters 50|r. grieve" {background-color: rgb(106, 44, 44); color: rgb(239, 225, 198); height: 152.6px; width: 45.9px}
             div {background: rgb(201, 169, 106); height: 30.5px; left: 0px; position: absolute; right: 0px; top: 0px}
             div {background: rgb(20, 17, 12); border-radius: 50%; height: 11.7px; left: 17.1px; position: absolute; top: 9.4px; width: 11.7px}
             div {align-items: center; display: flex; height: 94.6px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 38.1px; width: 45.9px}
-              span {color:#efe1c6; font-family:'Italiana'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(239, 225, 198); font-family: Italiana; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Marsh Letters 50"
             div {background: rgb(201, 169, 106); bottom: 7.6px; height: 1.8px; left: 0px; position: absolute; right: 0px}
           div.book.soft title="Ember Letters by S. Grieve" role="button" aria-label="Ember Letters, S. Grieve" data-id="t:ember letters|s. grieve" {background-color: rgb(143, 20, 56); color: rgb(248, 233, 224); height: 169.7px; width: 38.7px}
@@ -421,10 +421,10 @@ div.wall id="wall"
                 "GRIEVE"
           div.book.soft title="Willow Almanac by W. Grieve" role="button" aria-label="Willow Almanac, W. Grieve" data-id="t:willow almanac|w. grieve" {background-color: rgb(255, 90, 54); color: rgb(28, 15, 10); height: 148.5px; width: 16.2px}
             div {align-items: center; display: flex; height: 74.3px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 7.4px; width: 16.2px}
-              span {color:#1c0f0a; font-family:'Shrikhand'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(28, 15, 10); font-family: Shrikhand; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Willow Almanac"
             div {align-items: center; display: flex; height: 30px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 83.2px; width: 16.2px}
-              span {color:#1c0f0a; font-family:'Shrikhand'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(28, 15, 10); font-family: Shrikhand; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Grieve"
             div {background: rgb(36, 56, 214); border-radius: 0px; height: 16.2px; left: 0px; position: absolute; top: 116.1px; width: 16.2px}
             div {background: rgb(255, 198, 217); border-radius: 100% 0px 0px; height: 16.2px; left: 0px; position: absolute; top: 116.1px; width: 16.2px}
@@ -443,22 +443,22 @@ div.wall id="wall"
             div {background: rgb(255, 159, 104); border-radius: 0px; height: 29.4px; left: 0px; position: absolute; top: 0px; width: 29.7px}
             div {background: rgb(159, 224, 192); border-radius: 0px; height: 9.5px; left: 0px; position: absolute; top: 29.4px; width: 29.7px}
             div {align-items: center; display: flex; height: 86.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 43.2px; width: 29.7px}
-              span {color:#f6f0dc; font-family:'Anton'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 240, 220); font-family: Anton; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "JUNIPER CROSSING"
             div {background: rgb(255, 159, 104); border-radius: 0px; height: 41.5px; left: 0px; position: absolute; top: 131.3px; width: 29.7px}
             div {align-items: center; display: flex; height: 38px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 133.1px; width: 29.7px}
-              span {color:#14110c; font-family:'Anton'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(20, 17, 12); font-family: Anton; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "N."
                 br
                 "HARTLEY"
           div.book.soft title="Marsh Signal by P. Hartley" role="button" aria-label="Marsh Signal, P. Hartley" data-id="t:marsh signal|p. hartley" {background-color: rgb(255, 176, 0); color: rgb(35, 21, 0); height: 167px; width: 40.1px}
             div {align-items: center; display: flex; height: 83.5px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 8.3px; width: 40.1px}
-              span {color:#231500; font-family:'Unbounded'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(35, 21, 0); font-family: Unbounded; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Marsh Signal"
             div {align-items: center; color: rgb(35, 21, 0); display: flex; flex-direction: column; font-family: Unbounded; font-weight: 700; height: 30.1px; justify-content: center; left: 0px; line-height: 1.1; opacity: 1; overflow: hidden; position: absolute; top: 93.5px; width: 40.1px}
-              span {white-space:nowrap}
+              span {white-space: nowrap}
                 "P."
-              span {white-space:nowrap}
+              span {white-space: nowrap}
                 "Hartley"
             div {background: rgb(15, 124, 140); border-radius: 0px; height: 20px; left: 0px; position: absolute; top: 126.9px; width: 40.1px}
             div {background: rgb(232, 54, 93); border-radius: 100% 0px 0px; height: 20px; left: 0px; position: absolute; top: 126.9px; width: 40.1px}
@@ -474,10 +474,10 @@ div.wall id="wall"
             div {background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(0, 0, 0, 0.4)), rgb(58, 44, 26); height: 4.5px; left: 0px; position: absolute; right: 0px; top: 148.8px}
             div {background: rgb(154, 59, 38); height: 0.9px; left: 0px; position: absolute; right: 0px; top: 155.1px}
             div {align-items: center; display: flex; height: 71.8px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 47.3px; width: 17.1px}
-              span {color:#f0d98c; font-family:'Alfa Slab One'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(240, 217, 140); font-family: "Alfa Slab One"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Copper Letters 51"
             div {align-items: center; display: flex; height: 17.5px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 129.5px; width: 17.1px}
-              span {color:#f0d98c; font-family:'Alfa Slab One'; font-weight:400; line-height:1.1; opacity:0.9; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(240, 217, 140); font-family: "Alfa Slab One"; font-weight: 400; line-height: 1.1; opacity: 0.9; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "S."
                 br
                 "Hartley"
@@ -485,11 +485,11 @@ div.wall id="wall"
             div {background: rgb(255, 143, 163); border-radius: 0px; height: 28.5px; left: 0px; position: absolute; top: 0px; width: 42.8px}
             div {background: rgb(246, 185, 59); border-radius: 0px; height: 9.2px; left: 0px; position: absolute; top: 28.5px; width: 42.8px}
             div {align-items: center; display: flex; height: 83.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 41.9px; width: 42.8px}
-              span {color:#ffe9dc; font-family:'Bricolage Grotesque'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(255, 233, 220); font-family: "Bricolage Grotesque"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Willow Letters"
             div {background: rgb(255, 143, 163); border-radius: 0px; height: 40.2px; left: 0px; position: absolute; top: 127.2px; width: 42.8px}
             div {align-items: center; display: flex; height: 36.8px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 128.9px; width: 42.8px}
-              span {color:#14110c; font-family:'Bricolage Grotesque'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(20, 17, 12); font-family: "Bricolage Grotesque"; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "T."
                 br
                 "Hartley"
@@ -526,10 +526,10 @@ div.wall id="wall"
             div {background: rgb(15, 124, 140); border-radius: 0px; clip-path: polygon(0px 22%, 20% 12%, 42% 5%, 60% 10%, 80% 20%, 100% 16%, 100% 100%, 0px 100%); height: 41.3px; left: 0px; position: absolute; top: 111.7px; width: 23.9px}
             div {background: rgb(232, 54, 93); border-radius: 0px; clip-path: polygon(0px 8%, 22% 16%, 45% 22%, 65% 16%, 85% 5%, 100% 2%, 100% 100%, 0px 100%); height: 36.7px; left: 0px; position: absolute; top: 116.3px; width: 23.9px}
             div {align-items: center; display: flex; height: 94.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 10.7px; width: 23.9px}
-              span {color:#231500; font-family:'Unbounded'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(35, 21, 0); font-family: Unbounded; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Juniper Almanac"
             div {align-items: center; display: flex; height: 27.5px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 123.9px; width: 23.9px}
-              span {color:#f6f1e4; font-family:'Unbounded'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: Unbounded; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "M."
                 br
                 "Ibsley"
@@ -537,11 +537,11 @@ div.wall id="wall"
             div {background: rgb(232, 54, 93); border-radius: 0px; height: 26.8px; left: 0px; position: absolute; top: 0px; width: 33.8px}
             div {background: rgb(15, 124, 140); border-radius: 0px; height: 8.7px; left: 0px; position: absolute; top: 26.8px; width: 33.8px}
             div {align-items: center; display: flex; height: 78.8px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 39.4px; width: 33.8px}
-              span {color:#231500; font-family:'Syne'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(35, 21, 0); font-family: Syne; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Marsh Garden"
             div {background: rgb(232, 54, 93); border-radius: 0px; height: 37.8px; left: 0px; position: absolute; top: 119.7px; width: 33.8px}
             div {align-items: center; display: flex; height: 34.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 121.3px; width: 33.8px}
-              span {color:#f6f1e4; font-family:'Syne'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: Syne; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "O."
                 br
                 "Ibsley"
@@ -557,20 +557,20 @@ div.wall id="wall"
             div {background: rgb(31, 111, 84); border-radius: 0px; clip-path: polygon(0px 22%, 20% 12%, 42% 5%, 60% 10%, 80% 20%, 100% 16%, 100% 100%, 0px 100%); height: 40.2px; left: 0px; position: absolute; top: 108.7px; width: 21.2px}
             div {background: rgb(255, 95, 162); border-radius: 0px; clip-path: polygon(0px 8%, 22% 16%, 45% 22%, 65% 16%, 85% 5%, 100% 2%, 100% 100%, 0px 100%); height: 35.7px; left: 0px; position: absolute; top: 113.2px; width: 21.2px}
             div {align-items: center; display: flex; height: 92.3px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 10.4px; width: 21.2px}
-              span {color:#14210f; font-family:'Space Grotesk'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(20, 33, 15); font-family: "Space Grotesk"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Winter Letters 52"
             div {align-items: center; display: flex; height: 26.8px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 120.7px; width: 21.2px}
-              span {color:#14110c; font-family:'Space Grotesk'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(20, 17, 12); font-family: "Space Grotesk"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "T."
                 br
                 "Ibsley"
           div.book.soft title="Cobalt Letters by W. Ibsley" role="button" aria-label="Cobalt Letters, W. Ibsley" data-id="t:cobalt letters|w. ibsley" {background-color: rgb(107, 122, 69); color: rgb(247, 242, 220); height: 148.5px; width: 46.8px}
             div {background: rgb(247, 242, 220); box-shadow: rgb(224, 168, 78) 0px 0px 0px 0.9px; height: 83.2px; left: 3.7px; position: absolute; right: 3.7px; top: 14.9px}
             div {align-items: center; display: flex; height: 77.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 17.8px; width: 46.8px}
-              span {color:#6b7a45; font-family:'DM Serif Display'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(107, 122, 69); font-family: "DM Serif Display"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Cobalt Letters"
             div {align-items: center; display: flex; height: 32.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 108.4px; width: 46.8px}
-              span {color:#f7f2dc; font-family:'DM Serif Display'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(247, 242, 220); font-family: "DM Serif Display"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "W."
                 br
                 "Ibsley"
@@ -578,28 +578,28 @@ div.wall id="wall"
             div {background: linear-gradient(transparent, rgb(232, 54, 93) 62%); border-radius: 0px; height: 83.2px; left: 0px; position: absolute; top: 68px; width: 17.6px}
             div {background: rgb(15, 124, 140); border-radius: 50%; height: 8.1px; left: 4.7px; position: absolute; top: 7.6px; width: 8.1px}
             div {align-items: center; display: flex; height: 83.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 22.7px; width: 17.6px}
-              span {color:#231500; font-family:'Gloock'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(35, 21, 0); font-family: Gloock; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Juniper Letters"
             div {align-items: center; display: flex; height: 33.3px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 114.9px; width: 17.6px}
-              span {color:#f6f1e4; font-family:'Gloock'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: Gloock; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Jarvis"
           div.book.soft title="Marsh Crossing by N. Jarvis" role="button" aria-label="Marsh Crossing, N. Jarvis" data-id="t:marsh crossing|n. jarvis" {background-color: rgb(215, 38, 61); color: rgb(255, 246, 233); height: 150.3px; width: 27.9px}
             div {background: rgb(255, 210, 63); bottom: 0px; left: 0px; position: absolute; top: 0px; width: 5px}
             div {align-items: center; display: flex; height: 93.2px; justify-content: center; left: 5px; overflow: hidden; position: absolute; top: 10.5px; width: 22.9px}
-              span {color:#fff6e9; font-family:'Space Mono'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(255, 246, 233); font-family: "Space Mono"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Marsh Crossing"
             div {align-items: center; display: flex; height: 33.1px; justify-content: center; left: 5px; overflow: hidden; position: absolute; top: 109.7px; width: 22.9px}
-              span {color:#fff6e9; font-family:'Space Mono'; font-weight:700; line-height:1.1; opacity:0.9; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(255, 246, 233); font-family: "Space Mono"; font-weight: 700; line-height: 1.1; opacity: 0.9; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "N."
                 br
                 "Jarvis"
           div.book.soft title="Copper Garden by P. Jarvis" role="button" aria-label="Copper Garden, P. Jarvis" data-id="t:copper garden|p. jarvis" {background-color: rgb(185, 216, 255); color: rgb(13, 27, 61); height: 163.4px; width: 37.8px}
             div {background: rgb(255, 107, 74); border-radius: 50%; height: 51px; left: -6.6px; position: absolute; top: -19.4px; width: 51px}
             div {align-items: center; display: flex; height: 78.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 44.1px; width: 37.8px}
-              span {color:#0d1b3d; font-family:'Anton'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(13, 27, 61); font-family: Anton; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "COPPER GARDEN"
             div {align-items: center; display: flex; height: 34.3px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 125.8px; width: 37.8px}
-              span {color:#0d1b3d; font-family:'Anton'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(13, 27, 61); font-family: Anton; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "P."
                 br
                 "JARVIS"
@@ -607,19 +607,19 @@ div.wall id="wall"
             div {background: rgb(209, 160, 84); height: 33.8px; left: 0px; position: absolute; right: 0px; top: 0px}
             div {background: rgb(20, 17, 12); height: 11.7px; left: 18px; position: absolute; top: 11.1px; width: 11.7px}
             div {align-items: center; display: flex; height: 104.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 42.3px; width: 47.7px}
-              span {color:#f0ebe0; font-family:'Playfair Display'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(240, 235, 224); font-family: "Playfair Display"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Winter Signal"
             div {background: rgb(209, 160, 84); bottom: 8.5px; height: 1.8px; left: 0px; position: absolute; right: 0px}
           div.book.soft title="Harbour Letters 53 by W. Jarvis" role="button" aria-label="Harbour Letters 53, W. Jarvis" data-id="t:harbour letters 53|w. jarvis" {background-color: rgb(255, 176, 0); color: rgb(35, 21, 0); height: 151.2px; width: 24.8px}
             div {background: linear-gradient(transparent, rgb(232, 54, 93) 62%); border-radius: 0px; height: 83.2px; left: 0px; position: absolute; top: 68px; width: 24.8px}
             div {background: rgb(15, 124, 140); border-radius: 50%; height: 10.8px; left: 7px; position: absolute; top: 7.6px; width: 10.8px}
             div {align-items: center; display: flex; height: 83.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 22.7px; width: 24.8px}
-              span {color:#231500; font-family:'Fraunces'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(35, 21, 0); font-family: Fraunces; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Harbour"
                 br
                 "Letters 53"
             div {align-items: center; display: flex; height: 33.3px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 114.9px; width: 24.8px}
-              span {color:#f6f1e4; font-family:'Fraunces'; font-weight:800; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: Fraunces; font-weight: 800; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "W."
                 br
                 "Jarvis"
@@ -627,18 +627,18 @@ div.wall id="wall"
             div {background: linear-gradient(transparent, rgb(232, 54, 93) 62%); border-radius: 0px; height: 90.6px; left: 0px; position: absolute; top: 74.1px; width: 21.6px}
             div {background: rgb(15, 124, 140); border-radius: 50%; height: 9.9px; left: 5.8px; position: absolute; top: 8.2px; width: 9.9px}
             div {align-items: center; display: flex; height: 90.6px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 24.7px; width: 21.6px}
-              span {color:#231500; font-family:'Space Grotesk'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(35, 21, 0); font-family: "Space Grotesk"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Marsh Almanac"
             div {align-items: center; display: flex; height: 36.2px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 125.2px; width: 21.6px}
-              span {color:#f6f1e4; font-family:'Space Grotesk'; font-weight:700; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(246, 241, 228); font-family: "Space Grotesk"; font-weight: 700; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "M. Keane"
           div.book.soft title="Copper Crossing by O. Keane" role="button" aria-label="Copper Crossing, O. Keane" data-id="t:copper crossing|o. keane" {background-color: rgb(122, 60, 255); color: rgb(253, 247, 255); height: 172.8px; width: 31.5px}
             div {background: rgb(255, 176, 0); border-radius: 50%; height: 42.5px; left: -5.5px; position: absolute; top: -16.2px; width: 42.5px}
             div {align-items: center; display: flex; height: 82.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 46.7px; width: 31.5px}
-              span {color:#fdf7ff; font-family:'Anton'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(253, 247, 255); font-family: Anton; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "COPPER CROSSING"
             div {align-items: center; display: flex; height: 36.3px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 133.1px; width: 31.5px}
-              span {color:#fdf7ff; font-family:'Anton'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(253, 247, 255); font-family: Anton; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "O."
                 br
                 "KEANE"
@@ -650,20 +650,20 @@ div.wall id="wall"
             div {background: rgb(193, 39, 45); height: 2.3px; left: 0px; position: absolute; right: 0px; top: 17.2px}
             div {background: rgb(193, 39, 45); bottom: 15.6px; height: 2.3px; left: 0px; position: absolute; right: 0px}
             div {align-items: center; display: flex; height: 82.1px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 27.9px; width: 41.4px}
-              span {color:#23180a; font-family:'Abril Fatface'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(35, 24, 10); font-family: "Abril Fatface"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Winter Garden"
             div {align-items: center; display: flex; height: 27.9px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 113.3px; width: 41.4px}
-              span {color:#23180a; font-family:'Abril Fatface'; font-weight:400; line-height:1.1; opacity:0.9; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(35, 24, 10); font-family: "Abril Fatface"; font-weight: 400; line-height: 1.1; opacity: 0.9; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "R."
                 br
                 "Keane"
           div.book.soft title="Harbour Signal by T. Keane" role="button" aria-label="Harbour Signal, T. Keane" data-id="t:harbour signal|t. keane" {background-color: rgb(27, 27, 27); color: rgb(242, 242, 242); height: 157.1px; width: 18.9px}
             div {background: rgb(242, 242, 242); box-shadow: rgb(224, 165, 38) 0px 0px 0px 0.9px; height: 87.9px; left: 1.5px; position: absolute; right: 1.5px; top: 15.7px}
             div {align-items: center; display: flex; height: 81.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 18.8px; width: 18.9px}
-              span {color:#1b1b1b; font-family:'Alfa Slab One'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(27, 27, 27); font-family: "Alfa Slab One"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Harbour Signal"
             div {align-items: center; display: flex; height: 34.6px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 114.6px; width: 18.9px}
-              span {color:#f2f2f2; font-family:'Alfa Slab One'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(242, 242, 242); font-family: "Alfa Slab One"; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "Keane"
         div.plank
         div.slot data-c="1" data-r="0" data-s="0" {left: 0%}
@@ -690,15 +690,15 @@ div.wall id="wall"
               span {color: rgb(251, 255, 244); font-family: Oswald; font-weight: 500; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "QUIET ROOMS"
             div {align-items: center; color: rgb(251, 255, 244); display: flex; flex-direction: column; font-family: Oswald; font-weight: 500; height: 17.9px; justify-content: center; left: 0px; line-height: 1.1; opacity: 0.9; overflow: hidden; position: absolute; top: 132.5px; width: 27.9px}
-              span {white-space:nowrap}
+              span {white-space: nowrap}
                 "MEER"
           div.book.soft title="The Lighthouse Ledger by Ada Quill" role="button" aria-label="The Lighthouse Ledger, Ada Quill" data-id="t:the lighthouse ledger|ada quill" {background-color: rgb(255, 198, 217); color: rgb(58, 13, 34); height: 150.8px; width: 58.5px}
             div {background: rgb(255, 75, 43); border-radius: 50%; height: 79px; left: -10.2px; position: absolute; top: -30px; width: 79px}
             div {align-items: center; display: flex; height: 72.4px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 40.7px; width: 58.5px}
-              span {color:#3a0d22; font-family:'Anton'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(58, 13, 34); font-family: Anton; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "LIGHTHOUSE LEDGER"
             div {align-items: center; display: flex; height: 31.7px; justify-content: center; left: 0px; overflow: hidden; position: absolute; top: 116.1px; width: 58.5px}
-              span {color:#3a0d22; font-family:'Anton'; font-weight:400; line-height:1.1; opacity:1; text-align:center; white-space:nowrap; writing-mode:vertical-rl}
+              span {color: rgb(58, 13, 34); font-family: Anton; font-weight: 400; line-height: 1.1; opacity: 1; text-align: center; white-space: nowrap; writing-mode: vertical-rl}
                 "A."
                 br
                 "QUILL"

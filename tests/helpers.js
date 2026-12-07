@@ -81,7 +81,10 @@ export async function outline(page, selector) {
   return page.locator(selector).evaluate(root => {
     const lines = [];
     const keep = ['id', 'type', 'title', 'role', 'aria-label', 'aria-pressed', 'aria-expanded', 'data-id', 'data-c', 'data-r', 'data-s', 'data-act'];
-    const style = s => s.split(';').map(x => x.trim()).filter(x => x && !x.startsWith('font-size')).sort()
+    /* styles are compared as the browser reads them, not as the code happened to write them */
+    const probe = document.createElement('i');
+    const tidy = s => { probe.style.cssText = s; return probe.style.cssText; };
+    const style = s => tidy(s).split(/;\s+|;$/).map(x => x.trim()).filter(x => x && !x.startsWith('font-size')).sort()
       .join('; ').replace(/-?\d+\.\d+/g, n => String(Math.round(n * 10) / 10));
     (function walk(el, depth) {
       const pad = '  '.repeat(depth);

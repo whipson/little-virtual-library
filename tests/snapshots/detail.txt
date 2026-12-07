@@ -3,15 +3,15 @@ aside id="detail" role="dialog" aria-label="Book details"
     "✕"
   div.cover-wrap
     div.set-left.soft.vol
-      div.board {background:#ffc6d9}
+      div.board {background: rgb(255, 198, 217)}
       div.leaves
-      div.cover {background:#ffc6d9; color:#3a0d22}
+      div.cover {background: rgb(255, 198, 217); color: rgb(58, 13, 34)}
         svg
           <radialGradient id="orb0"><stop offset="35%" stop-color="#ff4b2b"></stop><stop offset="100%" stop-color="#ff4b2b" stop-opacity="0"></stop></radialGradient><circle cx="55" cy="215" r="95" fill="url(#orb0)"></circle><radialGradient id="orb1"><stop offset="35%" stop-color="#7a3cff"></stop><stop offset="100%" stop-color="#7a3cff" stop-opacity="0"></stop></radialGradient><circle cx="160" cy="250" r="100" fill="url(#orb1)"></circle>
-        div.ct {font-family:'Anton'; font-weight:400}
+        div.ct {font-family: Anton; font-weight: 400}
           "LIGHTHOUSE LEDGER"
         div.ca
-          span {background:#ffc6d9}
+          span {background: rgb(255, 198, 217)}
             "Ada Quill"
     div.info
       h2
@@ -20,7 +20,7 @@ aside id="detail" role="dialog" aria-label="Book details"
         "Ada Quill"
       div.stars role="img" aria-label="4.5 out of 5"
         "★★★★★"
-        span {width:90%}
+        span {width: 90%}
           "★★★★★"
   dl
     dt
@@ -72,14 +72,14 @@ aside id="detail" role="dialog" aria-label="Book details"
     div.parts
       label
         "Font"
-      button.face id="d-font" aria-expanded="false" data-act="fonts" {font-family:"Anton"; font-weight:400}
+      button.face id="d-font" aria-expanded="false" data-act="fonts" {font-family: Anton; font-weight: 400}
         "Anton"
       button title="Shuffle font" aria-label="Shuffle font"
         "⟳"
       label
         "Palette"
       button.pal aria-expanded="false" data-act="swatches"
-        i {background:linear-gradient(90deg,#ffc6d9 0 50%,#3a0d22 50% 72%,#ff4b2b 72%)}
+        i {background: linear-gradient(90deg, rgb(255, 198, 217) 0px, rgb(255, 198, 217) 50%, rgb(58, 13, 34) 50%, rgb(58, 13, 34) 72%, rgb(255, 75, 43) 72%)}
         "Contemporary 4"
       button title="Shuffle palette" aria-label="Shuffle palette"
         "⟳"

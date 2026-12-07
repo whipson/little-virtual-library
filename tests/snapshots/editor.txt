@@ -32,17 +32,17 @@ aside id="editor" role="dialog" aria-label="Bookcase settings"
   label
     "Finish: Natural clear coat"
   div.swatches
-    button title="Natural clear coat" aria-label="Natural clear coat" aria-pressed="true" {--frame:#ad9370}
-    button title="Golden oak stain" aria-label="Golden oak stain" aria-pressed="false" {--frame:#b5813b}
-    button title="Espresso stain" aria-label="Espresso stain" aria-pressed="false" {--frame:#594433}
-    button title="Ebonized" aria-label="Ebonized" aria-pressed="false" {--frame:#29241f}
-    button title="Whitewash" aria-label="Whitewash" aria-pressed="false" {--frame:#d4c8b4}
-    button title="Painted chalk white" aria-label="Painted chalk white" aria-pressed="false" {--frame:#e6e3da}
-    button title="Painted sage" aria-label="Painted sage" aria-pressed="false" {--frame:#7d9479}
-    button title="Painted navy" aria-label="Painted navy" aria-pressed="false" {--frame:#243a5e}
-    button title="Painted oxblood" aria-label="Painted oxblood" aria-pressed="false" {--frame:#6b2a2c}
-    button title="Painted charcoal" aria-label="Painted charcoal" aria-pressed="false" {--frame:#34383b}
-    button title="Painted ochre" aria-label="Painted ochre" aria-pressed="false" {--frame:#b5852f}
+    button title="Natural clear coat" aria-label="Natural clear coat" aria-pressed="true" {--frame: #ad9370}
+    button title="Golden oak stain" aria-label="Golden oak stain" aria-pressed="false" {--frame: #b5813b}
+    button title="Espresso stain" aria-label="Espresso stain" aria-pressed="false" {--frame: #594433}
+    button title="Ebonized" aria-label="Ebonized" aria-pressed="false" {--frame: #29241f}
+    button title="Whitewash" aria-label="Whitewash" aria-pressed="false" {--frame: #d4c8b4}
+    button title="Painted chalk white" aria-label="Painted chalk white" aria-pressed="false" {--frame: #e6e3da}
+    button title="Painted sage" aria-label="Painted sage" aria-pressed="false" {--frame: #7d9479}
+    button title="Painted navy" aria-label="Painted navy" aria-pressed="false" {--frame: #243a5e}
+    button title="Painted oxblood" aria-label="Painted oxblood" aria-pressed="false" {--frame: #6b2a2c}
+    button title="Painted charcoal" aria-label="Painted charcoal" aria-pressed="false" {--frame: #34383b}
+    button title="Painted ochre" aria-label="Painted ochre" aria-pressed="false" {--frame: #b5852f}
   label
     "Ornamentation"
   div.checks
