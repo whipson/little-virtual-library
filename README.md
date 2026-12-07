@@ -99,6 +99,8 @@ The website does not see what was saved while opening the file from disk. In the
 
 Needs Node 20.19+ or 22.12+.
 
+Svelte 5 (without SvelteKit) is set up in the build; the move to components is under way in v0.0.16.
+
 ```sh
 npm install
 npm run dev      # local server that reloads as you edit
