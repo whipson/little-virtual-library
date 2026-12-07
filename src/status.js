@@ -1,4 +1,6 @@
-import {$} from './util.js';
+import {flushSync} from 'svelte';
+
+import {app} from './store.svelte.js';
 
 /* the message line at the bottom of the page */
-export function say(t){$('msg').textContent=t;}
+export function say(t){app.message={text:t};flushSync();}

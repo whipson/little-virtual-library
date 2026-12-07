@@ -10,47 +10,6 @@
 <link rel="stylesheet" href="/src/styles.css">
 </head>
 <body>
-<header class="bar">
-  <div class="brand">Virtual Library<small id="count"></small></div>
-  <div class="group">
-    <button id="addbook">Add book</button>
-    <button id="undo" disabled>Undo</button>
-  </div>
-  <div class="group bays" id="bays">
-    <span class="lbl">Walk</span>
-    <button id="prev" aria-label="Walk left">&#8249;</button>
-    <span id="baybtns" class="group bays"></span>
-    <button id="next" aria-label="Walk right">&#8250;</button>
-  </div>
-  <div class="group">
-    <span class="lbl">Zoom</span>
-    <button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button>
-  </div>
-  <div class="menu-wrap">
-    <button id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="menu" title="Menu">&#9776;</button>
-    <div id="menu" role="group" aria-label="Library menu" hidden>
-      <span class="lbl">Shelves</span>
-      <select id="arrange" aria-label="Arrange all shelves">
-        <option value="">Arrange shelves by…</option>
-        <option value="author">Author</option>
-        <option value="title">Title</option>
-        <option value="read">Date read</option>
-        <option value="rating">Rating</option>
-        <option value="length">Length</option>
-      </select>
-      <button id="addcase">Add bookcase</button>
-      <span class="lbl">Library</span>
-      <button id="import">Import CSV</button>
-      <button id="backup" disabled title="Download your books and layout as one file">Back up</button>
-      <button id="restore" title="Load a backup file, replacing the library in this browser">Restore</button>
-      <span class="lbl">Help</span>
-      <button id="helpbtn">How to use</button>
-    </div>
-  </div>
-  <input type="file" id="file" accept=".csv,text/csv" hidden>
-  <input type="file" id="backupfile" accept=".json,application/json" hidden>
-</header>
-
 <main class="room">
   <div class="frieze" id="frieze" aria-hidden="true"></div>
   <div class="empty" id="empty">Your shelves are empty. Use <b>Add book</b>, or <b>Import CSV</b> in the &#9776; menu, to fill them.</div>
@@ -59,52 +18,9 @@
   </div>
 </main>
 <div class="cart" id="cart" hidden><button class="cart-bar" id="cartbar" aria-expanded="true" aria-controls="cartbooks"><i aria-hidden="true"></i><span id="cartlbl"></span></button><div class="books" id="cartbooks"></div></div>
-<div class="hint"><span id="msg" role="status"></span></div>
-
-<dialog id="help" aria-labelledby="helph">
-  <button type="button" class="x" id="helpclose" aria-label="Close instructions">✕</button>
-  <h2 id="helph">How to use</h2>
-  <h3>Books</h3>
-  <ul>
-    <li>Click a book to pull it out.</li>
-    <li>Drag a book to reshelve it (press and hold on touch).</li>
-    <li>Drop it away from the shelves to unshelve it.</li>
-    <li>Shift+click selects a range; Ctrl/⌘+click picks single books.</li>
-  </ul>
-  <h3>Shelves</h3>
-  <ul>
-    <li>Click a name plate to style its bookcase.</li>
-    <li>Click a shelf’s front edge to add a placard.</li>
-    <li>Arrow keys walk the room.</li>
-  </ul>
-  <h3>Keeping your library</h3>
-  <ul>
-    <li>Everything is saved in this browser only.</li>
-    <li>Use Back up in the &#9776; menu to keep a copy, and Restore to load it.</li>
-  </ul>
-</dialog>
 
 <aside id="detail" role="dialog" aria-label="Book details" hidden></aside>
 <aside id="editor" role="dialog" aria-label="Bookcase settings" hidden></aside>
-<aside id="adder" role="dialog" aria-label="Add a book" hidden>
-  <button type="button" class="x" id="addclose" aria-label="Close the add book form">✕</button>
-  <h2>Add a book</h2>
-  <form id="addform" autocomplete="off">
-    <label for="a-title">Title</label><input type="text" id="a-title" required>
-    <label for="a-author">Author</label><input type="text" id="a-author" required>
-    <div class="row">
-      <div><label for="a-pages">Page count</label><input type="number" id="a-pages" min="1" max="20000" step="1"></div>
-      <div><label for="a-pub">Publication year</label><input type="number" id="a-pub" min="-4000" max="2100" step="1" placeholder="Negative for BCE"></div>
-    </div>
-    <div class="row">
-      <div><label for="a-read">Date read</label><input type="date" id="a-read"></div>
-      <div><label for="a-rating">Rating</label><select id="a-rating"></select></div>
-    </div>
-    <div class="acts"><button type="submit">Add to library</button></div>
-    <p class="status" id="addstatus" role="status"></p>
-  </form>
-</aside>
-
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

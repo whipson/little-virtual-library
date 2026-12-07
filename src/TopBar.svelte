@@ -1,0 +1,105 @@
+<script>
+  import {flushSync} from 'svelte';
+  import {downloadBackup, disarmRestore, restoreFile, restorePending} from './backup.js';
+  import {addBookcase} from './bookcases.js';
+  import {importFile} from './importing.js';
+  import {caseName} from './layout.js';
+  import {screen} from './screen.js';
+  import {say} from './status.js';
+  /* renamed: a variable called `state` would clash with the $state rune */
+  import {app, state as layout} from './store.svelte.js';
+  import {arrangeShelves, undoLast} from './toolbar.js';
+  import {goBay, walk, zoomBy} from './walk.js';
+
+  let open=$state(false);
+  let addButton, menuButton, menu, restoreButton, csvInput, backupInput;
+
+  export function menuIsOpen(){return open;}
+  export function openMenu(){
+    open=true;flushSync();
+    /* when the bar wraps, the button can sit near the left edge: slide the menu back on screen */
+    menu.style.right='0';
+    const over=8-menu.getBoundingClientRect().left;
+    if(over>0)menu.style.right=-over+'px';
+  }
+  export function closeMenu(){
+    open=false;flushSync();
+    /* closing the menu drops a restore that was waiting to be confirmed */
+    if(app.pending){disarmRestore();say('Restore cancelled.');}
+  }
+  export function focusMenuButton(){menuButton.focus();}
+  export function focusAddButton(){addButton.focus();}
+
+  /* Choosing an action closes the menu. Restore stays open for its second click. */
+  function chosen(e){
+    const button=e.target.closest('button');
+    if(button&&button!==restoreButton)closeMenu();
+  }
+  function outside(e){if(open&&!e.target.closest('.menu-wrap'))closeMenu();}
+  function arrange(e){
+    const by=e.currentTarget.value;
+    e.currentTarget.value='';
+    if(!by)return;
+    closeMenu();arrangeShelves(by);
+  }
+  function restore(){
+    if(app.pending){restorePending();return;}
+    closeMenu();backupInput.click();
+  }
+  /* hand over the chosen file and clear the input, so the same file can be chosen again */
+  function picked(e,use){
+    const file=e.currentTarget.files[0];
+    e.currentTarget.value='';
+    if(file)use(file);
+  }
+</script>
+
+<svelte:document onpointerdown={outside}/>
+
+<header class="bar">
+  <div class="brand">Virtual Library<small id="count">{app.books.length?app.books.length+' books':''}</small></div>
+  <div class="group">
+    <button id="addbook" bind:this={addButton} onclick={()=>screen.adder.open()}>Add book</button>
+    <button id="undo" disabled={!app.undoStack.length} onclick={undoLast}>Undo</button>
+  </div>
+  <div class="group bays" id="bays">
+    <span class="lbl">Walk</span>
+    <button id="prev" aria-label="Walk left" onclick={()=>walk(-1)}>&#8249;</button>
+    <span id="baybtns" class="group bays">
+      {#each layout.cases as c, i}
+        <button data-bay={i} title={caseName(i)} aria-label={'Go to '+caseName(i)} aria-current={String(app.bay===i)} onclick={()=>goBay(i)}>{i+1}</button>
+      {/each}
+    </span>
+    <button id="next" aria-label="Walk right" onclick={()=>walk(1)}>&#8250;</button>
+  </div>
+  <div class="group">
+    <span class="lbl">Zoom</span>
+    <button id="zout" aria-label="Zoom out" onclick={()=>zoomBy(-.1)}>&minus;</button><button id="zin" aria-label="Zoom in" onclick={()=>zoomBy(.1)}>+</button>
+  </div>
+  <div class="menu-wrap">
+    <button id="menubtn" bind:this={menuButton} aria-label="Menu" aria-expanded={open} aria-controls="menu" title="Menu" onclick={()=>open?closeMenu():openMenu()}>&#9776;</button>
+    <!-- the buttons inside take the keyboard; this only closes the menu after one is chosen -->
+    <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
+    <div id="menu" bind:this={menu} role="group" aria-label="Library menu" hidden={!open} onclick={chosen}>
+      <span class="lbl">Shelves</span>
+      <select id="arrange" aria-label="Arrange all shelves" onchange={arrange}>
+        <option value="">Arrange shelves by…</option>
+        <option value="author">Author</option>
+        <option value="title">Title</option>
+        <option value="read">Date read</option>
+        <option value="rating">Rating</option>
+        <option value="length">Length</option>
+      </select>
+      <button id="addcase" disabled={!app.books.length} onclick={addBookcase}>Add bookcase</button>
+      <span class="lbl">Library</span>
+      <button id="import" onclick={()=>csvInput.click()}>Import CSV</button>
+      <button id="backup" disabled={!app.books.length} title="Download your books and layout as one file" onclick={downloadBackup}>Back up</button>
+      <button id="restore" bind:this={restoreButton} title="Load a backup file, replacing the library in this browser" onclick={restore}>{app.pending?'Replace library?':'Restore'}</button>
+      <span class="lbl">Help</span>
+      <!-- focus the menu button first, so closing the pop-up returns there -->
+      <button id="helpbtn" onclick={()=>{menuButton.focus();screen.help.show();}}>How to use</button>
+    </div>
+  </div>
+  <input type="file" id="file" bind:this={csvInput} accept=".csv,text/csv" hidden onchange={e=>picked(e,importFile)}>
+  <input type="file" id="backupfile" bind:this={backupInput} accept=".json,application/json" hidden onchange={e=>picked(e,restoreFile)}>
+</header>

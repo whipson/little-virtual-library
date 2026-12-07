@@ -123,6 +123,8 @@ Web fonts are blocked and font sizes are left out of the snapshots. Dragging by 
 | In `src/` | Holds |
 | --- | --- |
 | `main.js` | start-up, and the order listeners are attached |
+| `TopBar.svelte`, `AddBook.svelte`, `Help.svelte`, `Status.svelte` | the parts that are components so far |
+| `screen.js` | the mounted components, for code that is not a component yet |
 | `store.svelte.js` | every shared value that changes |
 | `actions.js` | the only way the saved library is changed; each action saves |
 | `constants.js`, `dom.js`, `util.js`, `status.js` | shared values and helpers |

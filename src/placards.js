@@ -8,7 +8,6 @@ import {render} from './render.js';
 import {clearSelection} from './selection.js';
 import {say} from './status.js';
 import {app, state} from './store.svelte.js';
-import {showUndo} from './toolbar.js';
 
 /* ---------- shelf placards ---------- */
 var SLOT_NAMES=['left','centre','right'];
@@ -45,7 +44,6 @@ function finishPlacard(keep,remove){
   var input=wall.querySelector('.slot input'),text=remove?'':(input?input.value:e.value).trim();
   app.plEdit=null;
   if((keep||remove)&&setPlacard(e.c,e.r,e.slot,text)){
-    showUndo();
     if(!text)say('Placard removed. Undo brings it back.');
   }
   redrawSlot(e.c,e.r,e.slot);

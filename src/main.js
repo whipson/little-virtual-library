@@ -1,32 +1,36 @@
+import {mount} from 'svelte';
+
 import {loadLibrary} from './actions.js';
-import {setupAdding} from './adding.js';
-import {setupBackup} from './backup.js';
+import AddBook from './AddBook.svelte';
 import {setupBookcases} from './bookcases.js';
 import {setupDetail} from './detail.js';
 import {frieze} from './dom.js';
 import {setupDrag} from './drag.js';
-import {setupImporting} from './importing.js';
+import Help from './Help.svelte';
 import {layoutData} from './layout.js';
-import {setupMenu} from './menu.js';
 import {setupPlacards} from './placards.js';
 import {autoZoom, render} from './render.js';
+import {screen} from './screen.js';
 import {setupSelection} from './selection.js';
 import {say} from './status.js';
+import Status from './Status.svelte';
 import {app, hooks} from './store.svelte.js';
-import {setupToolbar} from './toolbar.js';
+import TopBar from './TopBar.svelte';
 import {setupWalk} from './walk.js';
 
 hooks.saveFailed=function(){say('Could not save the layout in this browser.');};
 
+/* The components, each put where it sits in the page. */
+var body=document.body, panel=document.getElementById('detail');
+screen.topbar=mount(TopBar,{target:body,anchor:document.querySelector('main')});
+mount(Status,{target:body,anchor:panel});
+screen.help=mount(Help,{target:body,anchor:panel});
+screen.adder=mount(AddBook,{target:body});
+
 /* Listeners are attached in this order; several share an event, so keep it. */
 setupWalk();
-setupToolbar();
 setupBookcases();
 setupPlacards();
-setupAdding();
-setupImporting();
-setupMenu();
-setupBackup();
 setupSelection();
 setupDrag();
 setupDetail();

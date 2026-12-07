@@ -1,18 +1,18 @@
 import {addCase, moveCase, removeCase, renameCase, resizeCase, setFinish, setMaterial, setTrim, toggleLock} from './actions.js';
-import {closeAdder} from './adding.js';
 import {closeDetail} from './detail.js';
 import {editor, wall} from './dom.js';
 import {caseName} from './layout.js';
 import {FINISHES, MATERIALS, ORNAMENTS, ROWS, WIDTHS, surface, takesOrnament} from './materials.js';
 import {autoZoom, render} from './render.js';
+import {screen} from './screen.js';
 import {say} from './status.js';
 import {app, state} from './store.svelte.js';
 import {$, esc} from './util.js';
 import {goBay} from './walk.js';
 
 /* ---------- bookcases ---------- */
-function openEditor(i){closeDetail();closeAdder();app.editing=i;fillEditor();editor.hidden=false;}
-export function closeEditor(){app.editing=null;editor.hidden=true;editor.innerHTML='';closeAdder();}
+function openEditor(i){closeDetail();screen.adder.close();app.editing=i;fillEditor();editor.hidden=false;}
+export function closeEditor(){app.editing=null;editor.hidden=true;editor.innerHTML='';screen.adder.close();}
 export function fillEditor(){
   var c=state.cases[app.editing];if(!c)return;
   function options(list,current){return list.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===current?' selected':'')+'>'+o[1]+'</option>';}).join('');}
@@ -81,8 +81,8 @@ export function setupBookcases(){
     changed();
   });
   wall.addEventListener('click',function(e){var p=e.target.closest&&e.target.closest('.plate');if(p)openEditor(+p.dataset.c);});
-  $('addcase').onclick=function(){
-    if(!app.books.length)return;var i=addCase();render();
-    openEditor(i);goBay(i);
-  };
+}
+export function addBookcase(){
+  if(!app.books.length)return;var i=addCase();render();
+  openEditor(i);goBay(i);
 }

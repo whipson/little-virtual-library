@@ -21,13 +21,16 @@ class App {
   plEdit=$state(null);
   selected=$state({});
   anchor=$state(null);
+  /* the status line, the bookcase nearest the middle, and a restore waiting to be confirmed */
+  message=$state.raw({text:''});
+  bay=$state(0);
+  pending=$state.raw(null);
   /* passing details of the current drawing and gestures: deliberately not reactive */
   lastStatus='';
   rendered=false;
   redrawing=false;
   drag=null;
   plDrag=null;
-  pending=null;
 }
 export var app=new App();
 

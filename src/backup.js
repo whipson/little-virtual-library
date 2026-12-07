@@ -1,15 +1,13 @@
 import {restoreBackup} from './actions.js';
-import {closeAdder} from './adding.js';
 import {closeEditor} from './bookcases.js';
 import {readRecords} from './books.js';
 import {closeDetail} from './detail.js';
 import {layoutData, loadSaved} from './layout.js';
 import {ROWS, WIDTHS} from './materials.js';
-import {setMenu} from './menu.js';
 import {autoZoom, render} from './render.js';
+import {screen} from './screen.js';
 import {say} from './status.js';
 import {app} from './store.svelte.js';
-import {$} from './util.js';
 
 /* ---------- backup and restore ---------- */
 /* One file holding everything this browser keeps: the CSV, hand-added books and the layout. */
@@ -43,39 +41,35 @@ function readBackup(text){
   return {csv:d.csv,rows:rows,added:mine,layout:l,cartClosed:!!d.cartClosed,saved:day(new Date(d.saved||NaN))};
 }
 function applyBackup(b){
-  var done=restoreBackup(b,function(){closeDetail();closeEditor();closeAdder();app.plEdit=null;app.selected={};app.anchor=null;});
+  var done=restoreBackup(b,function(){closeDetail();closeEditor();app.plEdit=null;app.selected={};app.anchor=null;});
   if(!done){say('Restore failed: this browser could not save the library. Nothing was changed.');return;}
   app.rendered=false;autoZoom();render();
   say('Restored '+app.books.length+' books'+(b.saved?' from the backup of '+b.saved:'')+'.');
 }
 /* Replacing a library cannot be undone, so it takes a second click. */
 var pendingT=0;
-export function disarmRestore(){app.pending=null;clearTimeout(pendingT);$('restore').textContent='Restore';}
+export function disarmRestore(){app.pending=null;clearTimeout(pendingT);}
 function restoreText(text){
   var b;disarmRestore();
   try{b=readBackup(text);}catch(e){say('Restore failed. '+e.message);return;}
   if(!app.books.length&&!app.added.length&&!app.csvText&&!loadSaved()){applyBackup(b);return;}
-  app.pending=b;setMenu(true);$('restore').textContent='Replace library?';
+  screen.topbar.openMenu();app.pending=b;
   say('Click \u201cReplace library?\u201d to swap the library in this browser for the backup'+(b.saved?' of '+b.saved:'')+'. This cannot be undone.');
   pendingT=setTimeout(function(){disarmRestore();say('Restore cancelled.');},8000);
 }
 
-export function setupBackup(){
-  $('backup').onclick=function(){
-    if(!app.books.length)return;
-    var a=document.createElement('a');
-    var url=URL.createObjectURL(new Blob([JSON.stringify(backupData())],{type:'application/json'}));
-    a.href=url;a.download='virtual-library-backup-'+day(new Date())+'.json';
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(url);},1000);
-    say('Backup of '+app.books.length+' books sent to your downloads.');
-  };
-  $('restore').onclick=function(){
-    if(app.pending){var b=app.pending;disarmRestore();setMenu(false);applyBackup(b);return;}
-    setMenu(false);$('backupfile').click();
-  };
-  $('backupfile').onchange=function(){
-    var f=this.files[0];this.value='';if(!f)return;
-    var fr=new FileReader();fr.onload=function(){restoreText(fr.result);};fr.readAsText(f);
-  };
+export function restorePending(){
+  var b=app.pending;disarmRestore();screen.topbar.closeMenu();applyBackup(b);
+}
+export function downloadBackup(){
+  if(!app.books.length)return;
+  var a=document.createElement('a');
+  var url=URL.createObjectURL(new Blob([JSON.stringify(backupData())],{type:'application/json'}));
+  a.href=url;a.download='virtual-library-backup-'+day(new Date())+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  say('Backup of '+app.books.length+' books sent to your downloads.');
+}
+export function restoreFile(file){
+  var fr=new FileReader();fr.onload=function(){restoreText(fr.result);};fr.readAsText(file);
 }

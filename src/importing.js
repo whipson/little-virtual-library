@@ -4,7 +4,6 @@ import {closeDetail} from './detail.js';
 import {autoZoom, render} from './render.js';
 import {say} from './status.js';
 import {app, state} from './store.svelte.js';
-import {$} from './util.js';
 
 /* ---------- import ---------- */
 function importText(text){
@@ -18,10 +17,6 @@ function importText(text){
   autoZoom();render();
 }
 
-export function setupImporting(){
-  $('import').onclick=function(){$('file').click();};
-  $('file').onchange=function(){
-    var f=this.files[0];this.value='';if(!f)return;
-    var fr=new FileReader();fr.onload=function(){importText(fr.result);};fr.readAsText(f);
-  };
+export function importFile(file){
+  var fr=new FileReader();fr.onload=function(){importText(fr.result);};fr.readAsText(file);
 }

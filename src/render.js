@@ -1,3 +1,5 @@
+import {flushSync} from 'svelte';
+
 import {FLOOR, PLANK, PLATE, SH, SIDE, TOP} from './constants.js';
 import {detail, scroller, wall} from './dom.js';
 import {caseName} from './layout.js';
@@ -6,9 +8,8 @@ import {slotEl} from './placards.js';
 import {markSelected} from './selection.js';
 import {buildSpine} from './spine.js';
 import {app, state} from './store.svelte.js';
-import {showUndo} from './toolbar.js';
 import {$} from './util.js';
-import {buildBayButtons, updateBays} from './walk.js';
+import {updateBays} from './walk.js';
 
 /* ---------- rendering ---------- */
 /* Measure after layout and shrink any text that overflows its box (font widths are only estimates). */
@@ -96,16 +97,13 @@ export function render(){
   showCart();
   cb.scrollLeft=cartAt;
   $('empty').hidden=!!app.books.length;
-  buildBayButtons();
-  $('addcase').disabled=!app.books.length;
-  $('backup').disabled=!app.books.length;
-  showUndo();
   fitText();
   fitDetail();
   if(app.pulled){var el=bookEl(app.pulled);if(el)el.classList.add('pulled');}
   markSelected();
   var field=wall.querySelector('.slot input');if(field)field.focus({preventScroll:true});
-  $('count').textContent=app.books.length?app.books.length+' books':'';
+  /* let the top bar catch up now: it can change height, which moves the scroll position */
+  flushSync();
   scroller.scrollTop=scroller.scrollHeight-scroller.clientHeight-fromFloor;
   updateBays();
   /* keep the bottom shelves and floor in view when a case is taller than the window */
