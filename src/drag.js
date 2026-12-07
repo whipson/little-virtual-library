@@ -88,7 +88,8 @@ function startDrag(){
   flushSync();
   moveGhost();tick();
 }
-function moveGhost(){var d=app.drag;d.ghost.style.left=(d.x-d.offX)+'px';d.ghost.style.top=(d.y-d.offY)+'px';}
+/* translate, not left and top: the held book then moves without the page being laid out again */
+function moveGhost(){var d=app.drag;d.ghost.style.translate=(d.x-d.offX)+'px '+(d.y-d.offY)+'px';}
 function tick(){
   if(!app.drag||!app.drag.started)return;
   var sr=scroller.getBoundingClientRect(),edge=70,v=0;
