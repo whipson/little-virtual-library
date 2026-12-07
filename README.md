@@ -4,6 +4,14 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.13
+
+- More design options: 8 spine motifs, 7 cover motifs, 3 cover typesettings and 1 spine typesetting
+- 16 stronger palettes (four each of red, yellow, blue and green), listed first among the swatches
+- The font list shows each name in its own typeface
+- New look is removed; each part's shuffle button now draws from everything in its picker (Plain excepted)
+- Existing books are unchanged, including any look picked with New look before
+
 ## v0.0.12
 
 - Add a book by hand: title, author, page count, date read and rating; it lands in the unshelved section
