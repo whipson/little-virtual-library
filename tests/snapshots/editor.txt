@@ -1,0 +1,109 @@
+aside id="editor" role="dialog" aria-label="Bookcase settings"
+  button.x aria-label="Close bookcase settings" data-act="close"
+    "✕"
+  h2
+    "Bookcase 1"
+  label
+    "Name plate"
+  input id="cname" type="text" value=""
+  label
+    "Material"
+  select id="cmaterial" value="ash"
+    option
+      "Ash"
+    option
+      "Oak"
+    option
+      "Maple"
+    option
+      "Cherry"
+    option
+      "Walnut"
+    option
+      "Mahogany"
+    option
+      "Knotty pine"
+    option
+      "MDF (paint grade)"
+    option
+      "Steel"
+    option
+      "Glass shelves, metal frame"
+  label
+    "Finish: Natural clear coat"
+  div.swatches
+    button title="Natural clear coat" aria-label="Natural clear coat" aria-pressed="true" {--frame:#ad9370}
+    button title="Golden oak stain" aria-label="Golden oak stain" aria-pressed="false" {--frame:#b5813b}
+    button title="Espresso stain" aria-label="Espresso stain" aria-pressed="false" {--frame:#594433}
+    button title="Ebonized" aria-label="Ebonized" aria-pressed="false" {--frame:#29241f}
+    button title="Whitewash" aria-label="Whitewash" aria-pressed="false" {--frame:#d4c8b4}
+    button title="Painted chalk white" aria-label="Painted chalk white" aria-pressed="false" {--frame:#e6e3da}
+    button title="Painted sage" aria-label="Painted sage" aria-pressed="false" {--frame:#7d9479}
+    button title="Painted navy" aria-label="Painted navy" aria-pressed="false" {--frame:#243a5e}
+    button title="Painted oxblood" aria-label="Painted oxblood" aria-pressed="false" {--frame:#6b2a2c}
+    button title="Painted charcoal" aria-label="Painted charcoal" aria-pressed="false" {--frame:#34383b}
+    button title="Painted ochre" aria-label="Painted ochre" aria-pressed="false" {--frame:#b5852f}
+  label
+    "Ornamentation"
+  div.checks
+    label
+      input type="checkbox" value="on"
+      "Crown moulding"
+    label
+      input type="checkbox" value="on"
+      "Dentil moulding"
+    label
+      input type="checkbox" value="on"
+      "Triangular pediment"
+    label
+      input type="checkbox" value="on"
+      "Arched pediment"
+    label
+      input type="checkbox" value="on"
+      "Fluted pilasters"
+    label
+      input type="checkbox" value="on"
+      "Corbels"
+    label
+      input type="checkbox" value="on"
+      "Beadboard back"
+    label
+      input type="checkbox" value="on"
+      "Plinth base"
+  div.row
+    div
+      label
+        "Width"
+      select id="cwidth" value="600"
+        option
+          "Narrow"
+        option
+          "Standard"
+        option
+          "Wide"
+    div
+      label
+        "Shelves"
+      select id="crows" value="3"
+        option
+          "2"
+        option
+          "3"
+        option
+          "4"
+        option
+          "5"
+  dl
+    dt
+      "Books"
+    dd
+      "44"
+  div.acts
+    button aria-pressed="false" data-act="lock"
+      "Lock books here"
+    button data-act="earlier" disabled
+      "← Move"
+    button data-act="later"
+      "Move →"
+    button data-act="remove"
+      "Remove bookcase"

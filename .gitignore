@@ -4,3 +4,5 @@ dist/
 # personal library data stays out of the repo
 *.csv
 virtual-library-backup-*.json
+test-results/
+playwright-report/

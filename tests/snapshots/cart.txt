@@ -1,0 +1,6 @@
+div.cart.closed id="cart"
+  button.cart-bar id="cartbar" title="Hide unshelved books" aria-expanded="true"
+    i
+    span id="cartlbl"
+      "Unshelved · 0 books"
+  div.books id="cartbooks" hidden

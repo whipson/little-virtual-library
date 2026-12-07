@@ -1,0 +1,5 @@
+span.bays.group id="baybtns"
+  button title="Bookcase 1" aria-label="Go to Bookcase 1"
+    "1"
+  button title="Bookcase 2" aria-label="Go to Bookcase 2"
+    "2"

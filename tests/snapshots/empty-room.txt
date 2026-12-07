@@ -1,0 +1,14 @@
+main.room
+  div.frieze id="frieze" {background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22360%22%20height%3D%2292%22%3E%3Crect%20width%3D%22360%22%20height%3D%2292%22%20fill%3D%22%232b201b%22%2F%3E%3Cpath%20d%3D%22M140%2092V40a40%2040%200%200%201%2080%200V92Z%22%20fill%3D%22%232e2a44%22%20stroke%3D%22%238f7352%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M180%200V92M140%2062H220%22%20stroke%3D%22%238f7352%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%2246%22%20r%3D%227%22%20fill%3D%22%23f0d9ae%22%2F%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2244%22%20r%3D%226%22%20fill%3D%22%232e2a44%22%2F%3E%3Ccircle%20cx%3D%22198%22%20cy%3D%2230%22%20r%3D%221.4%22%20fill%3D%22%23f0d9ae%22%2F%3E%3Ccircle%20cx%3D%22206%22%20cy%3D%2252%22%20r%3D%221.2%22%20fill%3D%22%23f0d9ae%22%2F%3E%3Ccircle%20cx%3D%22170%22%20cy%3D%2276%22%20r%3D%221.2%22%20fill%3D%22%23f0d9ae%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%2278%22%20r%3D%221.5%22%20fill%3D%22%23f0d9ae%22%2F%3E%3C%2Fsvg%3E"); background-position-x: 0px}
+  div.empty id="empty"
+    "Your shelves are empty. Use"
+    b
+      "Add book"
+    ", or"
+    b
+      "Import CSV"
+    "in the ☰ menu, to fill them."
+  div.scroller id="scroller"
+    div.inner
+      div.wall id="wall"
+      div.floor

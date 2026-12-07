@@ -1,0 +1,59 @@
+header.bar
+  div.brand
+    "Virtual Library"
+    small id="count"
+  div.group
+    button id="addbook"
+      "Add book"
+    button id="undo" disabled
+      "Undo"
+  div.bays.group id="bays"
+    span.lbl
+      "Walk"
+    button id="prev" aria-label="Walk left"
+      "‹"
+    span.bays.group id="baybtns"
+    button id="next" aria-label="Walk right"
+      "›"
+  div.group
+    span.lbl
+      "Zoom"
+    button id="zout" aria-label="Zoom out"
+      "−"
+    button id="zin" aria-label="Zoom in"
+      "+"
+  div.menu-wrap
+    button id="menubtn" title="Menu" aria-label="Menu" aria-expanded="false"
+      "☰"
+    div id="menu" role="group" aria-label="Library menu" hidden
+      span.lbl
+        "Shelves"
+      select id="arrange" aria-label="Arrange all shelves" value=""
+        option
+          "Arrange shelves by…"
+        option
+          "Author"
+        option
+          "Title"
+        option
+          "Date read"
+        option
+          "Rating"
+        option
+          "Length"
+      button id="addcase" disabled
+        "Add bookcase"
+      span.lbl
+        "Library"
+      button id="import"
+        "Import CSV"
+      button id="backup" title="Download your books and layout as one file" disabled
+        "Back up"
+      button id="restore" title="Load a backup file, replacing the library in this browser"
+        "Restore"
+      span.lbl
+        "Help"
+      button id="helpbtn"
+        "How to use"
+  input id="file" type="file" hidden value=""
+  input id="backupfile" type="file" hidden value=""

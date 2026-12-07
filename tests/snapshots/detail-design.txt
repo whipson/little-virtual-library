@@ -1,0 +1,326 @@
+details.design
+  summary
+    "Design"
+  div.parts
+    label
+      "Font"
+    button.face id="d-font" aria-expanded="true" data-act="fonts" {font-family:"Anton"; font-weight:400}
+      "Anton"
+    button title="Shuffle font" aria-label="Shuffle font"
+      "⟳"
+    div.fontlist role="group" aria-label="Fonts"
+      h4
+        "Classic"
+      button aria-pressed="false" {font-family:"Playfair Display"; font-weight:700}
+        "Playfair Display"
+      button aria-pressed="false" {font-family:"Bebas Neue"; font-weight:400}
+        "Bebas Neue"
+      button aria-pressed="false" {font-family:"Cormorant Garamond"; font-weight:700}
+        "Cormorant Garamond"
+      button aria-pressed="false" {font-family:"Oswald"; font-weight:500}
+        "Oswald"
+      button aria-pressed="false" {font-family:"Abril Fatface"; font-weight:400}
+        "Abril Fatface"
+      button aria-pressed="false" {font-family:"Libre Baskerville"; font-weight:700}
+        "Libre Baskerville"
+      button aria-pressed="false" {font-family:"DM Serif Display"; font-weight:400}
+        "DM Serif Display"
+      button aria-pressed="false" {font-family:"Special Elite"; font-weight:400}
+        "Special Elite"
+      button aria-pressed="false" {font-family:"Space Mono"; font-weight:700}
+        "Space Mono"
+      button aria-pressed="false" {font-family:"Alfa Slab One"; font-weight:400}
+        "Alfa Slab One"
+      button aria-pressed="false" {font-family:"Josefin Sans"; font-weight:600}
+        "Josefin Sans"
+      button aria-pressed="false" {font-family:"Cinzel"; font-weight:700}
+        "Cinzel"
+      button aria-pressed="false" {font-family:"Archivo Black"; font-weight:400}
+        "Archivo Black"
+      button aria-pressed="false" {font-family:"Lora"; font-weight:600}
+        "Lora"
+      button aria-pressed="false" {font-family:"Italiana"; font-weight:400}
+        "Italiana"
+      button aria-pressed="false" {font-family:"Marcellus"; font-weight:400}
+        "Marcellus"
+      button aria-pressed="false" {font-family:"Righteous"; font-weight:400}
+        "Righteous"
+      button aria-pressed="false" {font-family:"Rozha One"; font-weight:400}
+        "Rozha One"
+      h4
+        "Contemporary"
+      button aria-pressed="false" {font-family:"Bricolage Grotesque"; font-weight:800}
+        "Bricolage Grotesque"
+      button aria-pressed="false" {font-family:"Syne"; font-weight:800}
+        "Syne"
+      button aria-pressed="false" {font-family:"Space Grotesk"; font-weight:700}
+        "Space Grotesk"
+      button aria-pressed="false" {font-family:"Fraunces"; font-weight:800}
+        "Fraunces"
+      button aria-pressed="false" {font-family:"Unbounded"; font-weight:700}
+        "Unbounded"
+      button aria-pressed="true" {font-family:"Anton"; font-weight:400}
+        "Anton"
+      button aria-pressed="false" {font-family:"DM Sans"; font-weight:800}
+        "DM Sans"
+      button aria-pressed="false" {font-family:"Gloock"; font-weight:400}
+        "Gloock"
+      button aria-pressed="false" {font-family:"Shrikhand"; font-weight:400}
+        "Shrikhand"
+    label
+      "Palette"
+    button.pal aria-expanded="true" data-act="swatches"
+      i {background:linear-gradient(90deg,#ffc6d9 0 50%,#3a0d22 50% 72%,#ff4b2b 72%)}
+      "Contemporary 4"
+    button title="Shuffle palette" aria-label="Shuffle palette"
+      "⟳"
+    div.chips
+      button title="Red 1" aria-label="Red 1" aria-pressed="false" {background:linear-gradient(90deg,#e00000 0 50%,#fff6ec 50% 72%,#ffd000 72%)}
+      button title="Red 2" aria-label="Red 2" aria-pressed="false" {background:linear-gradient(90deg,#b00014 0 50%,#fff1e6 50% 72%,#ff9d8a 72%)}
+      button title="Red 3" aria-label="Red 3" aria-pressed="false" {background:linear-gradient(90deg,#ff1a0a 0 50%,#170200 50% 72%,#ffffff 72%)}
+      button title="Red 4" aria-label="Red 4" aria-pressed="false" {background:linear-gradient(90deg,#8a0010 0 50%,#ffe9c2 50% 72%,#ffb300 72%)}
+      button title="Yellow 1" aria-label="Yellow 1" aria-pressed="false" {background:linear-gradient(90deg,#ffd400 0 50%,#171200 50% 72%,#d10000 72%)}
+      button title="Yellow 2" aria-label="Yellow 2" aria-pressed="false" {background:linear-gradient(90deg,#ffe600 0 50%,#0a1a66 50% 72%,#0050e0 72%)}
+      button title="Yellow 3" aria-label="Yellow 3" aria-pressed="false" {background:linear-gradient(90deg,#ffb800 0 50%,#1d0f00 50% 72%,#fff6c8 72%)}
+      button title="Yellow 4" aria-label="Yellow 4" aria-pressed="false" {background:linear-gradient(90deg,#fff04a 0 50%,#10240f 50% 72%,#007a33 72%)}
+      button title="Blue 1" aria-label="Blue 1" aria-pressed="false" {background:linear-gradient(90deg,#0038e0 0 50%,#ffffff 50% 72%,#ffd400 72%)}
+      button title="Blue 2" aria-label="Blue 2" aria-pressed="false" {background:linear-gradient(90deg,#001a8c 0 50%,#eef4ff 50% 72%,#00b4ff 72%)}
+      button title="Blue 3" aria-label="Blue 3" aria-pressed="false" {background:linear-gradient(90deg,#0077f0 0 50%,#ffffff 50% 72%,#001452 72%)}
+      button title="Blue 4" aria-label="Blue 4" aria-pressed="false" {background:linear-gradient(90deg,#00b0ff 0 50%,#001233 50% 72%,#fff200 72%)}
+      button title="Green 1" aria-label="Green 1" aria-pressed="false" {background:linear-gradient(90deg,#008a24 0 50%,#ffffff 50% 72%,#ffe100 72%)}
+      button title="Green 2" aria-label="Green 2" aria-pressed="false" {background:linear-gradient(90deg,#005a1c 0 50%,#f0fff0 50% 72%,#5cf04a 72%)}
+      button title="Green 3" aria-label="Green 3" aria-pressed="false" {background:linear-gradient(90deg,#2fc000 0 50%,#041a00 50% 72%,#ffffff 72%)}
+      button title="Green 4" aria-label="Green 4" aria-pressed="false" {background:linear-gradient(90deg,#007a5c 0 50%,#effff8 50% 72%,#ffb000 72%)}
+      button title="Literary 1" aria-label="Literary 1" aria-pressed="false" {background:linear-gradient(90deg,#2f3e46 0 50%,#f2e8cf 50% 72%,#c8a86a 72%)}
+      button title="Literary 2" aria-label="Literary 2" aria-pressed="false" {background:linear-gradient(90deg,#7b2d26 0 50%,#f6e7cb 50% 72%,#d9b26f 72%)}
+      button title="Literary 3" aria-label="Literary 3" aria-pressed="false" {background:linear-gradient(90deg,#e8dcc4 0 50%,#2b2b2b 50% 72%,#a63d2f 72%)}
+      button title="Literary 4" aria-label="Literary 4" aria-pressed="false" {background:linear-gradient(90deg,#1f3a5f 0 50%,#f0ebe0 50% 72%,#d1a054 72%)}
+      button title="Literary 5" aria-label="Literary 5" aria-pressed="false" {background:linear-gradient(90deg,#4a5d3a 0 50%,#efe6d2 50% 72%,#d98b3a 72%)}
+      button title="Mystery 1" aria-label="Mystery 1" aria-pressed="false" {background:linear-gradient(90deg,#16181d 0 50%,#e8e3d5 50% 72%,#b8352c 72%)}
+      button title="Mystery 2" aria-label="Mystery 2" aria-pressed="false" {background:linear-gradient(90deg,#2a2433 0 50%,#e4dccf 50% 72%,#d0a24a 72%)}
+      button title="Mystery 3" aria-label="Mystery 3" aria-pressed="false" {background:linear-gradient(90deg,#0f2a2e 0 50%,#e8e0cc 50% 72%,#c4573a 72%)}
+      button title="Mystery 4" aria-label="Mystery 4" aria-pressed="false" {background:linear-gradient(90deg,#3a2a22 0 50%,#efe0c8 50% 72%,#cf9e4a 72%)}
+      button title="Mystery 5" aria-label="Mystery 5" aria-pressed="false" {background:linear-gradient(90deg,#1b1b1b 0 50%,#f2f2f2 50% 72%,#e0a526 72%)}
+      button title="Sci-Fi 1" aria-label="Sci-Fi 1" aria-pressed="false" {background:linear-gradient(90deg,#0d2b45 0 50%,#d8f3ff 50% 72%,#ff6f59 72%)}
+      button title="Sci-Fi 2" aria-label="Sci-Fi 2" aria-pressed="false" {background:linear-gradient(90deg,#1d1a39 0 50%,#e5e0ff 50% 72%,#35e0c1 72%)}
+      button title="Sci-Fi 3" aria-label="Sci-Fi 3" aria-pressed="false" {background:linear-gradient(90deg,#f2efe6 0 50%,#16202a 50% 72%,#2a6df4 72%)}
+      button title="Sci-Fi 4" aria-label="Sci-Fi 4" aria-pressed="false" {background:linear-gradient(90deg,#0b3d3a 0 50%,#e0fff6 50% 72%,#ffb43a 72%)}
+      button title="Sci-Fi 5" aria-label="Sci-Fi 5" aria-pressed="false" {background:linear-gradient(90deg,#2a2a2a 0 50%,#eaeaea 50% 72%,#ff4f81 72%)}
+      button title="Fantasy 1" aria-label="Fantasy 1" aria-pressed="false" {background:linear-gradient(90deg,#3a1f4a 0 50%,#f3e3b0 50% 72%,#c99a3b 72%)}
+      button title="Fantasy 2" aria-label="Fantasy 2" aria-pressed="false" {background:linear-gradient(90deg,#1f3d2b 0 50%,#f1e6bf 50% 72%,#b5762f 72%)}
+      button title="Fantasy 3" aria-label="Fantasy 3" aria-pressed="false" {background:linear-gradient(90deg,#5a1e2b 0 50%,#f4e2c2 50% 72%,#d7b25a 72%)}
+      button title="Fantasy 4" aria-label="Fantasy 4" aria-pressed="false" {background:linear-gradient(90deg,#233a5e 0 50%,#f4ecd6 50% 72%,#c9a24d 72%)}
+      button title="Fantasy 5" aria-label="Fantasy 5" aria-pressed="false" {background:linear-gradient(90deg,#40302a 0 50%,#f0e0bf 50% 72%,#9fc0a0 72%)}
+      button title="History 1" aria-label="History 1" aria-pressed="false" {background:linear-gradient(90deg,#5b4636 0 50%,#f1e6d0 50% 72%,#c4a15a 72%)}
+      button title="History 2" aria-label="History 2" aria-pressed="false" {background:linear-gradient(90deg,#35432f 0 50%,#ece3cc 50% 72%,#b88a44 72%)}
+      button title="History 3" aria-label="History 3" aria-pressed="false" {background:linear-gradient(90deg,#6a2c2c 0 50%,#efe1c6 50% 72%,#c9a96a 72%)}
+      button title="History 4" aria-label="History 4" aria-pressed="false" {background:linear-gradient(90deg,#2e3a4a 0 50%,#e9e2cf 50% 72%,#b9893d 72%)}
+      button title="History 5" aria-label="History 5" aria-pressed="false" {background:linear-gradient(90deg,#8a7a5a 0 50%,#1f1a12 50% 72%,#f0e7d0 72%)}
+      button title="Science 1" aria-label="Science 1" aria-pressed="false" {background:linear-gradient(90deg,#f4f1ea 0 50%,#1c2a39 50% 72%,#e4572e 72%)}
+      button title="Science 2" aria-label="Science 2" aria-pressed="false" {background:linear-gradient(90deg,#0e6e6e 0 50%,#f6f1e1 50% 72%,#f2c14e 72%)}
+      button title="Science 3" aria-label="Science 3" aria-pressed="false" {background:linear-gradient(90deg,#fdf3d0 0 50%,#222222 50% 72%,#2e86ab 72%)}
+      button title="Science 4" aria-label="Science 4" aria-pressed="false" {background:linear-gradient(90deg,#233d4d 0 50%,#fe7f2d 50% 72%,#fcca46 72%)}
+      button title="Science 5" aria-label="Science 5" aria-pressed="false" {background:linear-gradient(90deg,#e9ecef 0 50%,#1b263b 50% 72%,#c1121f 72%)}
+      button title="Memoir 1" aria-label="Memoir 1" aria-pressed="false" {background:linear-gradient(90deg,#e8c9b5 0 50%,#3b2a25 50% 72%,#7a3b2e 72%)}
+      button title="Memoir 2" aria-label="Memoir 2" aria-pressed="false" {background:linear-gradient(90deg,#d9d2b8 0 50%,#2f3b2a 50% 72%,#a65e2e 72%)}
+      button title="Memoir 3" aria-label="Memoir 3" aria-pressed="false" {background:linear-gradient(90deg,#c7d3d0 0 50%,#27393a 50% 72%,#b4543a 72%)}
+      button title="Memoir 4" aria-label="Memoir 4" aria-pressed="false" {background:linear-gradient(90deg,#f0d98c 0 50%,#3a2c1a 50% 72%,#9a3b26 72%)}
+      button title="Memoir 5" aria-label="Memoir 5" aria-pressed="false" {background:linear-gradient(90deg,#b9c2d9 0 50%,#22304a 50% 72%,#c55a3b 72%)}
+      button title="Jewel 1" aria-label="Jewel 1" aria-pressed="false" {background:linear-gradient(90deg,#0f5c4a 0 50%,#f3ead2 50% 72%,#d8ab4c 72%)}
+      button title="Jewel 2" aria-label="Jewel 2" aria-pressed="false" {background:linear-gradient(90deg,#27348b 0 50%,#f1eede 50% 72%,#e3b23c 72%)}
+      button title="Jewel 3" aria-label="Jewel 3" aria-pressed="false" {background:linear-gradient(90deg,#6d1f5c 0 50%,#f7e6ee 50% 72%,#e0a458 72%)}
+      button title="Jewel 4" aria-label="Jewel 4" aria-pressed="false" {background:linear-gradient(90deg,#8f1438 0 50%,#f8e9e0 50% 72%,#e9b872 72%)}
+      button title="Jewel 5" aria-label="Jewel 5" aria-pressed="false" {background:linear-gradient(90deg,#045a78 0 50%,#eefaf8 50% 72%,#f28f3b 72%)}
+      button title="Bright 1" aria-label="Bright 1" aria-pressed="false" {background:linear-gradient(90deg,#d7263d 0 50%,#fff6e9 50% 72%,#ffd23f 72%)}
+      button title="Bright 2" aria-label="Bright 2" aria-pressed="false" {background:linear-gradient(90deg,#f4b400 0 50%,#23180a 50% 72%,#c1272d 72%)}
+      button title="Bright 3" aria-label="Bright 3" aria-pressed="false" {background:linear-gradient(90deg,#1565c0 0 50%,#f5f9ff 50% 72%,#ffca3a 72%)}
+      button title="Bright 4" aria-label="Bright 4" aria-pressed="false" {background:linear-gradient(90deg,#2e8b57 0 50%,#fbfff4 50% 72%,#ffdd57 72%)}
+      button title="Bright 5" aria-label="Bright 5" aria-pressed="false" {background:linear-gradient(90deg,#ff7a59 0 50%,#2a1410 50% 72%,#fff1d6 72%)}
+      button title="Bright 6" aria-label="Bright 6" aria-pressed="false" {background:linear-gradient(90deg,#7b4fc9 0 50%,#fbf7ff 50% 72%,#ffd166 72%)}
+      button title="Pastel 1" aria-label="Pastel 1" aria-pressed="false" {background:linear-gradient(90deg,#f4c6cf 0 50%,#43202a 50% 72%,#a8455c 72%)}
+      button title="Pastel 2" aria-label="Pastel 2" aria-pressed="false" {background:linear-gradient(90deg,#bfe3d0 0 50%,#1d3b30 50% 72%,#3d8168 72%)}
+      button title="Pastel 3" aria-label="Pastel 3" aria-pressed="false" {background:linear-gradient(90deg,#cfe0f5 0 50%,#1e2d4a 50% 72%,#5273b0 72%)}
+      button title="Pastel 4" aria-label="Pastel 4" aria-pressed="false" {background:linear-gradient(90deg,#e3d4f1 0 50%,#33224a 50% 72%,#7d5ba6 72%)}
+      button title="Pastel 5" aria-label="Pastel 5" aria-pressed="false" {background:linear-gradient(90deg,#fbe7b2 0 50%,#47350f 50% 72%,#c0812b 72%)}
+      button title="Earth 1" aria-label="Earth 1" aria-pressed="false" {background:linear-gradient(90deg,#a4542f 0 50%,#fbeedd 50% 72%,#f0c987 72%)}
+      button title="Earth 2" aria-label="Earth 2" aria-pressed="false" {background:linear-gradient(90deg,#6b7a45 0 50%,#f7f2dc 50% 72%,#e0a84e 72%)}
+      button title="Earth 3" aria-label="Earth 3" aria-pressed="false" {background:linear-gradient(90deg,#c8923f 0 50%,#23180b 50% 72%,#5d2e1a 72%)}
+      button title="Earth 4" aria-label="Earth 4" aria-pressed="false" {background:linear-gradient(90deg,#7f6a55 0 50%,#f8efe2 50% 72%,#e5b181 72%)}
+      button title="Earth 5" aria-label="Earth 5" aria-pressed="false" {background:linear-gradient(90deg,#3f5b5a 0 50%,#eef1e6 50% 72%,#d68c5b 72%)}
+      button title="Neutral 1" aria-label="Neutral 1" aria-pressed="false" {background:linear-gradient(90deg,#f7f5f0 0 50%,#161616 50% 72%,#b0302a 72%)}
+      button title="Neutral 2" aria-label="Neutral 2" aria-pressed="false" {background:linear-gradient(90deg,#101010 0 50%,#f5f2ea 50% 72%,#c9a227 72%)}
+      button title="Neutral 3" aria-label="Neutral 3" aria-pressed="false" {background:linear-gradient(90deg,#8d949a 0 50%,#14181b 50% 72%,#f4f1ea 72%)}
+      button title="Neutral 4" aria-label="Neutral 4" aria-pressed="false" {background:linear-gradient(90deg,#3d4145 0 50%,#eceae4 50% 72%,#8fc1b5 72%)}
+      button title="Neutral 5" aria-label="Neutral 5" aria-pressed="false" {background:linear-gradient(90deg,#d8d3c8 0 50%,#26231e 50% 72%,#365f7d 72%)}
+      button title="Contemporary 1" aria-label="Contemporary 1" aria-pressed="false" {background:linear-gradient(90deg,#ff5a36 0 50%,#1c0f0a 50% 72%,#ffc6d9 72%)}
+      button title="Contemporary 2" aria-label="Contemporary 2" aria-pressed="false" {background:linear-gradient(90deg,#2438d6 0 50%,#fff4e6 50% 72%,#ff8a5c 72%)}
+      button title="Contemporary 3" aria-label="Contemporary 3" aria-pressed="false" {background:linear-gradient(90deg,#c9f24d 0 50%,#14210f 50% 72%,#ff5fa2 72%)}
+      button title="Contemporary 4" aria-label="Contemporary 4" aria-pressed="true" {background:linear-gradient(90deg,#ffc6d9 0 50%,#3a0d22 50% 72%,#ff4b2b 72%)}
+      button title="Contemporary 5" aria-label="Contemporary 5" aria-pressed="false" {background:linear-gradient(90deg,#12372a 0 50%,#f6f0dc 50% 72%,#ff9f68 72%)}
+      button title="Contemporary 6" aria-label="Contemporary 6" aria-pressed="false" {background:linear-gradient(90deg,#f3ecdf 0 50%,#171717 50% 72%,#ff5a36 72%)}
+      button title="Contemporary 7" aria-label="Contemporary 7" aria-pressed="false" {background:linear-gradient(90deg,#7a3cff 0 50%,#fdf7ff 50% 72%,#ffb000 72%)}
+      button title="Contemporary 8" aria-label="Contemporary 8" aria-pressed="false" {background:linear-gradient(90deg,#ffb000 0 50%,#231500 50% 72%,#e8365d 72%)}
+      button title="Contemporary 9" aria-label="Contemporary 9" aria-pressed="false" {background:linear-gradient(90deg,#0f7c8c 0 50%,#f2fffb 50% 72%,#ffd166 72%)}
+      button title="Contemporary 10" aria-label="Contemporary 10" aria-pressed="false" {background:linear-gradient(90deg,#161616 0 50%,#f5f1e8 50% 72%,#c9f24d 72%)}
+      button title="Contemporary 11" aria-label="Contemporary 11" aria-pressed="false" {background:linear-gradient(90deg,#b9d8ff 0 50%,#0d1b3d 50% 72%,#ff6b4a 72%)}
+      button title="Contemporary 12" aria-label="Contemporary 12" aria-pressed="false" {background:linear-gradient(90deg,#8c1c3f 0 50%,#ffe9dc 50% 72%,#ff8fa3 72%)}
+    h3
+      "Spine"
+    label
+      "Typesetting"
+    select id="d-spineType" value="side"
+      option
+        "Sideways"
+      option
+        "Sideways, surname only"
+      option
+        "Title only"
+      option
+        "Stacked title only"
+      option
+        "Spaced capitals"
+      option
+        "Title and author initials"
+    button title="Shuffle spine typesetting" aria-label="Shuffle spine typesetting"
+      "⟳"
+    label
+      "Motif"
+    select id="d-spineMotif" value="sun"
+      option
+        "Plain"
+      optgroup
+        option
+          "Double rules"
+        option
+          "Banded head"
+        option
+          "Split block"
+        option
+          "Framed"
+        option
+          "Single dot"
+        option
+          "Title label"
+        option
+          "Raised bands"
+        option
+          "Triple stripes"
+        option
+          "Side bar"
+        option
+          "Capped"
+        option
+          "Diamond"
+        option
+          "Short rule"
+        option
+          "Pinstripes"
+        option
+          "Arched head"
+        option
+          "Chevrons"
+        option
+          "Medallion"
+      optgroup
+        option
+          "Half sun"
+        option
+          "Colour blocks"
+        option
+          "Pebbles"
+        option
+          "Wave"
+        option
+          "Fade"
+        option
+          "Tiles"
+        option
+          "Poster"
+        option
+          "Confetti"
+        option
+          "Rainbow arches"
+        option
+          "Checkerboard"
+        option
+          "Slanted block"
+    button title="Shuffle spine motif" aria-label="Shuffle spine motif"
+      "⟳"
+    h3
+      "Cover"
+    label
+      "Typesetting"
+    select id="d-coverType" value="left"
+      option
+        "Centred"
+      option
+        "Left-set"
+      option
+        "Author first"
+      option
+        "Large stacked words"
+      option
+        "Spaced capitals"
+      option
+        "Boxed label"
+      option
+        "Title band"
+      option
+        "Sideways title"
+    button title="Shuffle cover typesetting" aria-label="Shuffle cover typesetting"
+      "⟳"
+    label
+      "Motif"
+    select id="d-coverMotif" value="m1"
+      option
+        "Plain"
+      optgroup
+        option
+          "Rings"
+        option
+          "Bars"
+        option
+          "Diagonals"
+        option
+          "Peaks"
+        option
+          "Sunburst"
+        option
+          "Dots"
+        option
+          "Waves"
+        option
+          "Frame and diamond"
+        option
+          "Arches"
+        option
+          "Mosaic"
+        option
+          "Starfield"
+        option
+          "Deco fan"
+        option
+          "Lattice"
+        option
+          "Laurel"
+      optgroup
+        option
+          "Blobs"
+        option
+          "Orbs"
+        option
+          "Rising circles"
+        option
+          "Quarter circles"
+        option
+          "Dunes"
+        option
+          "Blocks"
+        option
+          "Sunset stripes"
+        option
+          "Checkerboard"
+        option
+          "Petals"
+    button title="Shuffle cover motif" aria-label="Shuffle cover motif"
+      "⟳"

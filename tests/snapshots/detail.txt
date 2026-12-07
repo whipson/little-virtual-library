@@ -1,0 +1,257 @@
+aside id="detail" role="dialog" aria-label="Book details"
+  button.x aria-label="Put the book back" data-act="close"
+    "✕"
+  div.cover-wrap
+    div.set-left.soft.vol
+      div.board {background:#ffc6d9}
+      div.leaves
+      div.cover {background:#ffc6d9; color:#3a0d22}
+        svg
+          <radialGradient id="orb0"><stop offset="35%" stop-color="#ff4b2b"></stop><stop offset="100%" stop-color="#ff4b2b" stop-opacity="0"></stop></radialGradient><circle cx="55" cy="215" r="95" fill="url(#orb0)"></circle><radialGradient id="orb1"><stop offset="35%" stop-color="#7a3cff"></stop><stop offset="100%" stop-color="#7a3cff" stop-opacity="0"></stop></radialGradient><circle cx="160" cy="250" r="100" fill="url(#orb1)"></circle>
+        div.ct {font-family:'Anton'; font-weight:400}
+          "LIGHTHOUSE LEDGER"
+        div.ca
+          span {background:#ffc6d9}
+            "Ada Quill"
+    div.info
+      h2
+        "The Lighthouse Ledger"
+      p.au
+        "Ada Quill"
+      div.stars role="img" aria-label="4.5 out of 5"
+        "★★★★★"
+        span {width:90%}
+          "★★★★★"
+  dl
+    dt
+      "Pages"
+    dd
+      "1040"
+    dt
+      "Published"
+    dd
+      "1871"
+    dt
+      "Read"
+    dd
+      "2020/01/15"
+    dt
+      "Shelved"
+    dd
+      "Bookcase 2, shelf 2, position 2 of 2"
+  div.format role="group" aria-label="Format"
+    span
+      "Format"
+    button aria-pressed="false" data-act="hard"
+      "Hardcover"
+    button aria-pressed="true" data-act="soft"
+      "Softcover"
+  div.height
+    label
+      "Height"
+    div.scale
+      input id="bookh" type="range" value="167.5"
+      div.ticks
+        i
+        i
+        i
+        i
+        i
+        i
+        i
+        i
+        i
+        i
+        i
+        i
+    button data-act="autoh" disabled
+      "Reset"
+  details.design
+    summary
+      "Design"
+    div.parts
+      label
+        "Font"
+      button.face id="d-font" aria-expanded="false" data-act="fonts" {font-family:"Anton"; font-weight:400}
+        "Anton"
+      button title="Shuffle font" aria-label="Shuffle font"
+        "⟳"
+      label
+        "Palette"
+      button.pal aria-expanded="false" data-act="swatches"
+        i {background:linear-gradient(90deg,#ffc6d9 0 50%,#3a0d22 50% 72%,#ff4b2b 72%)}
+        "Contemporary 4"
+      button title="Shuffle palette" aria-label="Shuffle palette"
+        "⟳"
+      h3
+        "Spine"
+      label
+        "Typesetting"
+      select id="d-spineType" value="side"
+        option
+          "Sideways"
+        option
+          "Sideways, surname only"
+        option
+          "Title only"
+        option
+          "Stacked title only"
+        option
+          "Spaced capitals"
+        option
+          "Title and author initials"
+      button title="Shuffle spine typesetting" aria-label="Shuffle spine typesetting"
+        "⟳"
+      label
+        "Motif"
+      select id="d-spineMotif" value="sun"
+        option
+          "Plain"
+        optgroup
+          option
+            "Double rules"
+          option
+            "Banded head"
+          option
+            "Split block"
+          option
+            "Framed"
+          option
+            "Single dot"
+          option
+            "Title label"
+          option
+            "Raised bands"
+          option
+            "Triple stripes"
+          option
+            "Side bar"
+          option
+            "Capped"
+          option
+            "Diamond"
+          option
+            "Short rule"
+          option
+            "Pinstripes"
+          option
+            "Arched head"
+          option
+            "Chevrons"
+          option
+            "Medallion"
+        optgroup
+          option
+            "Half sun"
+          option
+            "Colour blocks"
+          option
+            "Pebbles"
+          option
+            "Wave"
+          option
+            "Fade"
+          option
+            "Tiles"
+          option
+            "Poster"
+          option
+            "Confetti"
+          option
+            "Rainbow arches"
+          option
+            "Checkerboard"
+          option
+            "Slanted block"
+      button title="Shuffle spine motif" aria-label="Shuffle spine motif"
+        "⟳"
+      h3
+        "Cover"
+      label
+        "Typesetting"
+      select id="d-coverType" value="left"
+        option
+          "Centred"
+        option
+          "Left-set"
+        option
+          "Author first"
+        option
+          "Large stacked words"
+        option
+          "Spaced capitals"
+        option
+          "Boxed label"
+        option
+          "Title band"
+        option
+          "Sideways title"
+      button title="Shuffle cover typesetting" aria-label="Shuffle cover typesetting"
+        "⟳"
+      label
+        "Motif"
+      select id="d-coverMotif" value="m1"
+        option
+          "Plain"
+        optgroup
+          option
+            "Rings"
+          option
+            "Bars"
+          option
+            "Diagonals"
+          option
+            "Peaks"
+          option
+            "Sunburst"
+          option
+            "Dots"
+          option
+            "Waves"
+          option
+            "Frame and diamond"
+          option
+            "Arches"
+          option
+            "Mosaic"
+          option
+            "Starfield"
+          option
+            "Deco fan"
+          option
+            "Lattice"
+          option
+            "Laurel"
+        optgroup
+          option
+            "Blobs"
+          option
+            "Orbs"
+          option
+            "Rising circles"
+          option
+            "Quarter circles"
+          option
+            "Dunes"
+          option
+            "Blocks"
+          option
+            "Sunset stripes"
+          option
+            "Checkerboard"
+          option
+            "Petals"
+      button title="Shuffle cover motif" aria-label="Shuffle cover motif"
+        "⟳"
+  div.acts
+    button data-act="left"
+      "← Left"
+    button data-act="right" disabled
+      "Right →"
+    button data-act="up"
+      "Shelf ↑"
+    button data-act="down"
+      "Shelf ↓"
+    button data-act="dealt" disabled
+      "Undo design choices"
+  p.status

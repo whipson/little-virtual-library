@@ -105,6 +105,19 @@ npm run dev      # local server that reloads as you edit
 npm run build    # writes the site to dist/
 ```
 
+### Tests
+
+Browser tests of the built site, using made-up books.
+
+```sh
+npx playwright install chromium   # once
+npm test
+```
+
+`tests/snapshots/` records how v0.0.15 draws the wall, spines, covers and panels, and what it saves. A difference
+there is a change in the app. Only after a change you meant, run `npx playwright test --update-snapshots` and read the diff.
+Web fonts are blocked and font sizes are left out of the snapshots. Dragging by touch is not covered.
+
 | In `src/` | Holds |
 | --- | --- |
 | `main.js` | start-up, and the order listeners are attached |
