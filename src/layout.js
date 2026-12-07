@@ -1,10 +1,12 @@
 import {FILL, MAX_H, MIN_H, OLD_STORE, STORE} from './constants.js';
 import {PARTS, isOption} from './designs.js';
 import {styleOf} from './materials.js';
-import {PLACARD_MAX, placardAt} from './placards.js';
 import {byAuthor} from './sorting.js';
-import {app, state} from './state.js';
-import {$} from './util.js';
+import {app, hooks, plain, state} from './store.svelte.js';
+
+/* shelf placards: {r: shelf, slot: 0 left, 1 centre, 2 right, text} on a bookcase */
+export var PLACARD_MAX=40;
+export function placardAt(c,r,slot){return c.placards.filter(function(p){return p.r===r&&p.slot===slot;})[0]||null;}
 
 export function usedUnits(ids,skip){return ids.reduce(function(a,id){return id===skip?a:a+app.byId[id].w;},0);}
 function emptyRows(n){var a=[];while(n--)a.push([]);return a;}
@@ -37,20 +39,21 @@ export function arrange(list){
   var left=pour(ids,open,FILL);
   if(left.length){clear();left=pour(ids,open,1);}
   while(left.length){
-    var c=newCase(),before=left.length;state.cases.push(c);
+    /* fill the case before adding it: the store wraps what it is given, so don't change the original afterwards */
+    var c=newCase(),before=left.length;
     left=pour(left,[c],FILL);
+    state.cases.push(c);
     if(left.length===before)break;
   }
   state.cart=left;
 }
 function copyPlaces(){return JSON.parse(JSON.stringify({cases:state.cases,cart:state.cart}));}
-export function snapshot(){app.undoStack.push(copyPlaces());if(app.undoStack.length>30)app.undoStack.shift();$('undo').disabled=false;}
+export function snapshot(){app.undoStack.push(copyPlaces());if(app.undoStack.length>30)app.undoStack.shift();}
 export function layoutData(){
   var keys={};app.books.forEach(function(b){keys[b.id]=b.key;});
-  return {cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,designs:state.designs,keys:keys};
+  return plain({cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,designs:state.designs,keys:keys});
 }
-export function say(t){$('msg').textContent=t;}
-export function save(){if(!app.books.length)return;try{localStorage.setItem(STORE,JSON.stringify(layoutData()));}catch(e){say('Could not save the layout in this browser.');}}
+export function save(){if(!app.books.length)return;try{localStorage.setItem(STORE,JSON.stringify(layoutData()));}catch(e){hooks.saveFailed();}}
 export function isLayout(d){return !!d&&(Array.isArray(d.cases)||Array.isArray(d.shelves));}
 export function loadSaved(){
   var names=[STORE,OLD_STORE];
@@ -72,7 +75,7 @@ function fromLongShelves(rows){
 }
 /* Fit a saved layout to the current book list: keep what still exists, send the rest to the cart. */
 export function restore(saved){
-  app.undoStack=[];$('undo').disabled=true;
+  app.undoStack=[];
   state.cases=[];state.cart=[];state.variants={};state.formats={};state.heights={};state.designs={};
   if(!saved){arrange(app.books.slice().sort(byAuthor));return;}
   var byKey={};app.books.forEach(function(b){byKey[b.key]=b.id;});

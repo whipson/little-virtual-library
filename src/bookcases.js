@@ -1,10 +1,12 @@
+import {addCase, moveCase, removeCase, renameCase, resizeCase, setFinish, setMaterial, setTrim, toggleLock} from './actions.js';
 import {closeAdder} from './adding.js';
 import {closeDetail} from './detail.js';
 import {editor, wall} from './dom.js';
-import {caseName, newCase, save, say, snapshot, usedUnits} from './layout.js';
-import {FINISHES, MATERIALS, ORNAMENTS, ROWS, WIDTHS, styleOf, surface, takesOrnament} from './materials.js';
+import {caseName} from './layout.js';
+import {FINISHES, MATERIALS, ORNAMENTS, ROWS, WIDTHS, surface, takesOrnament} from './materials.js';
 import {autoZoom, render} from './render.js';
-import {app, state} from './state.js';
+import {say} from './status.js';
+import {app, state} from './store.svelte.js';
 import {$, esc} from './util.js';
 import {goBay} from './walk.js';
 
@@ -38,41 +40,25 @@ export function fillEditor(){
     '<button data-act="remove"'+(state.cases.length===1?' disabled':'')+'>Remove bookcase</button></div>';
   editor.scrollTop=keepScroll;
 }
-/* Change width or shelf count; books that no longer fit go to the cart. */
-function resize(c,width,rows){
-  var out=[];
-  while(c.shelves.length>rows)out=c.shelves.pop().concat(out);
-  while(c.shelves.length<rows)c.shelves.push([]);
-  c.width=width;
-  c.placards=c.placards.filter(function(p){return p.r<rows;});
-  c.shelves.forEach(function(r){while(usedUnits(r)>width+.01)out.unshift(r.pop());});
-  state.cart=state.cart.concat(out);
-  return out.length;
-}
-function changed(){save();render();fillEditor();}
+function changed(){render();fillEditor();}
 
 export function setupBookcases(){
   editor.addEventListener('change',function(e){
     var c=state.cases[app.editing];if(!c)return;
+    var i=app.editing;
     if(e.target.id==='cname'){
-      var v=e.target.value.trim();if(v===c.name)return;
-      snapshot();c.name=v;save();render();
-      editor.querySelector('h2').textContent=caseName(app.editing);
+      if(!renameCase(i,e.target.value.trim()))return;
+      render();
+      editor.querySelector('h2').textContent=caseName(i);
     }else if(e.target.id==='cmaterial'){
-      snapshot();
-      var st=styleOf({material:e.target.value,finish:c.finish,trim:c.trim});
-      c.material=st.material;c.finish=st.finish;
+      setMaterial(i,e.target.value);
       autoZoom();changed();$('cmaterial').focus();
     }else if(e.target.dataset.trim){
-      var t=e.target.dataset.trim,on=e.target.checked;
-      /* one pediment at a time */
-      var drop=on&&t==='arch'?'pediment':(on&&t==='pediment'?'arch':'');
-      snapshot();c.trim=c.trim.filter(function(x){return x!==t&&x!==drop;});
-      if(on)c.trim.push(t);
+      var t=e.target.dataset.trim;
+      setTrim(i,t,e.target.checked);
       autoZoom();changed();editor.querySelector('[data-trim="'+t+'"]').focus();
     }else if(e.target.id==='cwidth'||e.target.id==='crows'){
-      snapshot();
-      var had=c.placards.length,n=resize(c,+$('cwidth').value,+$('crows').value),gone=had-c.placards.length;
+      var out=resizeCase(i,+$('cwidth').value,+$('crows').value),n=out.books,gone=out.placards;
       autoZoom();changed();
       say((n?n+(n===1?' book':' books')+' no longer fit and were unshelved. ':'')+(gone?gone+(gone===1?' placard':' placards')+' removed with the shelves; Undo brings '+(gone===1?'it':'them')+' back.':''));
     }
@@ -82,22 +68,21 @@ export function setupBookcases(){
     var t=e.target,c=state.cases[app.editing];if(!c||t.tagName!=='BUTTON')return;
     var act=t.dataset.act,finish=t.dataset.finish;
     if(act==='close'){closeEditor();return;}
-    if(finish){snapshot();c.finish=finish;}
-    else if(act==='lock'){snapshot();c.locked=!c.locked;}
+    if(finish)setFinish(app.editing,finish);
+    else if(act==='lock')toggleLock(app.editing);
     else if(act==='earlier'||act==='later'){
       var j=app.editing+(act==='earlier'?-1:1);if(j<0||j>=state.cases.length)return;
-      snapshot();state.cases.splice(app.editing,1);state.cases.splice(j,0,c);app.editing=j;
+      moveCase(app.editing,j);app.editing=j;
       changed();goBay(j);return;
     }else if(act==='remove'){
       if(state.cases.length===1)return;
-      snapshot();c.shelves.forEach(function(r){state.cart=state.cart.concat(r);});
-      state.cases.splice(app.editing,1);closeEditor();save();render();say('Bookcase removed. Undo brings it back.');return;
+      removeCase(app.editing);closeEditor();render();say('Bookcase removed. Undo brings it back.');return;
     }else return;
     changed();
   });
   wall.addEventListener('click',function(e){var p=e.target.closest&&e.target.closest('.plate');if(p)openEditor(+p.dataset.c);});
   $('addcase').onclick=function(){
-    if(!app.books.length)return;snapshot();state.cases.push(newCase());save();render();
-    openEditor(state.cases.length-1);goBay(state.cases.length-1);
+    if(!app.books.length)return;var i=addCase();render();
+    openEditor(i);goBay(i);
   };
 }

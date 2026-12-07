@@ -1,5 +1,5 @@
 import {ALLFONTS, FONTS, MODFONTS, MODLAYOUTS, MODPALS, PAL, PALETTES, fontName} from './designs.js';
-import {state} from './state.js';
+import {state} from './store.svelte.js';
 import {hash, mix, pick, rng} from './util.js';
 
 /* ---------- looks ---------- */

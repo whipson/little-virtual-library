@@ -1,8 +1,8 @@
 import {closeEditor} from './bookcases.js';
 import {closeDetail} from './detail.js';
 import {scroller} from './dom.js';
-import {say} from './layout.js';
-import {app, state} from './state.js';
+import {say} from './status.js';
+import {app, state} from './store.svelte.js';
 
 /* ---------- multi-select ---------- */
 /* Selected books in the order they stand: wall left to right, top to bottom, then the cart. */

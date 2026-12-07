@@ -1,11 +1,12 @@
+import {moveToShelf, setCartClosed, unshelve} from './actions.js';
 import {closeEditor} from './bookcases.js';
-import {CART_PREF} from './constants.js';
 import {closeDetail, openDetail} from './detail.js';
 import {scroller, wall} from './dom.js';
-import {hasRoomFor, locate, save, say, snapshot, takeOut, usedUnits} from './layout.js';
+import {hasRoomFor, locate, usedUnits} from './layout.js';
 import {cartLabel, render} from './render.js';
 import {clearSelection, markSelected, sayCount, selectClick, selection} from './selection.js';
-import {app, state} from './state.js';
+import {say} from './status.js';
+import {app, state} from './store.svelte.js';
 import {$} from './util.js';
 
 /* ---------- drag to reshelve ---------- */
@@ -57,19 +58,6 @@ function aimUnshelved(){
   if(d.unshelve){$('cart').classList.add('target');$('cartlbl').textContent='Release to unshelve '+(d.ids.length>1?d.ids.length+' books':'this book');}
   else cartLabel();
 }
-/* Over the open panel the books go where the gap is; anywhere else away from the shelves, to the front. */
-function unshelve(d){
-  var moving=d.cartIndex===null?d.ids.filter(function(id){return !!locate(id);}):d.ids;
-  var before=JSON.stringify(state.cart),shelved=moving.some(function(id){return !!locate(id);});
-  var next=state.cart.filter(function(id){return moving.indexOf(id)<0;});
-  Array.prototype.splice.apply(next,[d.cartIndex||0,0].concat(moving));
-  if(!shelved&&JSON.stringify(next)===before)return 0;
-  snapshot();
-  moving.forEach(takeOut);
-  state.cart=next;
-  save();
-  return shelved?moving.length:0;
-}
 function startDrag(){
   var d=app.drag,rect=d.el.getBoundingClientRect();
   d.started=true;d.valid=false;closeEditor();
@@ -112,13 +100,10 @@ export function endDrag(commit){
     if(d.ghost)d.ghost.remove();
     var gone=0;
     if(commit&&d.unshelve){
-      gone=unshelve(d);
+      gone=unshelve(d.ids,d.cartIndex);
       if(gone&&d.cartIndex===null)$('cartbooks').scrollLeft=0;
     }else if(commit&&d.valid){
-      snapshot();
-      d.ids.forEach(takeOut);
-      Array.prototype.splice.apply(state.cases[d.c].shelves[d.r],[d.index,0].concat(d.ids));
-      save();
+      moveToShelf(d.ids,d.c,d.r,d.index);
     }
     render();
     if(gone&&d.cartIndex===null)$('cartbooks').scrollLeft=0;
@@ -141,8 +126,7 @@ export function setupDrag(){
   /* a stray text selection must not turn a book drag into the browser's own drag, which cancels it */
   window.addEventListener('dragstart',function(e){if(app.drag)e.preventDefault();});
   $('cartbar').onclick=function(){
-    app.cartClosed=!app.cartClosed;
-    try{localStorage.setItem(CART_PREF,app.cartClosed?'1':'0');}catch(e){}
+    setCartClosed(!app.cartClosed);
     /* don't leave hidden books selected, where a drag would carry them along unseen */
     if(app.cartClosed){state.cart.forEach(function(id){delete app.selected[id];});markSelected();sayCount();}
     render();

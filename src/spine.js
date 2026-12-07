@@ -1,6 +1,6 @@
 import {look, readable, typeset} from './look.js';
 import {lastName, shortName} from './sorting.js';
-import {app, state} from './state.js';
+import {app, state} from './store.svelte.js';
 import {esc, hash, rng} from './util.js';
 
 function markCss(type,color,u){

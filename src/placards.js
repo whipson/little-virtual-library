@@ -1,15 +1,16 @@
+import {movePlacard, setPlacard} from './actions.js';
 import {closeEditor} from './bookcases.js';
 import {closeDetail} from './detail.js';
 import {scroller, wall} from './dom.js';
 import {shelfAt} from './drag.js';
-import {caseName, save, say, snapshot} from './layout.js';
+import {PLACARD_MAX, caseName} from './layout.js';
 import {render} from './render.js';
 import {clearSelection} from './selection.js';
-import {app, state} from './state.js';
+import {say} from './status.js';
+import {app, state} from './store.svelte.js';
+import {showUndo} from './toolbar.js';
 
 /* ---------- shelf placards ---------- */
-/* Stored on the bookcase as {r: shelf, slot: 0 left, 1 centre, 2 right, text}; they belong to the shelf, not its books. */
-export var PLACARD_MAX=40;
 var SLOT_NAMES=['left','centre','right'];
 export function placardAt(c,r,slot){return c.placards.filter(function(p){return p.r===r&&p.slot===slot;})[0]||null;}
 export function slotEl(ci,r,slot){
@@ -43,13 +44,8 @@ function finishPlacard(keep,remove){
   var e=app.plEdit;if(!e)return;
   var input=wall.querySelector('.slot input'),text=remove?'':(input?input.value:e.value).trim();
   app.plEdit=null;
-  var c=state.cases[e.c],p=c&&placardAt(c,e.r,e.slot);
-  if(c&&(keep||remove)&&text!==(p?p.text:'')){
-    snapshot();
-    if(!text)c.placards.splice(c.placards.indexOf(p),1);
-    else if(p)p.text=text;
-    else c.placards.push({r:e.r,slot:e.slot,text:text});
-    save();
+  if((keep||remove)&&setPlacard(e.c,e.r,e.slot,text)){
+    showUndo();
     if(!text)say('Placard removed. Undo brings it back.');
   }
   redrawSlot(e.c,e.r,e.slot);
@@ -88,11 +84,7 @@ export function endPlacardDrag(commit){
   cancelAnimationFrame(d.raf);d.ghost.remove();
   var to=d.to;
   if(commit&&to&&!to.taken&&!to.own){
-    snapshot();
-    var from=state.cases[d.c],p=placardAt(from,d.r,d.slot);
-    from.placards.splice(from.placards.indexOf(p),1);
-    state.cases[to.c].placards.push({r:to.r,slot:to.slot,text:p.text});
-    save();
+    movePlacard(d,to);
   }
   render();
   if(commit&&to&&to.taken)say('There is already a placard there.');

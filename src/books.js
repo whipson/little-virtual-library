@@ -1,5 +1,4 @@
-import {ADDED} from './constants.js';
-import {app} from './state.js';
+import {app} from './store.svelte.js';
 import {hash, rng} from './util.js';
 
 function parseCSV(t){
@@ -26,8 +25,6 @@ export function readRecords(text){
   if(!rows.length)throw new Error('The file has no books.');
   return rows.map(function(r){var o={};head.forEach(function(h,i){o[h]=(r[i]||'').trim();});return o;});
 }
-/* Books typed into the app are kept apart from the CSV, so importing again does not lose them. */
-try{app.added=JSON.parse(localStorage.getItem(ADDED)||'[]').filter(function(o){return o&&o.Title&&o.Author;});}catch(e){app.added=[];}
 export function titleKey(o){return norm(o.Title)+'|'+norm(o.Author);}
 /* The CSV rows, then any hand-added book the CSV does not have yet. */
 export function buildBooks(csv){
@@ -53,7 +50,7 @@ export function buildBooks(csv){
     };
   });
 }
-export function setBooks(list){app.books=list;app.byId={};list.forEach(function(b){app.byId[b.id]=b;});}
+export function setBooks(list){var byId={};list.forEach(function(b){byId[b.id]=b;});app.byId=byId;app.books=list;}
 export function year(y){return y===null?'Unknown':(y<0?(-y)+' BCE':String(y));}
 export function stars(n){
   if(n===null||n===0)return 'Not rated';

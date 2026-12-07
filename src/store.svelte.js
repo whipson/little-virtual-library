@@ -1,0 +1,46 @@
+/*
+  The store: every value that changes and is shared between modules.
+  Saved library data is changed only by the functions in actions.js.
+*/
+import {ADDED, CART_PREF} from './constants.js';
+
+class App {
+  /* the books: replaced as a whole, never edited in place */
+  books=$state.raw([]);
+  byId=$state.raw({});
+  csvRows=$state.raw([]);
+  csvText=$state.raw(null);
+  added=$state.raw([]);
+  /* undo history */
+  undoStack=$state([]);
+  /* view: zoom, the unshelved panel, and what is open or picked */
+  S=$state(1);
+  cartClosed=$state(false);
+  pulled=$state(null);
+  editing=$state(null);
+  plEdit=$state(null);
+  selected=$state({});
+  anchor=$state(null);
+  /* passing details of the current drawing and gestures: deliberately not reactive */
+  lastStatus='';
+  rendered=false;
+  redrawing=false;
+  drag=null;
+  plDrag=null;
+  pending=null;
+}
+export var app=new App();
+
+/* the layout: where everything stands, and each book's choices */
+export var state=$state({cases:[],cart:[],variants:{},formats:{},heights:{},designs:{}});
+
+/* a plain copy, with no reactive wrappers */
+export function plain(value){return $state.snapshot(value);}
+
+/* the screen sets this, so the store never touches the page */
+export var hooks={saveFailed:function(){}};
+
+/* Books typed into the app are kept apart from the CSV, so importing again does not lose them. */
+try{app.added=JSON.parse(localStorage.getItem(ADDED)||'[]').filter(function(o){return o&&o.Title&&o.Author;});}catch(e){app.added=[];}
+/* whether the unshelved panel is folded away: a view preference, not part of the layout */
+try{app.cartClosed=localStorage.getItem(CART_PREF)==='1';}catch(e){}

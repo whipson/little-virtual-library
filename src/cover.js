@@ -1,6 +1,6 @@
 import {look} from './look.js';
 import {formatOf} from './spine.js';
-import {state} from './state.js';
+import {state} from './store.svelte.js';
 import {esc, hash, rng} from './util.js';
 
 /* contemporary cover art, kept to the lower part of a 200 x 300 cover so the title stays clear */

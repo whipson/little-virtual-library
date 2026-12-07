@@ -7,7 +7,7 @@ import {help, menu, menuBtn, setMenu} from './menu.js';
 import {endPlacardDrag} from './placards.js';
 import {render} from './render.js';
 import {clearSelection} from './selection.js';
-import {app, state} from './state.js';
+import {app, state} from './store.svelte.js';
 import {$} from './util.js';
 
 /* ---------- walking ---------- */

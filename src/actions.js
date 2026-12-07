@@ -1,0 +1,241 @@
+/*
+  Every change to the library goes through here, and each one saves what it changed.
+  Nothing in this file touches the page: callers redraw afterwards.
+*/
+import {buildBooks, readRecords, setBooks, titleKey} from './books.js';
+import {ADDED, CART_PREF, DATA, OLD_STORE, STORE} from './constants.js';
+import {arrange, hasRoom, isLayout, layoutData, loadSaved, locate, newCase, placardAt, restore, save, snapshot, takeOut, usedUnits} from './layout.js';
+import {styleOf} from './materials.js';
+import {SORTS, byAuthor} from './sorting.js';
+import {app, state} from './store.svelte.js';
+
+/* ---------- loading ---------- */
+/* At start-up: the books kept in this browser, then their layout. Returns a message if something failed. */
+export function loadLibrary(data){
+  var text=null,problem='';try{text=localStorage.getItem(DATA);}catch(e){}
+  app.csvText=text;
+  if(text){try{app.csvRows=readRecords(text);}catch(e){problem='Could not reload your books. Import the CSV again.';}}
+  if(app.csvRows.length||app.added.length){
+    setBooks(buildBooks(app.csvRows));
+    var saved=isLayout(data)?data:loadSaved();
+    /* if the CSV failed to load, leave the saved layout alone */
+    if(!text||app.csvRows.length){restore(saved);save();}
+    else setBooks([]);
+  }
+  return problem;
+}
+/* Read a CSV without changing anything. Throws with a readable reason. */
+export function readCSV(text){var rows=readRecords(text);return {text:text,rows:rows,books:buildBooks(rows)};}
+/* Returns false if the layout was kept but the browser could not keep the CSV itself. */
+export function importLibrary(csv){
+  var prev=app.books.length?layoutData():loadSaved();
+  var firstCSV=!app.csvRows.length;
+  app.csvRows=csv.rows;app.csvText=csv.text;
+  setBooks(csv.books);restore(prev);
+  /* a first CSV still shelves everything if only unshelved, hand-added books came before it */
+  if(firstCSV&&app.added.length&&!state.cases.some(function(c){return c.shelves.some(function(r){return r.length;});}))arrange(app.books.slice().sort(byAuthor));
+  save();
+  try{localStorage.setItem(DATA,csv.text);}catch(e){return false;}
+  return true;
+}
+/* Write every key or none, so a full browser store cannot leave half a library. */
+function storeAll(pairs){
+  var old={};
+  function put(k,v){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}
+  try{
+    Object.keys(pairs).forEach(function(k){old[k]=localStorage.getItem(k);});
+    Object.keys(pairs).forEach(function(k){put(k,pairs[k]);});
+    return true;
+  }catch(e){
+    Object.keys(old).forEach(function(k){try{put(k,null);}catch(err){}});
+    Object.keys(old).forEach(function(k){try{put(k,old[k]);}catch(err){}});
+    return false;
+  }
+}
+/* Replace the library with a checked backup. beforeSwap runs once the browser has accepted it. */
+export function restoreBackup(b,beforeSwap){
+  var pairs={};
+  pairs[DATA]=b.csv;pairs[ADDED]=JSON.stringify(b.added);pairs[STORE]=JSON.stringify(b.layout);
+  pairs[OLD_STORE]=null;pairs[CART_PREF]=b.cartClosed?'1':'0';
+  if(!storeAll(pairs))return false;
+  beforeSwap();
+  app.csvText=b.csv;app.csvRows=b.rows;app.added=b.added;app.cartClosed=b.cartClosed;
+  setBooks(buildBooks(app.csvRows));restore(b.layout);save();
+  return true;
+}
+
+/* ---------- books added by hand ---------- */
+function keepAdded(){try{localStorage.setItem(ADDED,JSON.stringify(app.added));return true;}catch(e){return false;}}
+/* Returns null for a duplicate; otherwise whether the browser could keep it. */
+export function addBook(o){
+  if(app.books.some(function(b){return titleKey({Title:b.title,Author:b.author})===titleKey(o);}))return null;
+  /* write dates the way the CSV does */
+  if(app.csvRows.some(function(r){return /^\d{4}\//.test(r['Date Read']);}))o['Date Read']=o['Date Read'].replace(/-/g,'/');
+  var had={};app.books.forEach(function(b){had[b.id]=1;});
+  var first=!state.cases.length;
+  app.added=app.added.concat(o);
+  var kept=keepAdded();
+  setBooks(buildBooks(app.csvRows));
+  var id=app.books.filter(function(b){return !had[b.id];})[0].id;
+  if(first)state.cases.push(newCase());
+  state.cart.unshift(id);
+  /* Undo steps taken before this book existed must not make it vanish */
+  app.undoStack.forEach(function(u){u.cart.unshift(id);});
+  setCartClosed(false);
+  save();
+  return {kept:kept};
+}
+export function removeBook(id){
+  var b=app.byId[id];
+  app.added=app.added.filter(function(o){return titleKey(o)!==titleKey({Title:b.title,Author:b.author});});
+  keepAdded();takeOut(id);delete app.selected[id];if(app.anchor===id)app.anchor=null;
+  [state.variants,state.formats,state.heights,state.designs].forEach(function(m){delete m[id];});
+  app.undoStack.forEach(function(u){
+    function other(x){return x!==id;}
+    u.cart=u.cart.filter(other);
+    u.cases.forEach(function(c){c.shelves=c.shelves.map(function(r){return r.filter(other);});});
+  });
+  setBooks(buildBooks(app.csvRows));
+  if(app.books.length)save();
+  else{state.cases=[];state.cart=[];app.undoStack=[];try{localStorage.removeItem(STORE);}catch(e){}}
+}
+
+/* ---------- moving books ---------- */
+export function moveToShelf(ids,c,r,index){
+  snapshot();
+  ids.forEach(takeOut);
+  Array.prototype.splice.apply(state.cases[c].shelves[r],[index,0].concat(ids));
+  save();
+}
+/* index is the place in the unshelved panel, or null for its front. Returns how many left the shelves. */
+export function unshelve(ids,index){
+  var moving=index===null?ids.filter(function(id){return !!locate(id);}):ids;
+  var before=JSON.stringify(state.cart),shelved=moving.some(function(id){return !!locate(id);});
+  var next=state.cart.filter(function(id){return moving.indexOf(id)<0;});
+  Array.prototype.splice.apply(next,[index||0,0].concat(moving));
+  if(!shelved&&JSON.stringify(next)===before)return 0;
+  snapshot();
+  moving.forEach(takeOut);
+  state.cart=next;
+  save();
+  return shelved?moving.length:0;
+}
+/* one place left (-1) or right (1) */
+export function nudge(id,step){
+  var at=locate(id),a=state.cases[at.c].shelves[at.r],j=at.p+step;
+  if(j<0||j>=a.length)return;
+  snapshot();var t=a[at.p];a[at.p]=a[j];a[j]=t;
+  save();
+}
+/* one shelf up (-1) or down (1). Returns a message if that shelf is full. */
+export function changeShelf(id,step){
+  var at=locate(id),r=at.r+step;
+  if(r<0||r>=state.cases[at.c].shelves.length)return '';
+  if(!hasRoom(at.c,r,id))return 'Shelf '+(r+1)+' has no room for this book.';
+  snapshot();takeOut(id);state.cases[at.c].shelves[r].push(id);
+  save();
+  return '';
+}
+/* the first shelf with room. Returns a message if there is none. */
+export function shelveAnywhere(id){
+  var spot=null;
+  state.cases.some(function(c,ci){return c.shelves.some(function(r,ri){if(hasRoom(ci,ri,id)){spot={c:ci,r:ri};return true;}return false;});});
+  if(!spot)return 'No shelf has room. Add a bookcase.';
+  snapshot();takeOut(id);state.cases[spot.c].shelves[spot.r].push(id);
+  save();
+  return '';
+}
+export function arrangeBy(by){snapshot();arrange(app.books.slice().sort(SORTS[by]));save();}
+export function undo(){
+  if(!app.undoStack.length)return false;
+  var u=app.undoStack.pop();state.cases=u.cases;state.cart=u.cart;
+  save();
+  return true;
+}
+
+/* ---------- one book's choices (not covered by Undo) ---------- */
+export function setFormat(id,format){state.formats[id]=format;save();}
+/* while the slider moves; commitHeight saves where it stops */
+export function previewHeight(id,height){state.heights[id]=height;}
+export function commitHeight(){save();}
+export function resetHeight(id){delete state.heights[id];save();}
+export function setDesign(id,part,value){
+  if(!state.designs[id])state.designs[id]={};
+  state.designs[id][part]=value;
+  save();
+}
+export function resetDesign(id){delete state.designs[id];save();}
+
+/* ---------- bookcases ---------- */
+export function addCase(){snapshot();state.cases.push(newCase());save();return state.cases.length-1;}
+/* returns false if the name was already that */
+export function renameCase(i,name){
+  var c=state.cases[i];if(name===c.name)return false;
+  snapshot();c.name=name;save();return true;
+}
+export function setMaterial(i,material){
+  var c=state.cases[i];
+  snapshot();
+  var st=styleOf({material:material,finish:c.finish,trim:c.trim});
+  c.material=st.material;c.finish=st.finish;
+  save();
+}
+export function setTrim(i,t,on){
+  var c=state.cases[i];
+  /* one pediment at a time */
+  var drop=on&&t==='arch'?'pediment':(on&&t==='pediment'?'arch':'');
+  snapshot();c.trim=c.trim.filter(function(x){return x!==t&&x!==drop;});
+  if(on)c.trim.push(t);
+  save();
+}
+/* Change width or shelf count; books that no longer fit go to the cart. Returns what was displaced. */
+export function resizeCase(i,width,rows){
+  var c=state.cases[i],had=c.placards.length,out=[];
+  snapshot();
+  while(c.shelves.length>rows)out=c.shelves.pop().concat(out);
+  while(c.shelves.length<rows)c.shelves.push([]);
+  c.width=width;
+  c.placards=c.placards.filter(function(p){return p.r<rows;});
+  c.shelves.forEach(function(r){while(usedUnits(r)>width+.01)out.unshift(r.pop());});
+  state.cart=state.cart.concat(out);
+  save();
+  return {books:out.length,placards:had-c.placards.length};
+}
+export function setFinish(i,finish){snapshot();state.cases[i].finish=finish;save();}
+export function toggleLock(i){snapshot();state.cases[i].locked=!state.cases[i].locked;save();}
+export function moveCase(from,to){
+  var c=state.cases[from];
+  snapshot();state.cases.splice(from,1);state.cases.splice(to,0,c);
+  save();
+}
+export function removeCase(i){
+  snapshot();state.cases[i].shelves.forEach(function(r){state.cart=state.cart.concat(r);});
+  state.cases.splice(i,1);
+  save();
+}
+
+/* ---------- placards ---------- */
+/* An empty text removes the placard. Returns false if nothing changed. */
+export function setPlacard(ci,r,slot,text){
+  var c=state.cases[ci],p=c&&placardAt(c,r,slot);
+  if(!c||text===(p?p.text:''))return false;
+  snapshot();
+  if(!text)c.placards.splice(c.placards.indexOf(p),1);
+  else if(p)p.text=text;
+  else c.placards.push({r:r,slot:slot,text:text});
+  save();
+  return true;
+}
+export function movePlacard(from,to){
+  snapshot();
+  var c=state.cases[from.c],p=placardAt(c,from.r,from.slot);
+  c.placards.splice(c.placards.indexOf(p),1);
+  state.cases[to.c].placards.push({r:to.r,slot:to.slot,text:p.text});
+  save();
+}
+
+/* ---------- view preference ---------- */
+export function setCartClosed(closed){
+  app.cartClosed=closed;
+  try{localStorage.setItem(CART_PREF,closed?'1':'0');}catch(e){}
+}

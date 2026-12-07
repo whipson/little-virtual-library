@@ -1,11 +1,12 @@
-import {CART_PREF, FLOOR, PLANK, PLATE, SH, SIDE, TOP} from './constants.js';
+import {FLOOR, PLANK, PLATE, SH, SIDE, TOP} from './constants.js';
 import {detail, scroller, wall} from './dom.js';
 import {caseName} from './layout.js';
 import {MATERIALS, surface, takesOrnament} from './materials.js';
 import {slotEl} from './placards.js';
 import {markSelected} from './selection.js';
 import {buildSpine} from './spine.js';
-import {app, state} from './state.js';
+import {app, state} from './store.svelte.js';
+import {showUndo} from './toolbar.js';
 import {$} from './util.js';
 import {buildBayButtons, updateBays} from './walk.js';
 
@@ -37,8 +38,6 @@ export function fitDetail(){
     while(tooBig()&&fs>6){fs-=.5;el.style.fontSize=fs+'px';}
   });
 }
-/* whether the unshelved panel is folded away: a view preference, not part of the layout */
-try{app.cartClosed=localStorage.getItem(CART_PREF)==='1';}catch(e){}
 export function cartLabel(){
   var n=state.cart.length;
   $('cartlbl').textContent='Unshelved · '+n+(n===1?' book':' books')+(app.cartClosed||!n?'':'. Drag onto a shelf.');
@@ -100,6 +99,7 @@ export function render(){
   buildBayButtons();
   $('addcase').disabled=!app.books.length;
   $('backup').disabled=!app.books.length;
+  showUndo();
   fitText();
   fitDetail();
   if(app.pulled){var el=bookEl(app.pulled);if(el)el.classList.add('pulled');}

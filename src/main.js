@@ -1,20 +1,22 @@
+import {loadLibrary} from './actions.js';
 import {setupAdding} from './adding.js';
 import {setupBackup} from './backup.js';
 import {setupBookcases} from './bookcases.js';
-import {buildBooks, readRecords, setBooks} from './books.js';
-import {DATA} from './constants.js';
 import {setupDetail} from './detail.js';
 import {frieze} from './dom.js';
 import {setupDrag} from './drag.js';
 import {setupImporting} from './importing.js';
-import {isLayout, layoutData, loadSaved, restore, save, say} from './layout.js';
+import {layoutData} from './layout.js';
 import {setupMenu} from './menu.js';
 import {setupPlacards} from './placards.js';
 import {autoZoom, render} from './render.js';
 import {setupSelection} from './selection.js';
-import {app} from './state.js';
+import {say} from './status.js';
+import {app, hooks} from './store.svelte.js';
 import {setupToolbar} from './toolbar.js';
 import {setupWalk} from './walk.js';
+
+hooks.saveFailed=function(){say('Could not save the layout in this browser.');};
 
 /* Listeners are attached in this order; several share an event, so keep it. */
 setupWalk();
@@ -33,16 +35,8 @@ setupDetail();
 var resizeT=0;
 window.addEventListener('resize',function(){clearTimeout(resizeT);resizeT=setTimeout(function(){render();},150);});
 function start(data){
-  var text=null;try{text=localStorage.getItem(DATA);}catch(e){}
-  app.csvText=text;
-  if(text){try{app.csvRows=readRecords(text);}catch(e){say('Could not reload your books. Import the CSV again.');}}
-  if(app.csvRows.length||app.added.length){
-    setBooks(buildBooks(app.csvRows));
-    var saved=isLayout(data)?data:loadSaved();
-    /* if the CSV failed to load, leave the saved layout alone */
-    if(!text||app.csvRows.length){restore(saved);save();}
-    else setBooks([]);
-  }
+  var problem=loadLibrary(data);
+  if(problem)say(problem);
   var svg='<svg xmlns="http://www.w3.org/2000/svg" width="360" height="92"><rect width="360" height="92" fill="#2b201b"/>'+
     '<path d="M140 92V40a40 40 0 0 1 80 0V92Z" fill="#2e2a44" stroke="#8f7352" stroke-width="4"/>'+
     '<path d="M180 0V92M140 62H220" stroke="#8f7352" stroke-width="2" fill="none"/>'+

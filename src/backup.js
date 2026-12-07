@@ -1,13 +1,14 @@
+import {restoreBackup} from './actions.js';
 import {closeAdder} from './adding.js';
 import {closeEditor} from './bookcases.js';
-import {buildBooks, readRecords, setBooks} from './books.js';
-import {ADDED, CART_PREF, DATA, OLD_STORE, STORE} from './constants.js';
+import {readRecords} from './books.js';
 import {closeDetail} from './detail.js';
-import {layoutData, loadSaved, restore, save, say} from './layout.js';
+import {layoutData, loadSaved} from './layout.js';
 import {ROWS, WIDTHS} from './materials.js';
 import {setMenu} from './menu.js';
 import {autoZoom, render} from './render.js';
-import {app} from './state.js';
+import {say} from './status.js';
+import {app} from './store.svelte.js';
 import {$} from './util.js';
 
 /* ---------- backup and restore ---------- */
@@ -41,28 +42,9 @@ function readBackup(text){
   });
   return {csv:d.csv,rows:rows,added:mine,layout:l,cartClosed:!!d.cartClosed,saved:day(new Date(d.saved||NaN))};
 }
-/* Write every key or none, so a full browser store cannot leave half a library. */
-function storeAll(pairs){
-  var old={};
-  function put(k,v){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}
-  try{
-    Object.keys(pairs).forEach(function(k){old[k]=localStorage.getItem(k);});
-    Object.keys(pairs).forEach(function(k){put(k,pairs[k]);});
-    return true;
-  }catch(e){
-    Object.keys(old).forEach(function(k){try{put(k,null);}catch(err){}});
-    Object.keys(old).forEach(function(k){try{put(k,old[k]);}catch(err){}});
-    return false;
-  }
-}
 function applyBackup(b){
-  var pairs={};
-  pairs[DATA]=b.csv;pairs[ADDED]=JSON.stringify(b.added);pairs[STORE]=JSON.stringify(b.layout);
-  pairs[OLD_STORE]=null;pairs[CART_PREF]=b.cartClosed?'1':'0';
-  if(!storeAll(pairs)){say('Restore failed: this browser could not save the library. Nothing was changed.');return;}
-  closeDetail();closeEditor();closeAdder();app.plEdit=null;app.selected={};app.anchor=null;
-  app.csvText=b.csv;app.csvRows=b.rows;app.added=b.added;app.cartClosed=b.cartClosed;
-  setBooks(buildBooks(app.csvRows));restore(b.layout);save();
+  var done=restoreBackup(b,function(){closeDetail();closeEditor();closeAdder();app.plEdit=null;app.selected={};app.anchor=null;});
+  if(!done){say('Restore failed: this browser could not save the library. Nothing was changed.');return;}
   app.rendered=false;autoZoom();render();
   say('Restored '+app.books.length+' books'+(b.saved?' from the backup of '+b.saved:'')+'.');
 }

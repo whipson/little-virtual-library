@@ -123,7 +123,9 @@ Web fonts are blocked and font sizes are left out of the snapshots. Dragging by 
 | In `src/` | Holds |
 | --- | --- |
 | `main.js` | start-up, and the order listeners are attached |
-| `state.js`, `constants.js`, `dom.js`, `util.js` | shared values and helpers |
+| `store.svelte.js` | every shared value that changes |
+| `actions.js` | the only way the saved library is changed; each action saves |
+| `constants.js`, `dom.js`, `util.js`, `status.js` | shared values and helpers |
 | `books.js`, `layout.js`, `sorting.js` | CSV reading, shelf layout and saving |
 | `designs.js`, `look.js`, `spine.js`, `cover.js`, `materials.js` | how books and bookcases look |
 | `render.js`, `walk.js` | drawing the wall and moving around it |

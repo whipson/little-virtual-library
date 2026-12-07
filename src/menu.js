@@ -1,6 +1,6 @@
 import {disarmRestore} from './backup.js';
-import {say} from './layout.js';
-import {app} from './state.js';
+import {say} from './status.js';
+import {app} from './store.svelte.js';
 import {$} from './util.js';
 
 /* ---------- menu ---------- */

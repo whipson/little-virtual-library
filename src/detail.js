@@ -1,3 +1,4 @@
+import {changeShelf, commitHeight, nudge, previewHeight, resetDesign, resetHeight, setDesign, setFormat, shelveAnywhere} from './actions.js';
 import {removeAdded} from './adding.js';
 import {closeEditor} from './bookcases.js';
 import {stars, year} from './books.js';
@@ -5,12 +6,12 @@ import {MAX_H, MIN_H, TICK_H} from './constants.js';
 import {coverHTML} from './cover.js';
 import {ALLFONTS, BOLD, FONTS, PALETTES, PARTS, fontName, shuffled} from './designs.js';
 import {detail} from './dom.js';
-import {caseName, hasRoom, locate, save, snapshot, takeOut} from './layout.js';
+import {caseName, locate} from './layout.js';
 import {look, partValue} from './look.js';
 import {bookEl, fitDetail, fitText, render} from './render.js';
 import {markSelected} from './selection.js';
 import {buildSpine, formatOf, heightOf} from './spine.js';
-import {app, state} from './state.js';
+import {app, state} from './store.svelte.js';
 import {esc} from './util.js';
 
 /* the slider stops only on ticks, so two books set to the same tick match exactly */
@@ -48,13 +49,11 @@ function designHTML(b){
     '<h3>Cover</h3>'+row('coverType','cover typesetting')+row('coverMotif','cover motif')+
     '</div></details>';
 }
-function choose(part,value){
-  (state.designs[app.pulled]=state.designs[app.pulled]||{})[part]=value;
-}
+function choose(part,value){setDesign(app.pulled,part,value);}
 /* Redraw after a design change without losing the panel's scroll position or focus. */
 function redesigned(selector){
   var top=detail.scrollTop,old=detail.querySelector('.fontlist'),at=old?old.scrollTop:null;
-  save();render();fillDetail();detail.scrollTop=top;
+  render();fillDetail();detail.scrollTop=top;
   var list=detail.querySelector('.fontlist');
   if(list){
     if(at!==null)list.scrollTop=at;
@@ -113,7 +112,7 @@ export function setupDetail(){
   });
   detail.addEventListener('click',function(e){
     var act=e.target.getAttribute&&e.target.getAttribute('data-act');if(!act||act==='swatches'||act==='fonts')return;
-    var id=app.pulled,at=locate(id);
+    var id=app.pulled;
     app.lastStatus='';
     if(act==='close'){closeDetail();return;}
     /* removing cannot be undone, so it takes a second click */
@@ -122,40 +121,25 @@ export function setupDetail(){
       else{e.target.dataset.sure='1';e.target.textContent='Click again to remove';}
       return;
     }
-    if(act==='left'||act==='right'){
-      var a=state.cases[at.c].shelves[at.r],j=at.p+(act==='left'?-1:1);
-      if(j>=0&&j<a.length){snapshot();var t=a[at.p];a[at.p]=a[j];a[j]=t;}
-    }else if(act==='up'||act==='down'){
-      var ts=at.r+(act==='up'?-1:1);
-      if(ts>=0&&ts<state.cases[at.c].shelves.length){
-        if(!hasRoom(at.c,ts,id)){app.lastStatus='Shelf '+(ts+1)+' has no room for this book.';}
-        else{snapshot();takeOut(id);state.cases[at.c].shelves[ts].push(id);}
-      }
-    }else if(act==='place'){
-      var spot=null;
-      state.cases.some(function(c,ci){return c.shelves.some(function(r,ri){if(hasRoom(ci,ri,id)){spot={c:ci,r:ri};return true;}return false;});});
-      if(!spot)app.lastStatus='No shelf has room. Add a bookcase.';
-      else{snapshot();takeOut(id);state.cases[spot.c].shelves[spot.r].push(id);}
-    }else if(act==='hard'||act==='soft'){
-      state.formats[id]=act;
-    }else if(act==='autoh'){
-      delete state.heights[id];
-    }else if(act==='dealt'){
-      delete state.designs[id];
-    }
-    save();render();fillDetail();
+    if(act==='left'||act==='right')nudge(id,act==='left'?-1:1);
+    else if(act==='up'||act==='down')app.lastStatus=changeShelf(id,act==='up'?-1:1);
+    else if(act==='place')app.lastStatus=shelveAnywhere(id);
+    else if(act==='hard'||act==='soft')setFormat(id,act);
+    else if(act==='autoh')resetHeight(id);
+    else if(act==='dealt')resetDesign(id);
+    render();fillDetail();
     var el=bookEl(id);if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
   });
   /* Resize the spine live while the slider moves; only that book is rebuilt, so the slider keeps focus. */
   detail.addEventListener('input',function(e){
     if(e.target.id!=='bookh'||!app.pulled)return;
     e.target.value=toTick(+e.target.value);
-    state.heights[app.pulled]=+e.target.value;
+    previewHeight(app.pulled,+e.target.value);
     var old=bookEl(app.pulled);
     if(old){var el=buildSpine(app.byId[app.pulled]);el.classList.add('pulled');old.parentNode.replaceChild(el,old);fitText();markSelected();}
     detail.querySelector('[data-act="autoh"]').disabled=false;
   });
-  detail.addEventListener('change',function(e){if(e.target.id==='bookh')save();});
+  detail.addEventListener('change',function(e){if(e.target.id==='bookh')commitHeight();});
   /* arrow keys step from tick to tick, including from a generated height that sits between two */
   detail.addEventListener('keydown',function(e){
     var dir={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];
@@ -163,6 +147,6 @@ export function setupDetail(){
     e.preventDefault();
     var at=(+e.target.value-MIN_H)/TICK_H,next=dir>0?Math.floor(at)+1:Math.ceil(at)-1;
     e.target.value=toTick(MIN_H+next*TICK_H);
-    e.target.dispatchEvent(new Event('input',{bubbles:true}));save();
+    e.target.dispatchEvent(new Event('input',{bubbles:true}));commitHeight();
   });
 }
