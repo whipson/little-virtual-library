@@ -6,7 +6,7 @@
   import {MAX_H, MIN_H, TICK_H} from './constants.js';
   import {coverHTML} from './cover.js';
   import {ALLFONTS, BOLD, FONTS, PALETTES, PARTS, fontName, shuffled} from './designs.js';
-  import {closeDetail, redrawPulled} from './detail.js';
+  import {closeDetail} from './detail.js';
   import {caseName, locate} from './layout.js';
   import {look, partValue} from './look.js';
   import {bookEl, fitDetail, render} from './render.js';
@@ -91,7 +91,6 @@
     if(!app.pulled)return;
     input.value=toTick(value);
     previewHeight(app.pulled,+input.value);
-    redrawPulled();
   }
   /* arrow keys step from tick to tick, including from a generated height that sits between two */
   function step(e){

@@ -1,12 +1,14 @@
-import {moveToShelf, setCartClosed, unshelve} from './actions.js';
+import {flushSync} from 'svelte';
+
+import {moveToShelf, unshelve} from './actions.js';
 import {closeEditor} from './bookcases.js';
 import {closeDetail, openDetail} from './detail.js';
 import {scroller, wall} from './dom.js';
 import {hasRoomFor, locate, usedUnits} from './layout.js';
-import {cartLabel, render} from './render.js';
-import {clearSelection, markSelected, sayCount, selectClick, selection} from './selection.js';
+import {render} from './render.js';
+import {clearSelection, sayCount, selectClick, selection} from './selection.js';
 import {say} from './status.js';
-import {app, state} from './store.svelte.js';
+import {app} from './store.svelte.js';
 import {$} from './util.js';
 
 /* ---------- drag to reshelve ---------- */
@@ -26,22 +28,33 @@ export function shelfAt(x,y){
   });
   return best;
 }
+function otherBooks(row){return Array.prototype.filter.call(row.children,function(c){return c.classList.contains('book')&&!c.classList.contains('dragging');});}
+/* The drag only describes what to show; the components draw it. */
+function showAim(c,r,full){
+  var a=app.aim;
+  if(c===null){if(a)app.aim=null;}
+  else if(!a||a.c!==c||a.r!==r||a.full!==full)app.aim={c:c,r:r,full:full};
+}
+function showGap(c,r,index){
+  var g=app.gap;
+  if(!g||g.c!==c||g.r!==r||g.index!==index)app.gap={el:app.drag.gap,c:c,r:r,index:index};
+}
+function hideGap(){app.gap=null;app.drag.gap.remove();}
 function updateDrop(){
-  if(!app.drag||!app.drag.started)return;
-  var sec=shelfAt(app.drag.x,app.drag.y);
-  Array.prototype.forEach.call(wall.querySelectorAll('.shelf'),function(s){s.classList.remove('target','full');});
-  $('cart').classList.remove('target');app.drag.unshelve=false;
-  if(!sec){app.drag.valid=false;app.drag.noRoom=false;aimUnshelved();return;}
-  cartLabel();
+  var d=app.drag;
+  if(!d||!d.started)return;
+  var sec=shelfAt(d.x,d.y);
+  app.unshelving=0;d.unshelve=false;
+  if(!sec){d.valid=false;d.noRoom=false;showAim(null);aimUnshelved();flushSync();return;}
   var ci=+sec.dataset.c,ri=+sec.dataset.r,books=sec.querySelector('.books');
-  if(!hasRoomFor(ci,ri,app.drag.ids)){app.drag.valid=false;app.drag.noRoom=true;sec.classList.add('full');return;}
-  app.drag.noRoom=false;
-  var items=Array.prototype.filter.call(books.children,function(c){return c.classList.contains('book')&&!c.classList.contains('dragging');});
-  var px=app.drag.x-books.getBoundingClientRect().left,pos=0,idx=0;
+  if(!hasRoomFor(ci,ri,d.ids)){d.valid=false;d.noRoom=true;showAim(ci,ri,true);flushSync();return;}
+  d.noRoom=false;
+  var items=otherBooks(books);
+  var px=d.x-books.getBoundingClientRect().left,pos=0,idx=0;
   for(var k=0;k<items.length;k++){var iw=items[k].offsetWidth;if(pos+iw/2<px)idx++;pos+=iw;}
-  books.insertBefore(app.drag.gap,items[idx]||null);
-  sec.classList.add('target');
-  app.drag.valid=true;app.drag.c=ci;app.drag.r=ri;app.drag.index=idx;
+  showAim(ci,ri,false);showGap(ci,ri,idx);
+  d.valid=true;d.c=ci;d.r=ri;d.index=idx;
+  flushSync();
 }
 /* Away from every shelf: the books will be unshelved. Over the open panel they can be placed among the others. */
 function aimUnshelved(){
@@ -50,13 +63,11 @@ function aimUnshelved(){
   d.unshelve=inside&&(open||d.ids.some(function(id){return !!locate(id);}));
   d.cartIndex=null;
   if(open){
-    var items=Array.prototype.filter.call(cb.children,function(c){return c.classList.contains('book')&&!c.classList.contains('dragging');});
     var idx=0;
-    items.forEach(function(c){var r=c.getBoundingClientRect();if(r.left+r.width/2<d.x)idx++;});
-    cb.insertBefore(d.gap,items[idx]||null);d.cartIndex=idx;
-  }else if(d.gap.parentNode)d.gap.parentNode.removeChild(d.gap);
-  if(d.unshelve){$('cart').classList.add('target');$('cartlbl').textContent='Release to unshelve '+(d.ids.length>1?d.ids.length+' books':'this book');}
-  else cartLabel();
+    otherBooks(cb).forEach(function(c){var r=c.getBoundingClientRect();if(r.left+r.width/2<d.x)idx++;});
+    showGap(null,null,idx);d.cartIndex=idx;
+  }else hideGap();
+  if(d.unshelve)app.unshelving=d.ids.length;
 }
 function startDrag(){
   var d=app.drag,rect=d.el.getBoundingClientRect();
@@ -66,14 +77,15 @@ function startDrag(){
   d.ids=app.selected[d.id]?selection():[d.id];
   var total=usedUnits(d.ids)*app.S;
   var g=document.createElement('div');g.className='gap';g.style.width=total+'px';g.style.height=rect.height+'px';
-  var cb=$('cartbooks');if(!cb.hidden)cb.style.minHeight=cb.offsetHeight+'px';
+  var cb=$('cartbooks');if(!cb.hidden)app.cartHold=cb.offsetHeight;
   d.gap=g;d.el.parentNode.insertBefore(g,d.el);
   var ghost=d.el.cloneNode(true);ghost.classList.remove('pulled');ghost.classList.add('ghost');ghost.style.width=rect.width+'px';ghost.style.height=rect.height+'px';
   document.body.appendChild(ghost);d.ghost=ghost;
   if(d.ids.length>1){var tag=document.createElement('div');tag.className='badge';tag.textContent=d.ids.length;ghost.appendChild(tag);}
   ghost.classList.remove('selected');
-  Array.prototype.forEach.call(document.querySelectorAll('.book:not(.ghost)'),function(el){if(d.ids.indexOf(el.dataset.id)>-1)el.classList.add('dragging');});
+  var lifted={};d.ids.forEach(function(id){lifted[id]=1;});app.dragging=lifted;
   if(app.pulled)closeDetail();
+  flushSync();
   moveGhost();tick();
 }
 function moveGhost(){var d=app.drag;d.ghost.style.left=(d.x-d.offX)+'px';d.ghost.style.top=(d.y-d.offY)+'px';}
@@ -94,10 +106,13 @@ function tick(){
   raf=requestAnimationFrame(tick);
 }
 export function endDrag(commit){
-  var d=app.drag;app.drag=null;cancelAnimationFrame(raf);
+  var d=app.drag;cancelAnimationFrame(raf);
+  if(d.started)hideGap();
+  app.drag=null;
   if(d.timer)clearTimeout(d.timer);
   if(d.started){
     if(d.ghost)d.ghost.remove();
+    app.dragging={};app.aim=null;app.unshelving=0;app.cartHold=0;
     var gone=0;
     if(commit&&d.unshelve){
       gone=unshelve(d.ids,d.cartIndex);
@@ -125,12 +140,6 @@ export function setupDrag(){
   $('cartbooks').addEventListener('pointerdown',press);
   /* a stray text selection must not turn a book drag into the browser's own drag, which cancels it */
   window.addEventListener('dragstart',function(e){if(app.drag)e.preventDefault();});
-  $('cartbar').onclick=function(){
-    setCartClosed(!app.cartClosed);
-    /* don't leave hidden books selected, where a drag would carry them along unseen */
-    if(app.cartClosed){state.cart.forEach(function(id){delete app.selected[id];});markSelected();sayCount();}
-    render();
-  };
   window.addEventListener('pointermove',function(e){
     if(!app.drag)return;
     app.drag.x=e.clientX;app.drag.y=e.clientY;

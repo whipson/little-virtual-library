@@ -1,41 +1,23 @@
+import {flushSync} from 'svelte';
+
 import {movePlacard, setPlacard} from './actions.js';
 import {closeEditor} from './bookcases.js';
 import {closeDetail} from './detail.js';
 import {scroller, wall} from './dom.js';
 import {shelfAt} from './drag.js';
-import {PLACARD_MAX, caseName} from './layout.js';
+import {placardAt} from './layout.js';
 import {render} from './render.js';
 import {clearSelection} from './selection.js';
 import {say} from './status.js';
 import {app, state} from './store.svelte.js';
 
 /* ---------- shelf placards ---------- */
-var SLOT_NAMES=['left','centre','right'];
-export function placardAt(c,r,slot){return c.placards.filter(function(p){return p.r===r&&p.slot===slot;})[0]||null;}
-export function slotEl(ci,r,slot){
-  var p=placardAt(state.cases[ci],r,slot),box=document.createElement('div');
-  box.className='slot';box.dataset.c=ci;box.dataset.r=r;box.dataset.s=slot;box.style.left=(slot*100/3)+'%';
-  var where=SLOT_NAMES[slot]+' of shelf '+(r+1)+', '+caseName(ci);
-  function make(tag,cls,text,label){
-    var el=document.createElement(tag);el.className=cls;el.textContent=text;el.setAttribute('aria-label',label);box.appendChild(el);return el;
-  }
-  if(app.plEdit&&app.plEdit.c===ci&&app.plEdit.r===r&&app.plEdit.slot===slot){
-    var input=make('input','','','Placard text, '+where);input.type='text';input.maxLength=PLACARD_MAX;input.placeholder='Label';
-    input.value=app.plEdit.value;
-    if(p){var del=make('button','del','✕','Remove placard');del.title='Remove placard';}
-  }else if(p){
-    var tag=make('button','placard',p.text,'Placard: '+p.text+', '+where);tag.title=p.text+' (click to edit, drag to move)';
-  }else{
-    var add=make('button','add','+','Add a placard, '+where);add.title='Add a placard';
-  }
-  return box;
-}
+/* The slots are drawn by Slot.svelte; this file handles what is done to them. */
 function slotNode(c,r,slot){return wall.querySelector('.slot[data-c="'+c+'"][data-r="'+r+'"][data-s="'+slot+'"]');}
-function redrawSlot(c,r,slot){var old=slotNode(c,r,slot);if(old)old.parentNode.replaceChild(slotEl(c,r,slot),old);}
 function editPlacard(c,r,slot){
   var p=placardAt(state.cases[c],r,slot);
   closeDetail();closeEditor();clearSelection();
-  app.plEdit={c:c,r:r,slot:slot,value:p?p.text:''};redrawSlot(c,r,slot);
+  app.plEdit={c:c,r:r,slot:slot,value:p?p.text:''};flushSync();
   var input=slotNode(c,r,slot).querySelector('input');input.focus({preventScroll:true});input.select();
 }
 /* Close the text box. Keeping an empty label removes the placard; Escape (keep=false) changes nothing. */
@@ -46,7 +28,7 @@ function finishPlacard(keep,remove){
   if((keep||remove)&&setPlacard(e.c,e.r,e.slot,text)){
     if(!text)say('Placard removed. Undo brings it back.');
   }
-  redrawSlot(e.c,e.r,e.slot);
+  flushSync();
 }
 function refocusSlot(c,r,slot){var el=slotNode(c,r,slot);if(el)el.querySelector('button').focus({preventScroll:true});}
 /* "+" hints show while there is activity and fade after a short pause */
@@ -57,14 +39,18 @@ function stirred(){
 }
 function placardTarget(){
   var d=app.plDrag;
-  Array.prototype.forEach.call(wall.querySelectorAll('.slot'),function(s){s.classList.remove('drop','taken');});
   d.to=null;
-  var sec=shelfAt(d.x,d.y);if(!sec)return;
+  var sec=shelfAt(d.x,d.y);if(!sec){showPlacardAim();return;}
   var rect=sec.getBoundingClientRect(),slot=Math.max(0,Math.min(2,Math.floor((d.x-rect.left)/rect.width*3)));
   var c=+sec.dataset.c,r=+sec.dataset.r,own=c===d.c&&r===d.r&&slot===d.slot;
   var taken=!own&&!!placardAt(state.cases[c],r,slot);
-  slotNode(c,r,slot).classList.add(taken?'taken':'drop');
   d.to={c:c,r:r,slot:slot,taken:taken,own:own};
+  showPlacardAim();
+}
+function showPlacardAim(){
+  var d=app.plDrag,a=app.plAim,to=d.to;
+  if(a&&(a.to===to||(a.to&&to&&a.to.c===to.c&&a.to.r===to.r&&a.to.slot===to.slot&&a.to.taken===to.taken)))return;
+  app.plAim={from:{c:d.c,r:d.r,slot:d.slot},to:to};
 }
 function placardTick(){
   if(!app.plDrag||!app.plDrag.started)return;
@@ -79,7 +65,7 @@ function placardTick(){
 }
 export function endPlacardDrag(commit){
   var d=app.plDrag;app.plDrag=null;if(!d||!d.started)return;
-  cancelAnimationFrame(d.raf);d.ghost.remove();
+  cancelAnimationFrame(d.raf);d.ghost.remove();app.plAim=null;
   var to=d.to;
   if(commit&&to&&!to.taken&&!to.own){
     movePlacard(d,to);
@@ -90,7 +76,7 @@ export function endPlacardDrag(commit){
 
 export function setupPlacards(){
   wall.addEventListener('focusout',function(e){
-    if(app.redrawing||!app.plEdit||e.target.tagName!=='INPUT')return;
+    if(!app.plEdit||e.target.tagName!=='INPUT')return;
     var box=e.target.parentNode;
     if(e.relatedTarget&&box.contains(e.relatedTarget))return;
     /* wait for the focus change to finish before swapping elements */
@@ -135,7 +121,7 @@ export function setupPlacards(){
     g.style.cssText='width:'+rect.width+'px;height:'+rect.height+'px;font:'+cs.fontWeight+' '+cs.fontSize+'/'+rect.height+'px '+cs.fontFamily;
     document.body.appendChild(g);
     d.ghost=g;d.offX=d.sx-rect.left;d.offY=d.sy-rect.top;d.started=true;
-    d.el.parentNode.classList.add('moving');
+    showPlacardAim();
     placardTick();
   });
   window.addEventListener('pointerup',function(e){

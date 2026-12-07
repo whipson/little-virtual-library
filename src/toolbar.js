@@ -13,7 +13,8 @@ export function arrangeShelves(by){
 }
 export function undoLast(){
   if(!undo())return;
+  /* redraw first, so the view is measured before anything changes */
+  render();
   /* the bookcase being styled may be the one just undone away */
   if(app.editing!==null&&app.editing>=state.cases.length)closeEditor();
-  render();
 }

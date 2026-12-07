@@ -118,19 +118,20 @@ npm test
 
 `tests/snapshots/` records how v0.0.15 draws the wall, spines, covers and panels, and what it saves. A difference
 there is a change in the app. Only after a change you meant, run `npx playwright test --update-snapshots` and read the diff.
-Web fonts are blocked and font sizes are left out of the snapshots. Dragging by touch is not covered.
+Web fonts are blocked and font sizes are left out of the snapshots. Touch dragging is tested only in Chromium, not on a real phone.
 
 | In `src/` | Holds |
 | --- | --- |
 | `main.js` | start-up, and the order listeners are attached |
-| `TopBar.svelte`, `BookPanel.svelte`, `BookcasePanel.svelte`, `AddBook.svelte`, `Help.svelte`, `Status.svelte` | the parts that are components so far |
-| `screen.js` | the mounted components, for code that is not a component yet |
+| `Wall.svelte`, `Bookcase.svelte`, `Book.svelte`, `Slot.svelte`, `Cart.svelte` | the bookcases, books, placard slots and unshelved section |
+| `TopBar.svelte`, `BookPanel.svelte`, `BookcasePanel.svelte`, `AddBook.svelte`, `Help.svelte`, `Status.svelte` | the controls and panels |
+| `screen.js` | the mounted components, for code outside them |
 | `store.svelte.js` | every shared value that changes |
 | `actions.js` | the only way the saved library is changed; each action saves |
 | `constants.js`, `dom.js`, `util.js`, `status.js` | shared values and helpers |
 | `books.js`, `layout.js`, `sorting.js` | CSV reading, shelf layout and saving |
 | `designs.js`, `look.js`, `spine.js`, `cover.js`, `materials.js` | how books and bookcases look |
-| `render.js`, `walk.js` | drawing the wall and moving around it |
+| `render.js`, `fit.js`, `shelved.js`, `walk.js` | redrawing after a change, fitting text, and moving around |
 | other files | one feature each: dragging, book details, bookcase settings, placards, backup and so on |
 
 The order of the lists in `designs.js` decides each book's dealt design, so add to the end of a list rather than reordering.

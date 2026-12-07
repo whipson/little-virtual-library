@@ -8,9 +8,8 @@ import {app, state} from './store.svelte.js';
 /* Selected books in the order they stand: wall left to right, top to bottom, then the cart. */
 export function wallOrder(){return state.cases.reduce(function(a,c){return c.shelves.reduce(function(x,r){return x.concat(r);},a);},[]);}
 export function selection(){return wallOrder().concat(state.cart).filter(function(id){return app.selected[id];});}
-export function markSelected(){Array.prototype.forEach.call(document.querySelectorAll('.book:not(.ghost)'),function(el){el.classList.toggle('selected',!!app.selected[el.dataset.id]);});}
 export function sayCount(){var n=selection().length;say(n?n+(n===1?' book':' books')+' selected. Drag one to move '+(n===1?'it':'them')+'; Esc clears.':'');}
-export function clearSelection(){if(!selection().length)return;app.selected={};markSelected();say('');}
+export function clearSelection(){if(!selection().length)return;app.selected={};say('');}
 export function selectClick(id,range,toggle){
   var from=app.pulled||app.anchor;
   closeDetail();closeEditor();
@@ -24,7 +23,7 @@ export function selectClick(id,range,toggle){
     if(app.selected[id])delete app.selected[id];else app.selected[id]=1;
     app.anchor=id;
   }
-  markSelected();sayCount();
+  sayCount();
 }
 
 export function setupSelection(){

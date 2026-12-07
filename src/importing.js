@@ -12,9 +12,10 @@ function importText(text){
   closeDetail();closeEditor();app.plEdit=null;app.selected={};app.anchor=null;
   var kept=importLibrary(csv);
   app.rendered=false;
+  /* draw before saying anything: a message brings the page up to date, and spines should be drawn once, at the new zoom */
+  autoZoom();render();
   if(!kept)say('Imported, but the browser could not keep a copy.');
   else say('Imported '+csv.books.length+' books'+(state.cart.length?', '+state.cart.length+' unshelved.':'.'));
-  autoZoom();render();
 }
 
 export function importFile(file){

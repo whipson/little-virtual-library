@@ -28,9 +28,18 @@ class App {
   /* in the book details: the line under the buttons, and a removal waiting for its second click */
   lastStatus=$state('');
   confirmRemove=$state(false);
+  /* what a drag shows: the books lifted, the shelf aimed at, the drop gap, how many would be unshelved,
+     the height the unshelved section keeps meanwhile, and a placard's move */
+  dragging=$state.raw({});
+  aim=$state.raw(null);
+  gap=$state.raw(null);
+  unshelving=$state(0);
+  cartHold=$state(0);
+  plAim=$state.raw(null);
+  /* counts web fonts arriving, so that spines are measured again */
+  fonts=$state(0);
   /* passing details of the current drawing and gestures: deliberately not reactive */
   rendered=false;
-  redrawing=false;
   drag=null;
   plDrag=null;
 }

@@ -97,7 +97,7 @@ test('spine text stays inside its box', async ({page}) => {
 });
 
 /*
-  Known in v0.0.15: when a stacked title is a single word, fitText() sets the size on the span,
+  Known in v0.0.15: when a stacked title is a single word, the text fitting (now fit.js) sets the size on the span,
   which has none to scale, so a word that is too wide stays clipped.
 */
 test.fixme('a one-word stacked title is shrunk to fit', () => {});

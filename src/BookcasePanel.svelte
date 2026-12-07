@@ -46,7 +46,7 @@
   }
   function remove(){
     if(layout.cases.length===1)return;
-    removeCase(app.editing);closeEditor();render();
+    removeCase(app.editing);render();closeEditor();
     say('Bookcase removed. Undo brings it back.');
   }
 </script>

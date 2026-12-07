@@ -5,7 +5,8 @@ import AddBook from './AddBook.svelte';
 import BookcasePanel from './BookcasePanel.svelte';
 import {setupBookcases} from './bookcases.js';
 import BookPanel from './BookPanel.svelte';
-import {frieze} from './dom.js';
+import Cart from './Cart.svelte';
+import {frieze, wall} from './dom.js';
 import {setupDrag} from './drag.js';
 import Help from './Help.svelte';
 import {layoutData} from './layout.js';
@@ -18,12 +19,15 @@ import Status from './Status.svelte';
 import {app, hooks} from './store.svelte.js';
 import TopBar from './TopBar.svelte';
 import {setupWalk} from './walk.js';
+import Wall from './Wall.svelte';
 
 hooks.saveFailed=function(){say('Could not save the layout in this browser.');};
 
 /* The components, each put where it sits in the page. */
-var body=document.body;
-screen.topbar=mount(TopBar,{target:body,anchor:document.querySelector('main')});
+var body=document.body, room=document.querySelector('main');
+mount(Wall,{target:wall});
+mount(Cart,{target:body,anchor:room.nextSibling});
+screen.topbar=mount(TopBar,{target:body,anchor:room});
 mount(Status,{target:body});
 screen.help=mount(Help,{target:body});
 screen.detail=mount(BookPanel,{target:body});
@@ -40,6 +44,8 @@ setupDrag();
 /* ---------- boot ---------- */
 var resizeT=0;
 window.addEventListener('resize',function(){clearTimeout(resizeT);resizeT=setTimeout(function(){render();},150);});
+/* web fonts change how wide text is: draw and measure the spines again */
+function redraw(){app.fonts++;render();}
 function start(data){
   var problem=loadLibrary(data);
   if(problem)say(problem);
@@ -50,7 +56,7 @@ function start(data){
     '<circle cx="198" cy="30" r="1.4" fill="#f0d9ae"/><circle cx="206" cy="52" r="1.2" fill="#f0d9ae"/><circle cx="170" cy="76" r="1.2" fill="#f0d9ae"/><circle cx="200" cy="78" r="1.5" fill="#f0d9ae"/></svg>';
   frieze.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
   autoZoom();render();
-  if(document.fonts){document.fonts.ready.then(render);document.fonts.addEventListener('loadingdone',function(){if(!app.drag&&!app.plDrag)render();});}
+  if(document.fonts){document.fonts.ready.then(redraw);document.fonts.addEventListener('loadingdone',function(){if(!app.drag&&!app.plDrag)redraw();});}
 }
 var hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(function(){return layoutData();});
