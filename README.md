@@ -10,6 +10,7 @@ Single self-contained page: open `index.html` in a browser.
 - **Restore** loads that file, on this or another browser; replacing an existing library takes a second click
 - A ☰ menu holds arranging, adding a bookcase, importing, backup and restore, leaving a shorter top bar
 - The instructions moved from the bottom of the page into a **How to use** pop-up in the menu
+- **Add book** has an optional publication year (negative for BCE)
 
 ## v0.0.13
 

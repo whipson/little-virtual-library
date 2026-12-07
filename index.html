@@ -321,9 +321,12 @@ dd{margin:0}
     <label for="a-author">Author</label><input type="text" id="a-author" required>
     <div class="row">
       <div><label for="a-pages">Page count</label><input type="number" id="a-pages" min="1" max="20000" step="1"></div>
-      <div><label for="a-read">Date read</label><input type="date" id="a-read"></div>
+      <div><label for="a-pub">Publication year</label><input type="number" id="a-pub" min="-4000" max="2100" step="1" placeholder="Negative for BCE"></div>
     </div>
-    <label for="a-rating">Rating</label><select id="a-rating"></select>
+    <div class="row">
+      <div><label for="a-read">Date read</label><input type="date" id="a-read"></div>
+      <div><label for="a-rating">Rating</label><select id="a-rating"></select></div>
+    </div>
     <div class="acts"><button type="submit">Add to library</button></div>
     <p class="status" id="addstatus" role="status"></p>
   </form>
@@ -1535,7 +1538,7 @@ function keepAdded(){try{localStorage.setItem(ADDED,JSON.stringify(added));retur
 $('addform').onsubmit=function(e){
   e.preventDefault();
   function clean(id){return $(id).value.replace(/\s+/g,' ').trim();}
-  var o={Title:clean('a-title'),Author:clean('a-author'),'Page Count':$('a-pages').value,'Date Read':$('a-read').value,'Star Rating':$('a-rating').value};
+  var o={Title:clean('a-title'),Author:clean('a-author'),'Publication Year':$('a-pub').value,'Page Count':$('a-pages').value,'Date Read':$('a-read').value,'Star Rating':$('a-rating').value};
   if(!o.Title||!o.Author){$('addstatus').textContent='Enter a title and an author.';$(o.Title?'a-author':'a-title').focus();return;}
   if(BOOKS.some(function(b){return titleKey({Title:b.title,Author:b.author})===titleKey(o);})){
     $('addstatus').textContent=o.Title+' by '+o.Author+' is already in your library.';return;
@@ -1645,7 +1648,7 @@ function readBackup(text){
   if(!Array.isArray(d.added))bad();
   var mine=d.added.map(function(o){
     if(!o||typeof o.Title!=='string'||typeof o.Author!=='string'||!o.Title||!o.Author)bad();
-    var c={};['Title','Author','Page Count','Date Read','Star Rating'].forEach(function(k){c[k]=o[k]==null?'':String(o[k]);});
+    var c={};['Title','Author','Publication Year','Page Count','Date Read','Star Rating'].forEach(function(k){c[k]=o[k]==null?'':String(o[k]);});
     return c;
   });
   if(!rows.length&&!mine.length)bad();
