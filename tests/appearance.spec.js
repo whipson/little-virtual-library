@@ -73,7 +73,12 @@ test('every material and finish', async ({page}) => {
     const finishes = await page.locator('#editor [data-finish]').evaluateAll(b => b.map(x => x.dataset.finish));
     for (const f of finishes) {
       await page.locator(`#editor [data-finish="${f}"]`).click();
-      const style = await page.locator('#wall .case').first().getAttribute('style');
+      /* compared as the browser reads it, not as the code happened to write it */
+      const style = await page.locator('#wall .case').first().evaluate(el => {
+        const probe = document.createElement('i');
+        probe.style.cssText = el.getAttribute('style');
+        return [...probe.style].sort().map(p => p + ':' + probe.style.getPropertyValue(p).trim()).join('; ');
+      });
       seen.push(`${m} ${f}: ${style}`);
     }
   }
