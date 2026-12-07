@@ -1,10 +1,11 @@
 import {flushSync} from 'svelte';
 
 import {FLOOR, PLANK, PLATE, SH, SIDE, TOP} from './constants.js';
-import {detail, scroller, wall} from './dom.js';
+import {scroller, wall} from './dom.js';
 import {caseName} from './layout.js';
 import {MATERIALS, surface, takesOrnament} from './materials.js';
 import {slotEl} from './placards.js';
+import {screen} from './screen.js';
 import {markSelected} from './selection.js';
 import {buildSpine} from './spine.js';
 import {app, state} from './store.svelte.js';
@@ -25,8 +26,9 @@ export function fitText(){
 }
 /* Titles in the book details never break inside a word: shrink until the longest word fits. */
 export function fitDetail(){
-  if(detail.hidden)return;
-  Array.prototype.forEach.call(detail.querySelectorAll('.cover .ct,.info h2'),function(el){
+  var panel=screen.detail&&screen.detail.element();
+  if(!panel||panel.hidden)return;
+  Array.prototype.forEach.call(panel.querySelectorAll('.cover .ct,.info h2'),function(el){
     if(el.dataset.fs==null)el.dataset.fs=el.style.fontSize;
     el.style.fontSize=el.dataset.fs;
     var fs=parseFloat(getComputedStyle(el).fontSize);
@@ -98,12 +100,12 @@ export function render(){
   cb.scrollLeft=cartAt;
   $('empty').hidden=!!app.books.length;
   fitText();
+  /* let the components catch up before measuring: the open panel, and the top bar, which can change height */
+  flushSync();
   fitDetail();
   if(app.pulled){var el=bookEl(app.pulled);if(el)el.classList.add('pulled');}
   markSelected();
   var field=wall.querySelector('.slot input');if(field)field.focus({preventScroll:true});
-  /* let the top bar catch up now: it can change height, which moves the scroll position */
-  flushSync();
   scroller.scrollTop=scroller.scrollHeight-scroller.clientHeight-fromFloor;
   updateBays();
   /* keep the bottom shelves and floor in view when a case is taller than the window */

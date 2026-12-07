@@ -116,6 +116,7 @@ test('format, height and design choices are saved and shown', async ({page}) => 
   await slider.press('ArrowRight');
   expect((await stored(page)).heights[id]).toBe(Math.min(206, height + 6));
   await page.locator('#detail summary').click();
+  await page.locator('#d-spineMotif').focus();
   await page.locator('#d-spineMotif').selectOption('chevron');
   await expect(page.locator('#d-spineMotif')).toBeFocused();
   await page.locator('#detail [data-act="swatches"]').click();

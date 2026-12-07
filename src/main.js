@@ -2,8 +2,9 @@ import {mount} from 'svelte';
 
 import {loadLibrary} from './actions.js';
 import AddBook from './AddBook.svelte';
+import BookcasePanel from './BookcasePanel.svelte';
 import {setupBookcases} from './bookcases.js';
-import {setupDetail} from './detail.js';
+import BookPanel from './BookPanel.svelte';
 import {frieze} from './dom.js';
 import {setupDrag} from './drag.js';
 import Help from './Help.svelte';
@@ -21,10 +22,12 @@ import {setupWalk} from './walk.js';
 hooks.saveFailed=function(){say('Could not save the layout in this browser.');};
 
 /* The components, each put where it sits in the page. */
-var body=document.body, panel=document.getElementById('detail');
+var body=document.body;
 screen.topbar=mount(TopBar,{target:body,anchor:document.querySelector('main')});
-mount(Status,{target:body,anchor:panel});
-screen.help=mount(Help,{target:body,anchor:panel});
+mount(Status,{target:body});
+screen.help=mount(Help,{target:body});
+screen.detail=mount(BookPanel,{target:body});
+mount(BookcasePanel,{target:body});
 screen.adder=mount(AddBook,{target:body});
 
 /* Listeners are attached in this order; several share an event, so keep it. */
@@ -33,7 +36,6 @@ setupBookcases();
 setupPlacards();
 setupSelection();
 setupDrag();
-setupDetail();
 
 /* ---------- boot ---------- */
 var resizeT=0;

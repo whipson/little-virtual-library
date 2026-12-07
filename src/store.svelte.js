@@ -25,8 +25,10 @@ class App {
   message=$state.raw({text:''});
   bay=$state(0);
   pending=$state.raw(null);
+  /* in the book details: the line under the buttons, and a removal waiting for its second click */
+  lastStatus=$state('');
+  confirmRemove=$state(false);
   /* passing details of the current drawing and gestures: deliberately not reactive */
-  lastStatus='';
   rendered=false;
   redrawing=false;
   drag=null;
