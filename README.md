@@ -2,7 +2,17 @@
 
 A walkable virtual library for the books you've read. Spines are generated (not real covers): thickness from page count, a slightly varied height, and a seeded mix of fonts, palettes and layouts. Shelve books by dragging; click one to pull it out.
 
-Single self-contained page: open `index.html` in a browser.
+Use it at <https://whipson.github.io/little-virtual-library/>.
+
+## v0.0.15
+
+- No visible changes: the single page is split into modules under `src/`, built with Vite
+- Published with GitHub Pages on every push to `main`
+- Opening `index.html` straight from disk no longer works
+
+### Moving a library from an opened file to the website
+
+The website does not see what was saved while opening the file from disk. In the old copy (the `v0.0.14` branch has it) choose **Back up** from the ☰ menu, then choose **Restore** on the website.
 
 ## v0.0.14
 
@@ -85,9 +95,30 @@ Single self-contained page: open `index.html` in a browser.
 - Wall grows to fit the library; layout survives re-imports, with an unshelved cart for new books
 - Spine text shrinks to fit
 
+## Developing
+
+Needs Node 20.19+ or 22.12+.
+
+```sh
+npm install
+npm run dev      # local server that reloads as you edit
+npm run build    # writes the site to dist/
+```
+
+| In `src/` | Holds |
+| --- | --- |
+| `main.js` | start-up, and the order listeners are attached |
+| `state.js`, `constants.js`, `dom.js`, `util.js` | shared values and helpers |
+| `books.js`, `layout.js`, `sorting.js` | CSV reading, shelf layout and saving |
+| `designs.js`, `look.js`, `spine.js`, `cover.js`, `materials.js` | how books and bookcases look |
+| `render.js`, `walk.js` | drawing the wall and moving around it |
+| other files | one feature each: dragging, book details, bookcase settings, placards, backup and so on |
+
+The order of the lists in `designs.js` decides each book's dealt design, so add to the end of a list rather than reordering.
+
 ## Using it
 
-Open `index.html` and choose **Add book**, or **Import CSV** from the ☰ menu. Required columns: `Title`, `Spine Title`, `Author`,
+Open the site and choose **Add book**, or **Import CSV** from the ☰ menu. Required columns: `Title`, `Spine Title`, `Author`,
 `Publication Year`, `Page Count`, `Date Read`, `Star Rating`. `Book Id` is optional but recommended.
 
 - `Spine Title` goes on spines and covers; `Title` shows in the book details.

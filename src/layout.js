@@ -1,0 +1,129 @@
+import {FILL, MAX_H, MIN_H, OLD_STORE, STORE} from './constants.js';
+import {PARTS, isOption} from './designs.js';
+import {styleOf} from './materials.js';
+import {PLACARD_MAX, placardAt} from './placards.js';
+import {byAuthor} from './sorting.js';
+import {app, state} from './state.js';
+import {$} from './util.js';
+
+export function usedUnits(ids,skip){return ids.reduce(function(a,id){return id===skip?a:a+app.byId[id].w;},0);}
+function emptyRows(n){var a=[];while(n--)a.push([]);return a;}
+export function newCase(o){
+  o=o||{};
+  var n=1;while(state.cases.some(function(c){return c.id==='c'+n;}))n++;
+  var st=styleOf(o);
+  return {id:'c'+n,name:o.name||'',material:st.material,finish:st.finish,trim:st.trim,width:o.width||600,locked:!!o.locked,shelves:emptyRows(o.rows||3),placards:[]};
+}
+export function caseName(i){return state.cases[i].name||'Bookcase '+(i+1);}
+/* Pour books, in order, into the given cases (left to right, top to bottom). Returns the ones that did not fit. */
+function pour(ids,cases,fill){
+  var k=0;
+  cases.forEach(function(c){
+    c.shelves.forEach(function(row){
+      var used=usedUnits(row);
+      while(k<ids.length&&used+app.byId[ids[k]].w<=c.width*fill){row.push(ids[k]);used+=app.byId[ids[k]].w;k++;}
+    });
+  });
+  return ids.slice(k);
+}
+/* Locked cases keep their books; everything else flows across the unlocked ones, adding cases if needed. */
+export function arrange(list){
+  var held={};
+  state.cases.forEach(function(c){if(c.locked)c.shelves.forEach(function(r){r.forEach(function(id){held[id]=1;});});});
+  var ids=list.filter(function(b){return !held[b.id];}).map(function(b){return b.id;});
+  var open=state.cases.filter(function(c){return !c.locked;});
+  function clear(){open.forEach(function(c){c.shelves=emptyRows(c.shelves.length);});}
+  clear();
+  var left=pour(ids,open,FILL);
+  if(left.length){clear();left=pour(ids,open,1);}
+  while(left.length){
+    var c=newCase(),before=left.length;state.cases.push(c);
+    left=pour(left,[c],FILL);
+    if(left.length===before)break;
+  }
+  state.cart=left;
+}
+function copyPlaces(){return JSON.parse(JSON.stringify({cases:state.cases,cart:state.cart}));}
+export function snapshot(){app.undoStack.push(copyPlaces());if(app.undoStack.length>30)app.undoStack.shift();$('undo').disabled=false;}
+export function layoutData(){
+  var keys={};app.books.forEach(function(b){keys[b.id]=b.key;});
+  return {cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,designs:state.designs,keys:keys};
+}
+export function say(t){$('msg').textContent=t;}
+export function save(){if(!app.books.length)return;try{localStorage.setItem(STORE,JSON.stringify(layoutData()));}catch(e){say('Could not save the layout in this browser.');}}
+export function isLayout(d){return !!d&&(Array.isArray(d.cases)||Array.isArray(d.shelves));}
+export function loadSaved(){
+  var names=[STORE,OLD_STORE];
+  for(var i=0;i<names.length;i++){try{var d=JSON.parse(localStorage.getItem(names[i])||'null');if(isLayout(d))return d;}catch(e){}}
+  return null;
+}
+/* A v0.0.2 layout is three long rows. Cut them into standard cases, keeping order and shelf number. */
+function fromLongShelves(rows){
+  var cases=[];
+  function at(i){while(cases.length<=i)cases.push({name:'',width:600,shelves:[[],[],[]]});return cases[i];}
+  rows.slice(0,3).forEach(function(row,r){
+    var i=0,used=0;
+    row.forEach(function(item){
+      if(used+item.w>600){i++;used=0;}
+      at(i).shelves[r].push(item.id);used+=item.w;
+    });
+  });
+  return cases;
+}
+/* Fit a saved layout to the current book list: keep what still exists, send the rest to the cart. */
+export function restore(saved){
+  app.undoStack=[];$('undo').disabled=true;
+  state.cases=[];state.cart=[];state.variants={};state.formats={};state.heights={};state.designs={};
+  if(!saved){arrange(app.books.slice().sort(byAuthor));return;}
+  var byKey={};app.books.forEach(function(b){byKey[b.key]=b.id;});
+  function now(old){return app.byId[old]?old:byKey[(saved.keys||{})[old]];}
+  var placed={},cart=[];
+  Object.keys(saved.variants||{}).forEach(function(old){var id=now(old);if(id)state.variants[id]=saved.variants[old];});
+  Object.keys(saved.formats||{}).forEach(function(old){var id=now(old);if(id)state.formats[id]=saved.formats[old];});
+  Object.keys(saved.heights||{}).forEach(function(old){var id=now(old),h=saved.heights[old];if(id&&isFinite(h))state.heights[id]=Math.max(MIN_H,Math.min(MAX_H,+h));});
+  Object.keys(saved.designs||{}).forEach(function(old){
+    var id=now(old);if(!id)return;
+    var d={};Object.keys(PARTS).forEach(function(k){var v=saved.designs[old][k];if(isOption(k,v))d[k]=v;});
+    state.designs[id]=d;
+  });
+  function keep(old){var id=now(old);if(!id||placed[id])return null;placed[id]=1;return id;}
+  var source=saved.cases||fromLongShelves(saved.shelves.map(function(row){
+    return row.map(function(old){var id=now(old);return id?{id:old,w:app.byId[id].w}:null;}).filter(Boolean);
+  }));
+  source.forEach(function(sc){
+    var c=newCase({name:sc.name,material:sc.material,finish:sc.finish,trim:sc.trim,width:sc.width,locked:sc.locked,rows:sc.shelves.length});
+    sc.shelves.forEach(function(row,r){
+      var used=0;
+      row.forEach(function(old){
+        var id=keep(old);if(!id)return;
+        if(used+app.byId[id].w>c.width+.01)cart.push(id);else{c.shelves[r].push(id);used+=app.byId[id].w;}
+      });
+    });
+    (sc.placards||[]).forEach(function(p){
+      if(!p||typeof p.text!=='string'||!p.text.trim())return;
+      if(!(p.r>=0&&p.r<c.shelves.length&&p.r%1===0)||[0,1,2].indexOf(p.slot)<0||placardAt(c,p.r,p.slot))return;
+      c.placards.push({r:p.r,slot:p.slot,text:p.text.slice(0,PLACARD_MAX)});
+    });
+    state.cases.push(c);
+  });
+  (saved.cart||[]).forEach(function(old){var id=keep(old);if(id)cart.push(id);});
+  app.books.forEach(function(b){if(!placed[b.id])cart.push(b.id);});
+  state.cart=cart;
+  if(!state.cases.length)state.cases.push(newCase());
+}
+/* Where a book sits: case, shelf and position indexes. */
+export function locate(id){
+  for(var c=0;c<state.cases.length;c++)for(var r=0;r<state.cases[c].shelves.length;r++){
+    var p=state.cases[c].shelves[r].indexOf(id);if(p>-1)return {c:c,r:r,p:p};
+  }
+  return null;
+}
+export function takeOut(id){
+  var at=locate(id);if(at)state.cases[at.c].shelves[at.r].splice(at.p,1);
+  var k=state.cart.indexOf(id);if(k>-1)state.cart.splice(k,1);
+}
+export function hasRoom(c,r,id){return usedUnits(state.cases[c].shelves[r],id)+app.byId[id].w<=state.cases[c].width+.01;}
+export function hasRoomFor(c,r,ids){
+  var stay=state.cases[c].shelves[r].filter(function(id){return ids.indexOf(id)<0;});
+  return usedUnits(stay.concat(ids))<=state.cases[c].width+.01;
+}

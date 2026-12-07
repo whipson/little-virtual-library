@@ -1,0 +1,80 @@
+/* ---------- palettes [spine, text, accent] and fonts ---------- */
+var PALSETS={
+ 'Literary':[['#2f3e46','#f2e8cf','#c8a86a'],['#7b2d26','#f6e7cb','#d9b26f'],['#e8dcc4','#2b2b2b','#a63d2f'],['#1f3a5f','#f0ebe0','#d1a054'],['#4a5d3a','#efe6d2','#d98b3a']],
+ 'Mystery':[['#16181d','#e8e3d5','#b8352c'],['#2a2433','#e4dccf','#d0a24a'],['#0f2a2e','#e8e0cc','#c4573a'],['#3a2a22','#efe0c8','#cf9e4a'],['#1b1b1b','#f2f2f2','#e0a526']],
+ 'Sci-Fi':[['#0d2b45','#d8f3ff','#ff6f59'],['#1d1a39','#e5e0ff','#35e0c1'],['#f2efe6','#16202a','#2a6df4'],['#0b3d3a','#e0fff6','#ffb43a'],['#2a2a2a','#eaeaea','#ff4f81']],
+ 'Fantasy':[['#3a1f4a','#f3e3b0','#c99a3b'],['#1f3d2b','#f1e6bf','#b5762f'],['#5a1e2b','#f4e2c2','#d7b25a'],['#233a5e','#f4ecd6','#c9a24d'],['#40302a','#f0e0bf','#9fc0a0']],
+ 'History':[['#5b4636','#f1e6d0','#c4a15a'],['#35432f','#ece3cc','#b88a44'],['#6a2c2c','#efe1c6','#c9a96a'],['#2e3a4a','#e9e2cf','#b9893d'],['#8a7a5a','#1f1a12','#f0e7d0']],
+ 'Science':[['#f4f1ea','#1c2a39','#e4572e'],['#0e6e6e','#f6f1e1','#f2c14e'],['#fdf3d0','#222222','#2e86ab'],['#233d4d','#fe7f2d','#fcca46'],['#e9ecef','#1b263b','#c1121f']],
+ 'Memoir':[['#e8c9b5','#3b2a25','#7a3b2e'],['#d9d2b8','#2f3b2a','#a65e2e'],['#c7d3d0','#27393a','#b4543a'],['#f0d98c','#3a2c1a','#9a3b26'],['#b9c2d9','#22304a','#c55a3b']],
+ 'Jewel':[['#0f5c4a','#f3ead2','#d8ab4c'],['#27348b','#f1eede','#e3b23c'],['#6d1f5c','#f7e6ee','#e0a458'],['#8f1438','#f8e9e0','#e9b872'],['#045a78','#eefaf8','#f28f3b']],
+ 'Bright':[['#d7263d','#fff6e9','#ffd23f'],['#f4b400','#23180a','#c1272d'],['#1565c0','#f5f9ff','#ffca3a'],['#2e8b57','#fbfff4','#ffdd57'],['#ff7a59','#2a1410','#fff1d6'],['#7b4fc9','#fbf7ff','#ffd166']],
+ 'Pastel':[['#f4c6cf','#43202a','#a8455c'],['#bfe3d0','#1d3b30','#3d8168'],['#cfe0f5','#1e2d4a','#5273b0'],['#e3d4f1','#33224a','#7d5ba6'],['#fbe7b2','#47350f','#c0812b']],
+ 'Earth':[['#a4542f','#fbeedd','#f0c987'],['#6b7a45','#f7f2dc','#e0a84e'],['#c8923f','#23180b','#5d2e1a'],['#7f6a55','#f8efe2','#e5b181'],['#3f5b5a','#eef1e6','#d68c5b']],
+ 'Neutral':[['#f7f5f0','#161616','#b0302a'],['#101010','#f5f2ea','#c9a227'],['#8d949a','#14181b','#f4f1ea'],['#3d4145','#eceae4','#8fc1b5'],['#d8d3c8','#26231e','#365f7d']]
+};
+/* f = average character width as a fraction of font size; up = set in capitals */
+export var FONTS=[
+ {name:"'Playfair Display'",w:700,f:.54},{name:"'Bebas Neue'",w:400,f:.40,up:1},{name:"'Cormorant Garamond'",w:700,f:.45},
+ {name:"'Oswald'",w:500,f:.46,up:1},{name:"'Abril Fatface'",w:400,f:.55},{name:"'Libre Baskerville'",w:700,f:.58},
+ {name:"'DM Serif Display'",w:400,f:.50},{name:"'Special Elite'",w:400,f:.60},{name:"'Space Mono'",w:700,f:.62},
+ {name:"'Alfa Slab One'",w:400,f:.64},{name:"'Josefin Sans'",w:600,f:.50,up:1},{name:"'Cinzel'",w:700,f:.62,up:1},
+ {name:"'Archivo Black'",w:400,f:.66},{name:"'Lora'",w:600,f:.52},
+ {name:"'Italiana'",w:400,f:.48},{name:"'Marcellus'",w:400,f:.54},{name:"'Righteous'",w:400,f:.58},{name:"'Rozha One'",w:400,f:.54}
+];
+/* Contemporary family: [ground, text, shape, second shape], with its own faces */
+export var MODPALS=[
+ ['#ff5a36','#1c0f0a','#ffc6d9','#2438d6'],['#2438d6','#fff4e6','#ff8a5c','#c9f24d'],['#c9f24d','#14210f','#ff5fa2','#1f6f54'],
+ ['#ffc6d9','#3a0d22','#ff4b2b','#7a3cff'],['#12372a','#f6f0dc','#ff9f68','#9fe0c0'],['#f3ecdf','#171717','#ff5a36','#2f6bff'],
+ ['#7a3cff','#fdf7ff','#ffb000','#ff6fb5'],['#ffb000','#231500','#e8365d','#0f7c8c'],['#0f7c8c','#f2fffb','#ffd166','#ff7a66'],
+ ['#161616','#f5f1e8','#c9f24d','#ff5fa2'],['#b9d8ff','#0d1b3d','#ff6b4a','#3d5afe'],['#8c1c3f','#ffe9dc','#ff8fa3','#f6b93b']
+];
+export var MODFONTS=[
+ {name:"'Bricolage Grotesque'",w:800,f:.56},{name:"'Syne'",w:800,f:.66},{name:"'Space Grotesk'",w:700,f:.57},
+ {name:"'Fraunces'",w:800,f:.58},{name:"'Unbounded'",w:700,f:.76},{name:"'Anton'",w:400,f:.46,up:1},
+ {name:"'DM Sans'",w:800,f:.56},{name:"'Gloock'",w:400,f:.55},{name:"'Shrikhand'",w:400,f:.62}
+];
+export var MODLAYOUTS=['sun','blocks','pebbles','wave','fade','tiles','poster'];
+/* ---------- design parts ---------- */
+/* A book's design is six choices: a font and palette shared by spine and cover, then typesetting and motif for each side. */
+export var ALLFONTS=FONTS.concat(MODFONTS);
+export function fontName(f){return f.name.replace(/'/g,'');}
+export var PALETTES=[];
+Object.keys(PALSETS).forEach(function(g){PALSETS[g].forEach(function(p,i){PALETTES.push({key:g+' '+(i+1),group:g,bg:p[0],fg:p[1],ac:p[2]});});});
+MODPALS.forEach(function(p,i){PALETTES.push({key:'Contemporary '+(i+1),group:'Contemporary',modern:true,bg:p[0],fg:p[1],ac:p[2],a2:p[3]});});
+/* Strong colours, added after the dealt palettes: the random deal never reads these. They are pitched
+   brighter than they appear, because the warm filter on the books mutes them. */
+var BOLDPALS={
+ 'Red':[['#e00000','#fff6ec','#ffd000'],['#b00014','#fff1e6','#ff9d8a'],['#ff1a0a','#170200','#ffffff'],['#8a0010','#ffe9c2','#ffb300']],
+ 'Yellow':[['#ffd400','#171200','#d10000'],['#ffe600','#0a1a66','#0050e0'],['#ffb800','#1d0f00','#fff6c8'],['#fff04a','#10240f','#007a33']],
+ 'Blue':[['#0038e0','#ffffff','#ffd400'],['#001a8c','#eef4ff','#00b4ff'],['#0077f0','#ffffff','#001452'],['#00b0ff','#001233','#fff200']],
+ 'Green':[['#008a24','#ffffff','#ffe100'],['#005a1c','#f0fff0','#5cf04a'],['#2fc000','#041a00','#ffffff'],['#007a5c','#effff8','#ffb000']]
+};
+export var BOLD=[];
+Object.keys(BOLDPALS).forEach(function(g){BOLDPALS[g].forEach(function(p,i){BOLD.push({key:g+' '+(i+1),group:g,bg:p[0],fg:p[1],ac:p[2]});});});
+PALETTES=PALETTES.concat(BOLD);
+/* [key, name, family] */
+var SPINE_TYPES=[['side','Sideways'],['surname','Sideways, surname only'],['title','Title only'],['stacked','Stacked title only'],['caps','Spaced capitals'],['initials','Title and author initials']];
+var COVER_TYPES=[['centred','Centred','Classic'],['left','Left-set','Contemporary'],['author','Author first','Classic'],['stacked','Large stacked words','Contemporary'],['caps','Spaced capitals','Classic'],['label','Boxed label','Classic'],['band','Title band','Contemporary'],['vertical','Sideways title','Contemporary']];
+var SPINE_MOTIFS=[['plain','Plain']].concat(
+  [['classic','Double rules'],['banded','Banded head'],['split','Split block'],['ornate','Framed'],['minimal','Single dot'],['label','Title label'],['raised','Raised bands'],['stripes','Triple stripes'],['edge','Side bar'],['capped','Capped'],['diamond','Diamond'],['stack','Short rule'],['pinstripe','Pinstripes'],['arch','Arched head'],['chevron','Chevrons'],['medallion','Medallion']].map(function(m){return m.concat('Classic');}),
+  [['sun','Half sun'],['blocks','Colour blocks'],['pebbles','Pebbles'],['wave','Wave'],['fade','Fade'],['tiles','Tiles'],['poster','Poster'],['confetti','Confetti'],['rainbow','Rainbow arches'],['checker','Checkerboard'],['slant','Slanted block']].map(function(m){return m.concat('Contemporary');}));
+var COVER_MOTIFS=[['plain','Plain']].concat(
+  ['Rings','Bars','Diagonals','Peaks','Sunburst','Dots','Waves','Frame and diamond','Arches','Mosaic','Starfield','Deco fan','Lattice','Laurel'].map(function(n,i){return ['c'+i,n,'Classic'];}),
+  ['Blobs','Orbs','Rising circles','Quarter circles','Dunes','Blocks','Sunset stripes','Checkerboard','Petals'].map(function(n,i){return ['m'+i,n,'Contemporary'];}));
+export var PARTS={
+  font:{name:'Font',list:ALLFONTS.map(function(f,i){return [fontName(f),fontName(f),i<FONTS.length?'Classic':'Contemporary'];})},
+  pal:{name:'Palette',list:PALETTES.map(function(p){return [p.key,p.key,p.modern?'Contemporary':'Classic'];})},
+  spineType:{name:'Typesetting',list:SPINE_TYPES},
+  spineMotif:{name:'Motif',list:SPINE_MOTIFS},
+  coverType:{name:'Typesetting',list:COVER_TYPES},
+  coverMotif:{name:'Motif',list:COVER_MOTIFS}
+};
+export function isOption(part,v){return PARTS[part].list.some(function(o){return o[0]===v;});}
+/* A different option for one part, from anywhere in its picker. */
+export function shuffled(part,current){
+  var pool=PARTS[part].list.filter(function(o){return o[0]!==current&&o[0]!=='plain';});
+  return pool[Math.floor(Math.random()*pool.length)][0];
+}
+/* ---------- library data (from the CSV export) ---------- */
+export var PAL=Object.keys(PALSETS).reduce(function(a,k){return a.concat(PALSETS[k]);},[]);

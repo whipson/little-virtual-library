@@ -1,0 +1,7 @@
+/* ---------- constants (all sizes in "units"; multiplied by zoom S for pixels) ---------- */
+export var SH=214, PLANK=15, FLOOR=26, PLATE=34, SIDE=12, TOP=18, FILL=.85;
+export var STORE='virtual-library-v3', OLD_STORE='virtual-library-v2', DATA='virtual-library-csv', ADDED='virtual-library-added';
+/* Height limits for a spine: the tallest still clears the shelf above (214 less 8 of headroom). */
+export var MIN_H=140, MAX_H=206, TICK_H=6;
+/* where the folded-or-open choice for the unshelved panel is kept */
+export var CART_PREF='virtual-library-cart-closed';
