@@ -4,6 +4,13 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Single self-contained page: open `index.html` in a browser.
 
+## v0.0.14
+
+- **Back up** downloads your books, hand-added books and layout as one JSON file
+- **Restore** loads that file, on this or another browser; replacing an existing library takes a second click
+- A ☰ menu holds arranging, adding a bookcase, importing, backup and restore, leaving a shorter top bar
+- The instructions moved from the bottom of the page into a **How to use** pop-up in the menu
+
 ## v0.0.13
 
 - More design options: 8 spine motifs, 7 cover motifs, 3 cover typesettings and 1 spine typesetting
@@ -79,7 +86,7 @@ Single self-contained page: open `index.html` in a browser.
 
 ## Using it
 
-Open `index.html` and choose **Import CSV** or **Add book**. Required columns: `Title`, `Spine Title`, `Author`,
+Open `index.html` and choose **Add book**, or **Import CSV** from the ☰ menu. Required columns: `Title`, `Spine Title`, `Author`,
 `Publication Year`, `Page Count`, `Date Read`, `Star Rating`. `Book Id` is optional but recommended.
 
 - `Spine Title` goes on spines and covers; `Title` shows in the book details.
@@ -87,6 +94,6 @@ Open `index.html` and choose **Import CSV** or **Add book**. Required columns: `
 - Click a name plate to style, resize, lock, move or remove that bookcase.
 - The first import shelves everything by author. Later imports keep your arrangement and put new books in the unshelved section.
 - **Add book** needs a title and author; the other fields are optional. If a later CSV has the same title and author, the CSV's version replaces the hand-added one.
-- The books and layout are stored only in this browser. Don't commit your CSV.
+- The books and layout are stored only in this browser. Don't commit your CSV or backup files.
 
-Not yet: layout backup, editing book data, cross-device persistence.
+Not yet: editing book data, automatic sync between devices.

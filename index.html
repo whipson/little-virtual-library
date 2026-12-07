@@ -114,7 +114,7 @@ button:disabled:hover{background:#35271f}
 .gap{flex:none;border:1.5px dashed var(--lamp);border-bottom:0;border-radius:2px 2px 0 0;background:rgba(255,207,122,.1)}
 .book.ghost{position:fixed;z-index:60;pointer-events:none;transform:rotate(-2deg);box-shadow:0 16px 28px rgba(0,0,0,.55);transition:none;cursor:grabbing}
 
-.hint{flex:none;padding:7px 16px;font-size:12px;color:var(--muted);background:var(--panel);border-top:1px solid rgba(255,255,255,.08)}
+.hint{flex:none;min-height:30px;padding:6px 16px;font-size:12px;color:var(--muted);background:var(--panel);border-top:1px solid rgba(255,255,255,.08)}
 
 #detail,#editor,#adder{position:fixed;right:16px;bottom:44px;width:min(350px,calc(100vw - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 22px 56px rgba(0,0,0,.6);padding:16px;z-index:40;animation:rise .22s ease}
 #detail[hidden],#editor[hidden],#adder[hidden]{display:none}
@@ -208,6 +208,19 @@ button:disabled:hover{background:#35271f}
 .cart.target .cart-bar{color:var(--lamp)}
 .empty{position:absolute;inset:0;margin:auto;width:min(420px,calc(100% - 32px));height:max-content;z-index:5;background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:20px;text-align:center}
 .bays{flex-wrap:wrap}
+.menu-wrap{position:relative;z-index:70}
+#help{width:min(420px,calc(100vw - 32px));max-height:calc(100% - 32px);overflow:auto;padding:18px 20px;color:var(--ink);background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;font-size:13px;line-height:1.5}
+#help::backdrop{background:rgba(15,8,4,.6)}
+#help h2{font:400 24px/1.05 var(--display);margin:0 0 6px}
+#help h3{font:600 12px var(--ui);color:var(--muted);margin:12px 0 4px}
+#help ul{margin:0;padding-left:18px}
+#help .x{position:absolute;top:8px;right:8px;padding:3px 8px}
+#menubtn{font-size:16px;line-height:1;padding:6px 11px}
+#menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;gap:6px;width:230px;padding:10px;background:var(--panel);border:1px solid rgba(255,226,186,.14);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#menu[hidden]{display:none}
+#menu button{text-align:left}
+#menu .lbl{margin-top:4px}
+#menu .lbl:first-child{margin-top:0}
 dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:14px 0;font-size:13px}
 dt{color:var(--muted)}
 dd{margin:0}
@@ -227,18 +240,8 @@ dd{margin:0}
 <header class="bar">
   <div class="brand">Virtual Library<small id="count"></small></div>
   <div class="group">
-    <select id="arrange" aria-label="Arrange all shelves">
-      <option value="">Arrange shelves by…</option>
-      <option value="author">Author</option>
-      <option value="title">Title</option>
-      <option value="read">Date read</option>
-      <option value="rating">Rating</option>
-      <option value="length">Length</option>
-    </select>
-    <button id="addcase">Add bookcase</button>
-    <button id="undo" disabled>Undo</button>
     <button id="addbook">Add book</button>
-    <button id="import">Import CSV</button><input type="file" id="file" accept=".csv,text/csv" hidden>
+    <button id="undo" disabled>Undo</button>
   </div>
   <div class="group bays" id="bays">
     <span class="lbl">Walk</span>
@@ -250,17 +253,63 @@ dd{margin:0}
     <span class="lbl">Zoom</span>
     <button id="zout" aria-label="Zoom out">&minus;</button><button id="zin" aria-label="Zoom in">+</button>
   </div>
+  <div class="menu-wrap">
+    <button id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="menu" title="Menu">&#9776;</button>
+    <div id="menu" role="group" aria-label="Library menu" hidden>
+      <span class="lbl">Shelves</span>
+      <select id="arrange" aria-label="Arrange all shelves">
+        <option value="">Arrange shelves by…</option>
+        <option value="author">Author</option>
+        <option value="title">Title</option>
+        <option value="read">Date read</option>
+        <option value="rating">Rating</option>
+        <option value="length">Length</option>
+      </select>
+      <button id="addcase">Add bookcase</button>
+      <span class="lbl">Library</span>
+      <button id="import">Import CSV</button>
+      <button id="backup" disabled title="Download your books and layout as one file">Back up</button>
+      <button id="restore" title="Load a backup file, replacing the library in this browser">Restore</button>
+      <span class="lbl">Help</span>
+      <button id="helpbtn">How to use</button>
+    </div>
+  </div>
+  <input type="file" id="file" accept=".csv,text/csv" hidden>
+  <input type="file" id="backupfile" accept=".json,application/json" hidden>
 </header>
 
 <main class="room">
   <div class="frieze" id="frieze" aria-hidden="true"></div>
-  <div class="empty" id="empty">Your shelves are empty. Use <b>Import CSV</b> or <b>Add book</b> to fill them.</div>
+  <div class="empty" id="empty">Your shelves are empty. Use <b>Add book</b>, or <b>Import CSV</b> in the &#9776; menu, to fill them.</div>
   <div class="scroller" id="scroller">
     <div class="inner"><div class="wall" id="wall"></div><div class="floor"></div></div>
   </div>
 </main>
 <div class="cart" id="cart" hidden><button class="cart-bar" id="cartbar" aria-expanded="true" aria-controls="cartbooks"><i aria-hidden="true"></i><span id="cartlbl"></span></button><div class="books" id="cartbooks"></div></div>
-<div class="hint">Drag a book to reshelve it (press and hold on touch), or drop it away from the shelves to unshelve it. Click a book to pull it out, or a name plate to style its bookcase. Click a shelf’s front edge to add a placard. Shift+click selects a range, Ctrl/⌘+click picks single books. Arrow keys walk the room. Layout is saved in this browser. <span id="msg" role="status"></span></div>
+<div class="hint"><span id="msg" role="status"></span></div>
+
+<dialog id="help" aria-labelledby="helph">
+  <button type="button" class="x" id="helpclose" aria-label="Close instructions">✕</button>
+  <h2 id="helph">How to use</h2>
+  <h3>Books</h3>
+  <ul>
+    <li>Click a book to pull it out.</li>
+    <li>Drag a book to reshelve it (press and hold on touch).</li>
+    <li>Drop it away from the shelves to unshelve it.</li>
+    <li>Shift+click selects a range; Ctrl/⌘+click picks single books.</li>
+  </ul>
+  <h3>Shelves</h3>
+  <ul>
+    <li>Click a name plate to style its bookcase.</li>
+    <li>Click a shelf’s front edge to add a placard.</li>
+    <li>Arrow keys walk the room.</li>
+  </ul>
+  <h3>Keeping your library</h3>
+  <ul>
+    <li>Everything is saved in this browser only.</li>
+    <li>Use Back up in the &#9776; menu to keep a copy, and Restore to load it.</li>
+  </ul>
+</dialog>
 
 <aside id="detail" role="dialog" aria-label="Book details" hidden></aside>
 <aside id="editor" role="dialog" aria-label="Bookcase settings" hidden></aside>
@@ -1150,6 +1199,7 @@ function render(){
   $('empty').hidden=!!BOOKS.length;
   buildBayButtons();
   $('addcase').disabled=!BOOKS.length;
+  $('backup').disabled=!BOOKS.length;
   fitText();
   fitDetail();
   if(pulled){var el=bookEl(pulled);if(el)el.classList.add('pulled');}
@@ -1207,7 +1257,9 @@ function setZoom(ns){
 }
 $('zin').onclick=function(){setZoom(S+.1);};$('zout').onclick=function(){setZoom(S-.1);};
 document.addEventListener('keydown',function(e){
+  if(help.open)return;
   var tn=e.target&&e.target.tagName;
+  if(e.key==='Escape'&&!menu.hidden){setMenu(false);menuBtn.focus();return;}
   if(e.key==='Escape'){if(drag&&drag.started){endDrag(false);return;}if(plDrag&&plDrag.started){endPlacardDrag(false);return;}closeDetail();closeEditor();clearSelection();return;}
   if(tn==='SELECT'||tn==='INPUT')return;
   if(tn==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
@@ -1218,7 +1270,7 @@ document.addEventListener('keydown',function(e){
 
 /* ---------- arranging, undo ---------- */
 $('arrange').onchange=function(){
-  var m=this.value;this.value='';if(!m||!BOOKS.length)return;
+  var m=this.value;this.value='';if(m)setMenu(false);if(!m||!BOOKS.length)return;
   snapshot();arrange(BOOKS.slice().sort(SORTS[m]));save();render();if(pulled)fillDetail();if(editing!==null)fillEditor();
   var n=state.cases.filter(function(c){return c.locked;}).length;
   say(n?'Arranged. '+n+' locked '+(n===1?'bookcase':'bookcases')+' left as '+(n===1?'it was.':'they were.'):'Arranged.');
@@ -1469,7 +1521,7 @@ window.addEventListener('pointerup',function(e){
 window.addEventListener('pointercancel',function(){endPlacardDrag(false);});
 
 /* ---------- adding books by hand ---------- */
-var adder=$('adder'),csvRows=[];
+var adder=$('adder'),csvRows=[],csvText=null;
 function closeAdder(){adder.hidden=true;}
 $('a-rating').innerHTML='<option value="">Not rated</option>'+[5,4.5,4,3.5,3,2.5,2,1.5,1,.5].map(function(n){
   return '<option value="'+n+'">'+n+(n===1?' star':' stars')+'</option>';
@@ -1527,7 +1579,7 @@ function importText(text){
   try{rows=readRecords(text);list=buildBooks(rows);}catch(e){say('Import failed. '+e.message);return;}
   var prev=BOOKS.length?layoutData():loadSaved();
   var firstCSV=!csvRows.length;
-  csvRows=rows;
+  csvRows=rows;csvText=text;
   closeDetail();closeEditor();plEdit=null;selected={};anchor=null;setBooks(list);restore(prev);
   /* a first CSV still shelves everything if only unshelved, hand-added books came before it */
   if(firstCSV&&added.length&&!wallOrder().length)arrange(BOOKS.slice().sort(byAuthor));
@@ -1540,6 +1592,116 @@ $('import').onclick=function(){$('file').click();};
 $('file').onchange=function(){
   var f=this.files[0];this.value='';if(!f)return;
   var fr=new FileReader();fr.onload=function(){importText(fr.result);};fr.readAsText(f);
+};
+
+/* ---------- menu ---------- */
+var menu=$('menu'),menuBtn=$('menubtn');
+function setMenu(open){
+  menu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open));
+  /* when the bar wraps, the button can sit near the left edge: slide the menu back on screen */
+  if(open){menu.style.right='0';var over=8-menu.getBoundingClientRect().left;if(over>0)menu.style.right=-over+'px';}
+  /* closing the menu drops a restore that was waiting to be confirmed */
+  if(!open&&pending){disarmRestore();say('Restore cancelled.');}
+}
+menuBtn.onclick=function(){setMenu(menu.hidden);};
+/* Choosing an action closes the menu. Restore stays open for its second click. */
+menu.addEventListener('click',function(e){var t=e.target.closest('button');if(t&&t.id!=='restore')setMenu(false);});
+document.addEventListener('pointerdown',function(e){if(!menu.hidden&&!e.target.closest('.menu-wrap'))setMenu(false);});
+
+/* ---------- instructions ---------- */
+var help=$('help');
+/* focus the menu button first, so closing the pop-up returns there */
+$('helpbtn').onclick=function(){menuBtn.focus();help.showModal();};
+$('helpclose').onclick=function(){help.close();};
+/* a click on the dimmed surround closes it */
+help.addEventListener('click',function(e){
+  var r=help.getBoundingClientRect();
+  if(e.target===help&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))help.close();
+});
+
+/* ---------- backup and restore ---------- */
+/* One file holding everything this browser keeps: the CSV, hand-added books and the layout. */
+function backupData(){
+  return {app:'virtual-library',format:1,saved:new Date().toISOString(),csv:csvText,added:added,layout:layoutData(),cartClosed:cartClosed};
+}
+function day(d){function pad(n){return (n<10?'0':'')+n;}return isNaN(d)?'':d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+$('backup').onclick=function(){
+  if(!BOOKS.length)return;
+  var a=document.createElement('a');
+  var url=URL.createObjectURL(new Blob([JSON.stringify(backupData())],{type:'application/json'}));
+  a.href=url;a.download='virtual-library-backup-'+day(new Date())+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  say('Backup of '+BOOKS.length+' books sent to your downloads.');
+};
+/* Check the whole file before anything is replaced. Throws with a readable reason. */
+function readBackup(text){
+  var d;try{d=JSON.parse(text);}catch(e){throw new Error('That is not a backup file.');}
+  if(!d||d.app!=='virtual-library')throw new Error('That is not a backup file.');
+  if(d.format!==1)throw new Error('This backup is from a newer version of the app.');
+  function bad(){throw new Error('The backup is damaged.');}
+  var rows=[];
+  if(d.csv!==null){if(typeof d.csv!=='string')bad();rows=readRecords(d.csv);}
+  if(!Array.isArray(d.added))bad();
+  var mine=d.added.map(function(o){
+    if(!o||typeof o.Title!=='string'||typeof o.Author!=='string'||!o.Title||!o.Author)bad();
+    var c={};['Title','Author','Page Count','Date Read','Star Rating'].forEach(function(k){c[k]=o[k]==null?'':String(o[k]);});
+    return c;
+  });
+  if(!rows.length&&!mine.length)bad();
+  var l=d.layout;
+  function list(a){return Array.isArray(a)&&a.every(function(x){return typeof x==='string';});}
+  if(!l||!Array.isArray(l.cases)||!list(l.cart))bad();
+  l.cases.forEach(function(c){
+    if(!c||!Array.isArray(c.shelves)||ROWS.indexOf(c.shelves.length)<0||!c.shelves.every(list))bad();
+    if(Object.keys(WIDTHS).every(function(k){return WIDTHS[k]!==c.width;}))bad();
+    if(c.placards!=null&&!Array.isArray(c.placards))bad();
+  });
+  return {csv:d.csv,rows:rows,added:mine,layout:l,cartClosed:!!d.cartClosed,saved:day(new Date(d.saved||NaN))};
+}
+/* Write every key or none, so a full browser store cannot leave half a library. */
+function storeAll(pairs){
+  var old={};
+  function put(k,v){if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}
+  try{
+    Object.keys(pairs).forEach(function(k){old[k]=localStorage.getItem(k);});
+    Object.keys(pairs).forEach(function(k){put(k,pairs[k]);});
+    return true;
+  }catch(e){
+    Object.keys(old).forEach(function(k){try{put(k,null);}catch(err){}});
+    Object.keys(old).forEach(function(k){try{put(k,old[k]);}catch(err){}});
+    return false;
+  }
+}
+function applyBackup(b){
+  var pairs={};
+  pairs[DATA]=b.csv;pairs[ADDED]=JSON.stringify(b.added);pairs[STORE]=JSON.stringify(b.layout);
+  pairs[OLD_STORE]=null;pairs[CART_PREF]=b.cartClosed?'1':'0';
+  if(!storeAll(pairs)){say('Restore failed: this browser could not save the library. Nothing was changed.');return;}
+  closeDetail();closeEditor();closeAdder();plEdit=null;selected={};anchor=null;
+  csvText=b.csv;csvRows=b.rows;added=b.added;cartClosed=b.cartClosed;
+  setBooks(buildBooks(csvRows));restore(b.layout);save();
+  rendered=false;autoZoom();render();
+  say('Restored '+BOOKS.length+' books'+(b.saved?' from the backup of '+b.saved:'')+'.');
+}
+/* Replacing a library cannot be undone, so it takes a second click. */
+var pending=null,pendingT=0;
+function disarmRestore(){pending=null;clearTimeout(pendingT);$('restore').textContent='Restore';}
+function restoreText(text){
+  var b;disarmRestore();
+  try{b=readBackup(text);}catch(e){say('Restore failed. '+e.message);return;}
+  if(!BOOKS.length&&!added.length&&!csvText&&!loadSaved()){applyBackup(b);return;}
+  pending=b;setMenu(true);$('restore').textContent='Replace library?';
+  say('Click \u201cReplace library?\u201d to swap the library in this browser for the backup'+(b.saved?' of '+b.saved:'')+'. This cannot be undone.');
+  pendingT=setTimeout(function(){disarmRestore();say('Restore cancelled.');},8000);
+}
+$('restore').onclick=function(){
+  if(pending){var b=pending;disarmRestore();setMenu(false);applyBackup(b);return;}
+  setMenu(false);$('backupfile').click();
+};
+$('backupfile').onchange=function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  var fr=new FileReader();fr.onload=function(){restoreText(fr.result);};fr.readAsText(f);
 };
 
 /* ---------- multi-select ---------- */
@@ -1885,6 +2047,7 @@ var resizeT=0;
 window.addEventListener('resize',function(){clearTimeout(resizeT);resizeT=setTimeout(function(){render();},150);});
 function start(data){
   var text=null;try{text=localStorage.getItem(DATA);}catch(e){}
+  csvText=text;
   if(text){try{csvRows=readRecords(text);}catch(e){say('Could not reload your books. Import the CSV again.');}}
   if(csvRows.length||added.length){
     setBooks(buildBooks(csvRows));
