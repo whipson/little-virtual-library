@@ -92,7 +92,7 @@ function startDrag(){
 function moveGhost(){var d=app.drag;d.ghost.style.translate=(d.x-d.offX)+'px '+(d.y-d.offY)+'px';}
 function tick(){
   if(!app.drag||!app.drag.started)return;
-  var sr=scroller.getBoundingClientRect(),edge=70,v=0;
+  var sr=scroller.getBoundingClientRect(),edge=Math.min(70,sr.width*.08),v=0;
   if(app.drag.x<sr.left+edge)v=-Math.ceil((sr.left+edge-app.drag.x)/6);
   else if(app.drag.x>sr.right-edge)v=Math.ceil((app.drag.x-(sr.right-edge))/6);
   var cb=$('cartbooks');

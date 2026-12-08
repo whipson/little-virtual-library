@@ -2,7 +2,7 @@ header.bar
   div.brand
     "Virtual Library"
     small id="count"
-  div.group
+  div.actions.group
     button id="addbook"
       "Add book"
     button id="undo" disabled
@@ -15,7 +15,7 @@ header.bar
     span.bays.group id="baybtns"
     button id="next" aria-label="Walk right"
       "›"
-  div.group
+  div.group.zoom
     span.lbl
       "Zoom"
     button id="zout" aria-label="Zoom out"

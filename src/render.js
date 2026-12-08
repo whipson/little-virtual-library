@@ -1,6 +1,6 @@
 import {flushSync} from 'svelte';
 
-import {FLOOR, PLANK, PLATE, SH, TOP} from './constants.js';
+import {FLOOR, PLANK, PLATE, SH, SIDE, SIDEWAYS, TOP, UPRIGHT} from './constants.js';
 import {scroller} from './dom.js';
 import {fitNow} from './fit.js';
 import {takesOrnament} from './materials.js';
@@ -44,7 +44,17 @@ export function render(){
   if(!app.rendered&&state.cases.length){app.rendered=true;scroller.scrollTop=scroller.scrollHeight;}
 }
 export function bookEl(id){return Array.prototype.filter.call(document.querySelectorAll('.book:not(.ghost)'),function(e){return e.dataset.id===id;})[0]||null;}
+/* On a phone held upright, the scale at which the widest bookcase fits across the screen; otherwise null. */
+export function fitWidth(){
+  if(!window.matchMedia(UPRIGHT).matches)return null;
+  var widest=state.cases.reduce(function(a,c){return Math.max(a,c.width);},0)||600;
+  return Math.min(1.1,Math.floor((document.documentElement.clientWidth-12)/(widest+2*SIDE)*100)/100);
+}
 export function autoZoom(){
+  var fit=fitWidth();
+  if(fit){app.S=fit;return;}
+  /* a phone on its side is too short for a whole bookcase: keep books readable and let the wall scroll */
+  if(window.matchMedia(SIDEWAYS).matches){app.S=.5;return;}
   var avail=window.innerHeight-document.querySelector('.bar').offsetHeight-92-7-document.querySelector('.hint').offsetHeight-6;
   var rows=state.cases.reduce(function(a,c){return Math.max(a,c.shelves.length);},3);
   var extra=state.cases.reduce(function(a,c){

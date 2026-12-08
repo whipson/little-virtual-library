@@ -1,5 +1,5 @@
 import {frieze, scroller, wall} from './dom.js';
-import {render} from './render.js';
+import {fitWidth, render} from './render.js';
 import {app} from './store.svelte.js';
 
 /* ---------- walking ---------- */
@@ -17,7 +17,9 @@ export function goBay(i){
 }
 export function walk(dir){scroller.scrollBy({left:dir*Math.max(200,scroller.clientWidth*.7),behavior:'smooth'});}
 function setZoom(ns){
-  ns=Math.max(.6,Math.min(1.4,Math.round(ns*20)/20));if(ns===app.S)return;
+  /* a phone can zoom back out as far as one whole bookcase */
+  var least=Math.min(.6,fitWidth()||.6);
+  ns=Math.max(least,Math.min(1.4,Math.round(ns*20)/20));if(ns===app.S)return;
   var frac=(scroller.scrollLeft+scroller.clientWidth/2)/wall.offsetWidth;app.S=ns;render();
   scroller.scrollLeft=frac*wall.offsetWidth-scroller.clientWidth/2;updateBays();
 }

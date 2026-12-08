@@ -58,7 +58,7 @@
 
 <header class="bar">
   <div class="brand">Virtual Library<small id="count">{app.books.length?app.books.length+' books':''}</small></div>
-  <div class="group">
+  <div class="group actions">
     <button id="addbook" bind:this={addButton} onclick={()=>screen.adder.open()}>Add book</button>
     <button id="undo" disabled={!app.undoStack.length} onclick={undoLast}>Undo</button>
   </div>
@@ -72,7 +72,7 @@
     </span>
     <button id="next" aria-label="Walk right" onclick={()=>walk(1)}>&#8250;</button>
   </div>
-  <div class="group">
+  <div class="group zoom">
     <span class="lbl">Zoom</span>
     <button id="zout" aria-label="Zoom out" onclick={()=>zoomBy(-.1)}>&minus;</button><button id="zin" aria-label="Zoom in" onclick={()=>zoomBy(.1)}>+</button>
   </div>

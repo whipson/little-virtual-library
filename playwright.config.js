@@ -9,6 +9,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:4173',
     viewport: {width: 1400, height: 900},
+    /* a service worker would fetch around the blocked fonts; offline.spec.js turns it back on */
+    serviceWorkers: 'block',
     locale: 'en-CA',
     timezoneId: 'America/Halifax',
     /* CHROMIUM_PATH points at an already installed browser, if there is one */

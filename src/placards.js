@@ -64,9 +64,9 @@ function showPlacardAim(){
 }
 function placardTick(){
   if(!app.plDrag||!app.plDrag.started)return;
-  var sr=scroller.getBoundingClientRect(),d=app.plDrag;
-  if(d.x<sr.left+70)scroller.scrollLeft-=Math.ceil((sr.left+70-d.x)/6);
-  else if(d.x>sr.right-70)scroller.scrollLeft+=Math.ceil((d.x-(sr.right-70))/6);
+  var sr=scroller.getBoundingClientRect(),d=app.plDrag,edge=Math.min(70,sr.width*.08);
+  if(d.x<sr.left+edge)scroller.scrollLeft-=Math.ceil((sr.left+edge-d.x)/6);
+  else if(d.x>sr.right-edge)scroller.scrollLeft+=Math.ceil((d.x-(sr.right-edge))/6);
   if(d.y>sr.top&&d.y<sr.top+40)scroller.scrollTop-=8;
   else if(d.y<sr.bottom&&d.y>sr.bottom-40)scroller.scrollTop+=8;
   d.ghost.style.left=(d.x-d.offX)+'px';d.ghost.style.top=(d.y-d.offY)+'px';

@@ -217,9 +217,61 @@ dd{margin:0}
 .acts{display:flex;flex-wrap:wrap;gap:6px}
 .status{margin:10px 0 0;min-height:1.3em;font-size:12px;color:var(--lamp)}
 
+.touch-only{display:none}
+/* touch screens: no hover lift left behind by a tap, no long-press callout, no zoom-on-focus */
+@media (pointer:coarse){
+  .touch-only{display:list-item}
+  .mouse-only{display:none}
+  .book,.slot .placard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  input[type=text],input[type=number],input[type=date],input:not([type]),select,#editor input[type=text],#adder input{font-size:16px}
+  .slot .add::after{content:"";position:absolute;left:-8px;right:-8px;top:0;bottom:-12px}
+  .slot .add{position:relative}
+  .slot input{align-self:flex-start;min-height:28px;font-size:16px}
+}
+@media (hover:none){
+  .book:not(.pulled):not(.selected):hover{transform:none}
+}
+/* phones, upright or on their side (constants.js has the same two queries) */
+@media (max-width:640px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  body{overscroll-behavior:none}
+  .bar{display:grid;align-items:center;gap:6px 8px;padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left))}
+  .brand{font-size:22px;margin:0;overflow:hidden}
+  .brand small,.group .lbl,#prev,#next{display:none}
+  .group{flex-wrap:nowrap}
+  .bar button{min-height:36px;white-space:nowrap}
+  #bays,#baybtns{min-width:0}
+  #baybtns{overflow-x:auto;padding:2px}
+  #baybtns button{flex:none;min-width:36px}
+  #menu{max-height:calc(100dvh - 70px);overflow:auto}
+  #menu button{flex:none}
+  .hint{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .cart{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .cart-bar{min-height:32px}
+  .wall{gap:12px;padding-left:6px;padding-right:6px}
+  #detail .x,#editor .x,#adder .x{position:sticky;float:right;top:0;margin:-8px -8px 0 8px;min-width:36px;min-height:36px;z-index:2}
+}
 @media (max-width:640px){
-  .brand{font-size:24px}
-  #detail,#editor,#adder{right:8px;left:8px;width:auto;bottom:36px}
+  .bar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand actions menu" "bays bays zoom"}
+  .brand{grid-area:brand}
+  .actions{grid-area:actions}
+  .menu-wrap{grid-area:menu}
+  #bays{grid-area:bays}
+  .zoom{grid-area:zoom}
+  .frieze{height:44px;background-size:172px 44px;border-bottom-width:5px}
+  /* one bookcase to a screen: a swipe settles on the next one (not while something is being dragged) */
+  .scroller{scroll-snap-type:x proximity}
+  .case{scroll-snap-align:center}
+  body:has(.ghost) .scroller{scroll-snap-type:none}
+  /* the panels are sheets rising from the bottom, leaving the top of the room in view */
+  #detail,#editor,#adder{left:0;right:0;bottom:0;width:auto;max-height:65%;border-radius:16px 16px 0 0;border-width:1px 0 0;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .bar{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:none}
+  .brand,.frieze{display:none}
+  /* the message line floats, so it takes no height from the shelves */
+  .hint{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
+  .hint:has(#msg:empty){display:none}
+  #detail,#editor,#adder{left:auto;right:0;top:0;bottom:0;width:min(350px,55vw);max-height:none;z-index:75;border-radius:16px 0 0 16px;overscroll-behavior:contain;padding-right:max(16px,env(safe-area-inset-right))}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}

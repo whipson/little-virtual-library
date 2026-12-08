@@ -17,20 +17,26 @@
   <h2 id="helph">How to use</h2>
   <h3>Books</h3>
   <ul>
-    <li>Click a book to pull it out.</li>
-    <li>Drag a book to reshelve it (press and hold on touch).</li>
+    <li class="mouse-only">Click a book to pull it out.</li>
+    <li class="touch-only">Tap a book to pull it out; pinch to look closer.</li>
+    <li class="mouse-only">Drag a book to reshelve it.</li>
+    <li class="touch-only">Press and hold a book, then drag to reshelve it.</li>
     <li>Drop it away from the shelves to unshelve it.</li>
-    <li>Shift+click selects a range; Ctrl/⌘+click picks single books.</li>
+    <li class="mouse-only">Shift+click selects a range; Ctrl/⌘+click picks single books.</li>
   </ul>
   <h3>Shelves</h3>
   <ul>
-    <li>Click a name plate to style its bookcase.</li>
-    <li>Click a shelf’s front edge to add a placard.</li>
-    <li>Arrow keys walk the room.</li>
+    <li class="mouse-only">Click a name plate to style its bookcase.</li>
+    <li class="touch-only">Tap a name plate to style its bookcase.</li>
+    <li class="mouse-only">Click a shelf’s front edge to add a placard.</li>
+    <li class="touch-only">Tap a shelf’s front edge to add a placard.</li>
+    <li class="mouse-only">Arrow keys walk the room.</li>
+    <li class="touch-only">Swipe to walk the room.</li>
   </ul>
   <h3>Keeping your library</h3>
   <ul>
     <li>Everything is saved in this browser only.</li>
     <li>Use Back up in the &#9776; menu to keep a copy, and Restore to load it.</li>
+    <li class="touch-only">On iPhone, choose Share, then Add to Home Screen. The home screen app keeps its own library, so use Restore inside it.</li>
   </ul>
 </dialog>

@@ -6,10 +6,12 @@ import BookcasePanel from './BookcasePanel.svelte';
 import {setupBookcases} from './bookcases.js';
 import BookPanel from './BookPanel.svelte';
 import Cart from './Cart.svelte';
+import {SIDEWAYS, UPRIGHT} from './constants.js';
 import {frieze, wall} from './dom.js';
 import {setupDrag} from './drag.js';
 import Help from './Help.svelte';
 import {setupKeys} from './keys.js';
+import {setupOffline} from './offline.js';
 import {setupPlacards} from './placards.js';
 import {autoZoom, render} from './render.js';
 import {screen} from './screen.js';
@@ -41,10 +43,15 @@ setupPlacards();
 setupSelection();
 setupDrag();
 setupKeys();
+setupOffline();
 
 /* ---------- boot ---------- */
-var resizeT=0;
-window.addEventListener('resize',function(){clearTimeout(resizeT);resizeT=setTimeout(function(){render();},150);});
+var resizeT=0, width=window.innerWidth;
+window.addEventListener('resize',function(){clearTimeout(resizeT);resizeT=setTimeout(function(){
+  /* turning a phone changes the width, so fit again; its toolbars sliding away change only the height */
+  if(window.innerWidth!==width&&(window.matchMedia(UPRIGHT).matches||window.matchMedia(SIDEWAYS).matches))autoZoom();
+  width=window.innerWidth;render();
+},150);});
 /* web fonts change how wide text is: draw and measure the spines again */
 function redraw(){app.fonts++;render();}
 function start(){

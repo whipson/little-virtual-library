@@ -4,6 +4,15 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Use it at <https://whipson.github.io/little-virtual-library/>.
 
+## v0.0.17
+
+- A phone layout: compact top bar, one bookcase across the screen held upright, panels as sheets
+- Held sideways, the shelves take most of the screen and panels open at the side
+- Touch fixes: no leftover hover lift or long-press callout, narrower scroll edges while dragging, touch wording in How to use
+- Add to Home Screen, with its own icon; once opened online, the app also opens without a connection
+- On iPhone the home screen app keeps its own library: **Back up** elsewhere, then **Restore** inside it
+- Not yet on touch screens: selecting several books
+
 ## v0.0.16
 
 - No visible changes: the interface is now built from Svelte 5 components that draw from one central store
@@ -124,7 +133,7 @@ npm test
 
 `tests/snapshots/` records how v0.0.15 draws the wall, spines, covers and panels, and what it saves. A difference
 there is a change in the app. Only after a change you meant, run `npx playwright test --update-snapshots` and read the diff.
-Web fonts are blocked and font sizes are left out of the snapshots. Touch dragging is tested only in Chromium, not on a real phone.
+Web fonts are blocked and font sizes are left out of the snapshots. Phone layout, touch and offline use are tested only in Chromium, not on a real phone.
 
 | In `src/` | Holds |
 | --- | --- |
@@ -134,6 +143,7 @@ Web fonts are blocked and font sizes are left out of the snapshots. Touch draggi
 | `screen.js` | the mounted components, for code outside them |
 | `store.svelte.js` | every shared value that changes |
 | `keys.js` | what the keyboard does across the page |
+| `offline.js`, `sw.js` | keeping the app on the device for use without a connection |
 | `actions.js` | the only way the saved library is changed; each action saves |
 | `constants.js`, `dom.js`, `util.js`, `status.js` | shared values and helpers |
 | `books.js`, `layout.js`, `sorting.js` | CSV reading, shelf layout and saving |
