@@ -37,6 +37,9 @@ class App {
   unshelving=$state(0);
   cartHold=$state(0);
   plAim=$state.raw(null);
+  /* who is signed in ({email} or null), and whether the sign-in code is idle, loading, ready or failed */
+  user=$state.raw(null);
+  account=$state('idle');
   /* counts web fonts arriving, so that spines are measured again */
   fonts=$state(0);
   /* passing details of the current drawing and gestures: deliberately not reactive */

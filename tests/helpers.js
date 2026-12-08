@@ -7,6 +7,8 @@ export const test = base.extend({
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    /* no test talks to the real sign-in service */
+    await page.context().route(/(identitytoolkit|securetoken|www)\.googleapis\.com|apis\.google\.com|firebaseapp\.com/, r => r.abort());
     await use(page);
     expect(errors, 'errors thrown by the page').toEqual([]);
   }

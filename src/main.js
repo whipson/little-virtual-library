@@ -1,5 +1,6 @@
 import {mount} from 'svelte';
 
+import {setupAccount} from './account.js';
 import {loadLibrary} from './actions.js';
 import AddBook from './AddBook.svelte';
 import BookcasePanel from './BookcasePanel.svelte';
@@ -46,6 +47,7 @@ setupDrag();
 setupKeys();
 setupPinch();
 setupOffline();
+setupAccount();
 
 /* ---------- boot ---------- */
 var resizeT=0, width=window.innerWidth;

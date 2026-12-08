@@ -1,5 +1,6 @@
 <script>
   import {flushSync} from 'svelte';
+  import {prepareAccount, signIn, signOut} from './account.js';
   import {downloadBackup, disarmRestore, restoreFile, restorePending} from './backup.js';
   import {addBookcase} from './bookcases.js';
   import {importFile} from './importing.js';
@@ -16,6 +17,7 @@
 
   export function menuIsOpen(){return open;}
   export function openMenu(){
+    prepareAccount();
     open=true;flushSync();
     /* when the bar wraps, the button can sit near the left edge: slide the menu back on screen */
     menu.style.right='0';
@@ -95,6 +97,16 @@
       <button id="import" onclick={()=>csvInput.click()}>Import CSV</button>
       <button id="backup" disabled={!app.books.length} title="Download your books and layout as one file" onclick={downloadBackup}>Back up</button>
       <button id="restore" bind:this={restoreButton} title="Load a backup file, replacing the library in this browser" onclick={restore}>{app.pending?'Replace library?':'Restore'}</button>
+      <span class="lbl">Account</span>
+      {#if app.user}
+        <span class="who" id="who">Signed in as {app.user.email}</span>
+        <button id="signout" onclick={signOut}>Sign out</button>
+      {:else if app.account==='failed'}
+        <!-- a browser remembers a failed load, so only a fresh page can try again -->
+        <button id="signin" onclick={()=>location.reload()}>Sign-in did not load: reload</button>
+      {:else}
+        <button id="signin" disabled={app.account!=='ready'} onclick={signIn}>Sign in with Google</button>
+      {/if}
       <span class="lbl">Help</span>
       <!-- focus the menu button first, so closing the pop-up returns there -->
       <button id="helpbtn" onclick={()=>{menuButton.focus();screen.help.show();}}>How to use</button>

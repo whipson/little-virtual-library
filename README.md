@@ -4,6 +4,10 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Use it at <https://whipson.github.io/little-virtual-library/>.
 
+## v0.0.18
+
+- Sign in with Google from the ☰ menu. This is the first step towards sync: nothing leaves the browser's library yet
+
 ## v0.0.17
 
 - A phone layout: compact top bar, one bookcase across the screen held upright, panels as sheets
@@ -145,6 +149,7 @@ Web fonts are blocked and font sizes are left out of the snapshots. Phone layout
 | `store.svelte.js` | every shared value that changes |
 | `keys.js` | what the keyboard does across the page |
 | `pinch.js` | two-finger zoom of the shelves |
+| `account.js`, `firebase.js`, `firebase-config.js` | signing in |
 | `offline.js`, `sw.js` | keeping the app on the device for use without a connection |
 | `actions.js` | the only way the saved library is changed; each action saves |
 | `constants.js`, `dom.js`, `util.js`, `status.js` | shared values and helpers |

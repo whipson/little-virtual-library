@@ -52,6 +52,10 @@ header.bar
       button id="restore" title="Load a backup file, replacing the library in this browser"
         "Restore"
       span.lbl
+        "Account"
+      button id="signin" disabled
+        "Sign in with Google"
+      span.lbl
         "Help"
       button id="helpbtn"
         "How to use"

@@ -211,6 +211,7 @@ button:disabled:hover{background:#35271f}
 #menu button{text-align:left}
 #menu .lbl{margin-top:4px}
 #menu .lbl:first-child{margin-top:0}
+#menu .who{font-size:12px;opacity:.75;overflow-wrap:anywhere}
 dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:14px 0;font-size:13px}
 dt{color:var(--muted)}
 dd{margin:0}
