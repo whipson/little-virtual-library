@@ -4,6 +4,10 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Use it at <https://whipson.github.io/little-virtual-library/>.
 
+## v0.0.20
+
+- Removed the strip of arched windows above the shelves; the bookcases get that space
+
 ## v0.0.19
 
 - With books selected, **Style N books** changes format, height, font, palette, typesetting or motif for all of them at once

@@ -1,4 +1,4 @@
-import {frieze, scroller, wall} from './dom.js';
+import {scroller, wall} from './dom.js';
 import {fitWidth, render} from './render.js';
 import {app} from './store.svelte.js';
 
@@ -8,7 +8,6 @@ export function updateBays(){
   var sr=scroller.getBoundingClientRect(),mid=sr.left+sr.width/2,idx=0,best=1e9;
   Array.prototype.forEach.call(caseEls(),function(el,i){var r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<best){best=d;idx=i;}});
   app.bay=idx;
-  frieze.style.backgroundPositionX=(-scroller.scrollLeft*.45)+'px';
 }
 export function goBay(i){
   var el=caseEls()[i];if(!el)return;

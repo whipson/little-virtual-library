@@ -9,7 +9,7 @@ import BookPanel from './BookPanel.svelte';
 import Cart from './Cart.svelte';
 import Clash from './Clash.svelte';
 import {SIDEWAYS, UPRIGHT} from './constants.js';
-import {frieze, wall} from './dom.js';
+import {wall} from './dom.js';
 import {setupDrag} from './drag.js';
 import Help from './Help.svelte';
 import {setupKeys} from './keys.js';
@@ -67,12 +67,6 @@ function redraw(){app.fonts++;render();}
 function start(){
   var problem=loadLibrary();
   if(problem)say(problem);
-  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="360" height="92"><rect width="360" height="92" fill="#2b201b"/>'+
-    '<path d="M140 92V40a40 40 0 0 1 80 0V92Z" fill="#2e2a44" stroke="#8f7352" stroke-width="4"/>'+
-    '<path d="M180 0V92M140 62H220" stroke="#8f7352" stroke-width="2" fill="none"/>'+
-    '<circle cx="160" cy="46" r="7" fill="#f0d9ae"/><circle cx="162" cy="44" r="6" fill="#2e2a44"/>'+
-    '<circle cx="198" cy="30" r="1.4" fill="#f0d9ae"/><circle cx="206" cy="52" r="1.2" fill="#f0d9ae"/><circle cx="170" cy="76" r="1.2" fill="#f0d9ae"/><circle cx="200" cy="78" r="1.5" fill="#f0d9ae"/></svg>';
-  frieze.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
   autoZoom();render();
   if(document.fonts){document.fonts.ready.then(redraw);document.fonts.addEventListener('loadingdone',function(){if(!app.drag&&!app.plDrag)redraw();});}
 }

@@ -1,5 +1,5 @@
 /* Plan: evening library. Warm umber wall, soft lamplight, honeyed shelves, lamp-gold accent.
-   Layout: sticky bar, a frieze of arched windows that drifts slower than the wall, a bookcase wall that scrolls sideways, a floor. */
+   Layout: sticky bar, a bookcase wall that scrolls sideways, a floor. */
 :root{
   --wall:#2b201b; --wall-2:#43302a; --ash:#cfb68e; --ash-d:#8f7352; --ink:#f0e4d0; --muted:#b8a48c; --lamp:#f2bd72;
   --panel:#241b17; --S:1;
@@ -22,7 +22,6 @@ button:disabled:hover{background:#35271f}
 .bays button[aria-current="true"]{background:var(--lamp);color:#2a1d05;border-color:var(--lamp)}
 
 .room{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
-.frieze{height:92px;flex:none;background-color:var(--wall);background-repeat:repeat-x;background-size:360px 92px;border-bottom:7px solid var(--ash-d);box-shadow:0 10px 16px rgba(0,0,0,.4);position:relative;z-index:2}
 .scroller{flex:1;min-height:0;overflow-x:auto;overflow-y:auto;position:relative;scrollbar-color:var(--ash-d) var(--panel);-webkit-user-select:none;user-select:none}
 .wall{position:relative;display:flex;align-items:flex-end;gap:calc(34px*var(--S));width:max-content;min-width:100%;flex:1 0 auto;padding:calc(18px*var(--S)) calc(34px*var(--S)) 0;
   background-color:var(--wall-2);
@@ -268,8 +267,7 @@ dd{margin:0}
   .menu-wrap{grid-area:menu}
   #bays{grid-area:bays}
   .zoom{grid-area:zoom}
-  .frieze{height:44px;background-size:172px 44px;border-bottom-width:5px}
-  /* one bookcase to a screen: a swipe settles on the next one (not while something is being dragged) */
+    /* one bookcase to a screen: a swipe settles on the next one (not while something is being dragged) */
   .scroller{scroll-snap-type:x proximity}
   .case{scroll-snap-align:center}
   body:has(.ghost) .scroller,.scroller.zoomed{scroll-snap-type:none}
@@ -278,8 +276,7 @@ dd{margin:0}
 }
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
   .bar{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:none}
-  .brand,.frieze{display:none}
-  /* the message line floats, so it takes no height from the shelves */
+  .brand,  /* the message line floats, so it takes no height from the shelves */
   .hint{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
   .hint:has(#msg:empty):not(:has(button)){display:none}
   #stylebtn{pointer-events:auto}
