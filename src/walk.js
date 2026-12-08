@@ -1,11 +1,5 @@
-import {closeEditor} from './bookcases.js';
-import {closeDetail, openDetail} from './detail.js';
 import {frieze, scroller, wall} from './dom.js';
-import {endDrag} from './drag.js';
-import {endPlacardDrag} from './placards.js';
 import {render} from './render.js';
-import {screen} from './screen.js';
-import {clearSelection} from './selection.js';
 import {app} from './store.svelte.js';
 
 /* ---------- walking ---------- */
@@ -35,15 +29,4 @@ export function setupWalk(){
   scroller.addEventListener('wheel',function(e){
     if(Math.abs(e.deltaX)<Math.abs(e.deltaY)&&document.documentElement.scrollHeight<=window.innerHeight+2&&!e.ctrlKey){scroller.scrollLeft+=e.deltaY;e.preventDefault();}
   },{passive:false});
-  document.addEventListener('keydown',function(e){
-    if(screen.help.isOpen())return;
-    var tn=e.target&&e.target.tagName;
-    if(e.key==='Escape'&&screen.topbar.menuIsOpen()){screen.topbar.closeMenu();screen.topbar.focusMenuButton();return;}
-    if(e.key==='Escape'){if(app.drag&&app.drag.started){endDrag(false);return;}if(app.plDrag&&app.plDrag.started){endPlacardDrag(false);return;}closeDetail();closeEditor();clearSelection();return;}
-    if(tn==='SELECT'||tn==='INPUT')return;
-    if(tn==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
-    if(e.key==='ArrowLeft'){walk(-1);e.preventDefault();}
-    else if(e.key==='ArrowRight'){walk(1);e.preventDefault();}
-    else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('book')){openDetail(e.target.dataset.id);e.preventDefault();}
-  });
 }

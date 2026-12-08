@@ -31,6 +31,16 @@ function finishPlacard(keep,remove){
   flushSync();
 }
 function refocusSlot(c,r,slot){var el=slotNode(c,r,slot);if(el)el.querySelector('button').focus({preventScroll:true});}
+/* A key pressed in the placard being typed: Escape leaves it as it was, Enter keeps it. True if it was one of those. */
+export function placardKey(e){
+  var at=app.plEdit;
+  if(!at||!wall.contains(e.target)||!e.target.closest('.slot'))return false;
+  if(e.key==='Escape')finishPlacard(false);
+  else if(e.key==='Enter'&&e.target.tagName==='INPUT')finishPlacard(true);
+  else return false;
+  refocusSlot(at.c,at.r,at.slot);
+  return true;
+}
 /* "+" hints show while there is activity and fade after a short pause */
 var idleT=0, IDLE_MS=2000;
 function stirred(){
@@ -81,14 +91,6 @@ export function setupPlacards(){
     if(e.relatedTarget&&box.contains(e.relatedTarget))return;
     /* wait for the focus change to finish before swapping elements */
     var mine=app.plEdit;setTimeout(function(){if(app.plEdit===mine&&!box.contains(document.activeElement))finishPlacard(true);},0);
-  });
-  wall.addEventListener('keydown',function(e){
-    if(!app.plEdit||!e.target.closest('.slot'))return;
-    var at=app.plEdit;
-    if(e.key==='Escape'){finishPlacard(false);}
-    else if(e.key==='Enter'&&e.target.tagName==='INPUT'){finishPlacard(true);}
-    else return;
-    e.preventDefault();e.stopPropagation();refocusSlot(at.c,at.r,at.slot);
   });
   /* pressing ✕ must not blur the text box first */
   wall.addEventListener('pointerdown',function(e){if(e.target.classList.contains('del'))e.preventDefault();});

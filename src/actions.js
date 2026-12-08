@@ -4,22 +4,21 @@
 */
 import {buildBooks, readRecords, setBooks, titleKey} from './books.js';
 import {ADDED, CART_PREF, DATA, OLD_STORE, STORE} from './constants.js';
-import {arrange, hasRoom, isLayout, layoutData, loadSaved, locate, newCase, placardAt, restore, save, snapshot, takeOut, usedUnits} from './layout.js';
+import {arrange, hasRoom, layoutData, loadSaved, locate, newCase, placardAt, restore, save, snapshot, takeOut, usedUnits} from './layout.js';
 import {styleOf} from './materials.js';
 import {SORTS, byAuthor} from './sorting.js';
 import {app, state} from './store.svelte.js';
 
 /* ---------- loading ---------- */
 /* At start-up: the books kept in this browser, then their layout. Returns a message if something failed. */
-export function loadLibrary(data){
+export function loadLibrary(){
   var text=null,problem='';try{text=localStorage.getItem(DATA);}catch(e){}
   app.csvText=text;
   if(text){try{app.csvRows=readRecords(text);}catch(e){problem='Could not reload your books. Import the CSV again.';}}
   if(app.csvRows.length||app.added.length){
     setBooks(buildBooks(app.csvRows));
-    var saved=isLayout(data)?data:loadSaved();
     /* if the CSV failed to load, leave the saved layout alone */
-    if(!text||app.csvRows.length){restore(saved);save();}
+    if(!text||app.csvRows.length){restore(loadSaved());save();}
     else setBooks([]);
   }
   return problem;

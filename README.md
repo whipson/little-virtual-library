@@ -4,6 +4,12 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Use it at <https://whipson.github.io/little-virtual-library/>.
 
+## v0.0.16
+
+- No visible changes: the interface is now built from Svelte 5 components that draw from one central store
+- Browser tests cover how the app looks and behaves
+- Saved libraries and backup files carry over unchanged
+
 ## v0.0.15
 
 - No visible changes: the single page is split into modules under `src/`, built with Vite
@@ -99,7 +105,7 @@ The website does not see what was saved while opening the file from disk. In the
 
 Needs Node 20.19+ or 22.12+.
 
-Svelte 5 (without SvelteKit) is set up in the build; the move to components is under way in v0.0.16.
+Built with Vite and Svelte 5 (without SvelteKit), in plain JavaScript.
 
 ```sh
 npm install
@@ -127,6 +133,7 @@ Web fonts are blocked and font sizes are left out of the snapshots. Touch draggi
 | `TopBar.svelte`, `BookPanel.svelte`, `BookcasePanel.svelte`, `AddBook.svelte`, `Help.svelte`, `Status.svelte` | the controls and panels |
 | `screen.js` | the mounted components, for code outside them |
 | `store.svelte.js` | every shared value that changes |
+| `keys.js` | what the keyboard does across the page |
 | `actions.js` | the only way the saved library is changed; each action saves |
 | `constants.js`, `dom.js`, `util.js`, `status.js` | shared values and helpers |
 | `books.js`, `layout.js`, `sorting.js` | CSV reading, shelf layout and saving |

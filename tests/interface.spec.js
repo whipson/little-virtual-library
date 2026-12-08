@@ -1,5 +1,5 @@
 /* Menu, instructions, keyboard, zoom and walking. */
-import {test, expect, open, library, book, menu, stored} from './helpers.js';
+import {test, expect, open, library, book, menu, stored, shelf, slot, point} from './helpers.js';
 import {records, idOf} from './fixtures.js';
 
 test('menu opens, closes on Escape and on an outside click', async ({page}) => {
@@ -31,6 +31,54 @@ test('Enter pulls out a focused book, Escape puts it back', async ({page}) => {
   await expect(page.locator('#wall .book').first()).toHaveClass(/pulled/);
   await page.keyboard.press('Escape');
   await expect(page.locator('#detail')).toBeHidden();
+});
+
+test('space pulls out a book; Escape clears a selection, closes a panel and drops a held placard', async ({page}) => {
+  await library(page);
+  const first = page.locator('#wall .book').first();
+  await first.focus();
+  await page.keyboard.press(' ');
+  await expect(page.locator('#detail')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await first.click({modifiers: ['ControlOrMeta']});
+  await expect(page.locator('.book.selected')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.book.selected')).toHaveCount(0);
+  await page.locator('.plate').first().click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#editor')).toBeHidden();
+
+  await slot(page, 0, 0, 0).locator('.add').click({force: true});
+  await page.keyboard.type('Held');
+  await page.keyboard.press('Enter');
+  const from = await point(slot(page, 0, 0, 0).locator('.placard'));
+  const to = await point(shelf(page, 0, 1), .5);
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(to.x, to.y, {steps: 8});
+  await expect(page.locator('.placard.ghost')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  await expect(page.locator('.placard.ghost')).toHaveCount(0);
+  await expect(slot(page, 0, 0, 0).locator('.placard')).toHaveText('Held');
+});
+
+test('keys do nothing to the wall while the instructions are open, and left walks back', async ({page}) => {
+  await library(page, records(180));
+  const x = () => page.locator('#scroller').evaluate(e => e.scrollLeft);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(x).toBeGreaterThan(300);
+  await page.waitForTimeout(600);
+  const far = await x();
+  await menu(page, 'helpbtn');
+  await page.keyboard.press('ArrowLeft');
+  await page.waitForTimeout(600);
+  expect(await x()).toBe(far);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#help')).toBeHidden();
+  await page.locator('#scroller').click({position: {x: 5, y: 5}});
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(x).toBeLessThan(far);
 });
 
 test('only one panel is open at a time', async ({page}) => {

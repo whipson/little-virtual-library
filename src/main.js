@@ -9,7 +9,7 @@ import Cart from './Cart.svelte';
 import {frieze, wall} from './dom.js';
 import {setupDrag} from './drag.js';
 import Help from './Help.svelte';
-import {layoutData} from './layout.js';
+import {setupKeys} from './keys.js';
 import {setupPlacards} from './placards.js';
 import {autoZoom, render} from './render.js';
 import {screen} from './screen.js';
@@ -40,14 +40,15 @@ setupBookcases();
 setupPlacards();
 setupSelection();
 setupDrag();
+setupKeys();
 
 /* ---------- boot ---------- */
 var resizeT=0;
 window.addEventListener('resize',function(){clearTimeout(resizeT);resizeT=setTimeout(function(){render();},150);});
 /* web fonts change how wide text is: draw and measure the spines again */
 function redraw(){app.fonts++;render();}
-function start(data){
-  var problem=loadLibrary(data);
+function start(){
+  var problem=loadLibrary();
   if(problem)say(problem);
   var svg='<svg xmlns="http://www.w3.org/2000/svg" width="360" height="92"><rect width="360" height="92" fill="#2b201b"/>'+
     '<path d="M140 92V40a40 40 0 0 1 80 0V92Z" fill="#2e2a44" stroke="#8f7352" stroke-width="4"/>'+
@@ -58,6 +59,4 @@ function start(data){
   autoZoom();render();
   if(document.fonts){document.fonts.ready.then(redraw);document.fonts.addEventListener('loadingdone',function(){if(!app.drag&&!app.plDrag)redraw();});}
 }
-var hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(function(){return layoutData();});
-if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
+start();

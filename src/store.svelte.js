@@ -30,7 +30,8 @@ class App {
   confirmRemove=$state(false);
   /* what a drag shows: the books lifted, the shelf aimed at, the drop gap, how many would be unshelved,
      the height the unshelved section keeps meanwhile, and a placard's move */
-  dragging=$state.raw({});
+  /* changed one book at a time, so lifting a book does not redraw the others */
+  dragging=$state({});
   aim=$state.raw(null);
   gap=$state.raw(null);
   unshelving=$state(0);

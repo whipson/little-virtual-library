@@ -1,0 +1,32 @@
+/* The page's keyboard handler: what Escape, Enter, space and the arrow keys do, in one place.
+   Keys that only matter inside one control (a bookcase's name, the height slider) stay with that component. */
+import {closeEditor} from './bookcases.js';
+import {closeDetail, openDetail} from './detail.js';
+import {endDrag} from './drag.js';
+import {endPlacardDrag, placardKey} from './placards.js';
+import {screen} from './screen.js';
+import {clearSelection} from './selection.js';
+import {app} from './store.svelte.js';
+import {walk} from './walk.js';
+
+function escape(){
+  if(screen.topbar.menuIsOpen()){screen.topbar.closeMenu();screen.topbar.focusMenuButton();return;}
+  if(app.drag&&app.drag.started){endDrag(false);return;}
+  if(app.plDrag&&app.plDrag.started){endPlacardDrag(false);return;}
+  closeDetail();closeEditor();clearSelection();
+}
+function press(e){
+  /* a placard being typed has first claim, and nothing else hears the key */
+  if(placardKey(e)){e.preventDefault();e.stopPropagation();return;}
+  if(screen.help.isOpen())return;
+  if(e.key==='Escape'){escape();return;}
+  var tn=e.target&&e.target.tagName;
+  if(tn==='SELECT'||tn==='INPUT')return;
+  if(tn==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
+  if(e.key==='ArrowLeft')walk(-1);
+  else if(e.key==='ArrowRight')walk(1);
+  else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('book'))openDetail(e.target.dataset.id);
+  else return;
+  e.preventDefault();
+}
+export function setupKeys(){document.addEventListener('keydown',press);}

@@ -83,7 +83,7 @@ function startDrag(){
   document.body.appendChild(ghost);d.ghost=ghost;
   if(d.ids.length>1){var tag=document.createElement('div');tag.className='badge';tag.textContent=d.ids.length;ghost.appendChild(tag);}
   ghost.classList.remove('selected');
-  var lifted={};d.ids.forEach(function(id){lifted[id]=1;});app.dragging=lifted;
+  d.ids.forEach(function(id){app.dragging[id]=true;});
   if(app.pulled)closeDetail();
   flushSync();
   moveGhost();tick();
@@ -113,7 +113,7 @@ export function endDrag(commit){
   if(d.timer)clearTimeout(d.timer);
   if(d.started){
     if(d.ghost)d.ghost.remove();
-    app.dragging={};app.aim=null;app.unshelving=0;app.cartHold=0;
+    d.ids.forEach(function(id){delete app.dragging[id];});app.aim=null;app.unshelving=0;app.cartHold=0;
     var gone=0;
     if(commit&&d.unshelve){
       gone=unshelve(d.ids,d.cartIndex);

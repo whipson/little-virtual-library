@@ -1,2 +1,2 @@
-/* The mounted components, for the parts of the app that are not components yet. main.js fills this in. */
+/* The mounted components, for the code outside them. main.js fills this in. */
 export var screen={topbar:null,help:null,adder:null,detail:null};

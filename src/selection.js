@@ -7,7 +7,8 @@ import {app, state} from './store.svelte.js';
 /* ---------- multi-select ---------- */
 /* Selected books in the order they stand: wall left to right, top to bottom, then the cart. */
 export function wallOrder(){return state.cases.reduce(function(a,c){return c.shelves.reduce(function(x,r){return x.concat(r);},a);},[]);}
-export function selection(){return wallOrder().concat(state.cart).filter(function(id){return app.selected[id];});}
+export function selection(){if(!Object.keys(app.selected).length)return []; /* nothing picked: no need to walk the whole library */
+  return wallOrder().concat(state.cart).filter(function(id){return app.selected[id];});}
 export function sayCount(){var n=selection().length;say(n?n+(n===1?' book':' books')+' selected. Drag one to move '+(n===1?'it':'them')+'; Esc clears.':'');}
 export function clearSelection(){if(!selection().length)return;app.selected={};say('');}
 export function selectClick(id,range,toggle){
