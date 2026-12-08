@@ -79,7 +79,7 @@ export function addBook(o){
   if(first)state.cases.push(newCase());
   state.cart.unshift(id);
   /* Undo steps taken before this book existed must not make it vanish */
-  app.undoStack.forEach(function(u){u.cart.unshift(id);});
+  app.undoStack.forEach(function(u){if(u.cart)u.cart.unshift(id);});
   setCartClosed(false);
   save();
   return {kept:kept};
@@ -91,6 +91,7 @@ export function removeBook(id){
   [state.variants,state.formats,state.heights,state.designs].forEach(function(m){delete m[id];});
   app.undoStack.forEach(function(u){
     function other(x){return x!==id;}
+    if(u.choices){u.choices=u.choices.filter(function(x){return x.id!==id;});return;}
     u.cart=u.cart.filter(other);
     u.cases.forEach(function(c){c.shelves=c.shelves.map(function(r){return r.filter(other);});});
   });
@@ -147,7 +148,9 @@ export function shelveAnywhere(id){
 export function arrangeBy(by){snapshot();arrange(app.books.slice().sort(SORTS[by]));save();}
 export function undo(){
   if(!app.undoStack.length)return false;
-  var u=app.undoStack.pop();state.cases=u.cases;state.cart=u.cart;
+  var u=app.undoStack.pop();
+  if(u.choices)putBack(u.choices);
+  else{state.cases=u.cases;state.cart=u.cart;}
   save();
   return true;
 }
@@ -164,6 +167,60 @@ export function setDesign(id,part,value){
   save();
 }
 export function resetDesign(id){delete state.designs[id];save();}
+
+/* ---------- several books' choices at once (covered by Undo) ---------- */
+/* One record per value changed, so Undo puts back only what the change touched. */
+function was(map,id,part){
+  var v=part?(state[map][id]||{})[part]:state[map][id];
+  return {map:map,id:id,part:part||null,value:v===undefined?null:v};
+}
+function put(map,id,part,value){
+  if(!part){if(value===null)delete state[map][id];else state[map][id]=value;return;}
+  if(value===null){
+    if(!state[map][id])return;
+    delete state[map][id][part];
+    if(!Object.keys(state[map][id]).length)delete state[map][id];
+  }else{
+    if(!state[map][id])state[map][id]={};
+    state[map][id][part]=value;
+  }
+}
+function putBack(choices){choices.forEach(function(x){put(x.map,x.id,x.part,x.value);});}
+/* Set (or, with null, clear) one value on each book; returns what was there before for those that changed. */
+function setEach(ids,map,part,value){
+  var before=[];
+  ids.forEach(function(id){
+    var old=was(map,id,part);
+    if(old.value===value)return;
+    before.push(old);put(map,id,part,value);
+  });
+  return before;
+}
+/* one Undo step for the whole change, or none if nothing changed */
+function keepChange(before){
+  if(!before.length)return;
+  app.undoStack.push({choices:before});if(app.undoStack.length>30)app.undoStack.shift();
+  save();
+}
+export function setFormats(ids,format){keepChange(setEach(ids,'formats',null,format));}
+export function setDesigns(ids,part,value){keepChange(setEach(ids,'designs',part,value));}
+export function resetDesigns(ids){
+  var before=[];
+  ids.forEach(function(id){Object.keys(state.designs[id]||{}).forEach(function(part){before=before.concat(setEach([id],'designs',part,null));});});
+  keepChange(before);
+}
+export function resetHeights(ids){keepChange(setEach(ids,'heights',null,null));}
+/* while the slider moves, remember where each book started; commitHeights makes it one step */
+var sliding=null;
+export function previewHeights(ids,height){
+  if(!sliding)sliding={};
+  setEach(ids,'heights',null,height).forEach(function(old){if(!(old.id in sliding))sliding[old.id]=old;});
+}
+export function commitHeights(){
+  var before=sliding?Object.keys(sliding).map(function(id){return sliding[id];}):[];
+  sliding=null;
+  keepChange(before);
+}
 
 /* ---------- bookcases ---------- */
 export function addCase(){snapshot();state.cases.push(newCase());save();return state.cases.length-1;}

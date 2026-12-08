@@ -41,6 +41,10 @@ export function look(b){
 }
 /* what a picker shows as current */
 export function partValue(L,part){return part==='font'?fontName(L.font):L[part];}
+export function partValues(L){
+  var v={};['font','pal','spineType','spineMotif','coverType','coverMotif'].forEach(function(k){v[k]=partValue(L,k);});
+  return v;
+}
 function splitLines(t){
   var w=t.split(' ');if(w.length<2)return [t];
   var best=null,bestMax=1e9;

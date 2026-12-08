@@ -10,7 +10,7 @@ import {goBay} from './walk.js';
 
 /* ---------- bookcases ---------- */
 /* Opening and closing the settings panel; the panel itself is BookcasePanel.svelte. */
-function openEditor(i){closeDetail();screen.adder.close();app.editing=i;flushSync();}
+function openEditor(i){closeDetail();screen.adder.close();app.styling=false;app.editing=i;flushSync();}
 export function closeEditor(){app.editing=null;screen.adder.close();flushSync();}
 
 export function setupBookcases(){

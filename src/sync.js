@@ -49,7 +49,7 @@ function show(text){app.sync=text;}
 /* applying a download redraws the wall and closes nothing, so wait until nothing is in hand or open */
 function busy(){
   var adder=document.getElementById('adder');
-  return !!(app.drag||app.plDrag||app.plEdit||app.pending||app.pulled!==null||app.editing!==null||(adder&&!adder.hidden));
+  return !!(app.drag||app.plDrag||app.plEdit||app.pending||app.pulled!==null||app.editing!==null||app.styling||(adder&&!adder.hidden));
 }
 
 /* ---------- the two directions ---------- */
@@ -141,7 +141,7 @@ export function useSyncedCopy(){
   if(!app.clash)return;
   app.clash=null;
   /* this was asked for, so put away what is open rather than waiting for it */
-  closeDetail();closeEditor();app.plEdit=null;
+  closeDetail();closeEditor();app.plEdit=null;app.styling=false;
   run(async function(){
     var who=uid, found=await remote.read(who);
     if(who!==uid||!found)return;

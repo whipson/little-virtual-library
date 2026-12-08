@@ -18,6 +18,7 @@ import {setupPinch} from './pinch.js';
 import {setupPlacards} from './placards.js';
 import {autoZoom, render} from './render.js';
 import {screen} from './screen.js';
+import SelectionPanel from './SelectionPanel.svelte';
 import {setupSelection} from './selection.js';
 import {setupSync} from './sync.js';
 import {say} from './status.js';
@@ -39,6 +40,7 @@ screen.help=mount(Help,{target:body});
 screen.clash=mount(Clash,{target:body});
 screen.detail=mount(BookPanel,{target:body});
 mount(BookcasePanel,{target:body});
+mount(SelectionPanel,{target:body});
 screen.adder=mount(AddBook,{target:body});
 
 /* Listeners are attached in this order; several share an event, so keep it. */

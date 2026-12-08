@@ -4,6 +4,12 @@ A walkable virtual library for the books you've read. Spines are generated (not 
 
 Use it at <https://whipson.github.io/little-virtual-library/>.
 
+## v0.0.19
+
+- With books selected, **Style N books** changes format, height, font, palette, typesetting or motif for all of them at once
+- Only the part you choose changes; where the books differ, the control reads "Mixed"
+- Undo takes back a change to several books in one step
+
 ## v0.0.18
 
 - Sign in with Google from the ☰ menu to sync your library between devices

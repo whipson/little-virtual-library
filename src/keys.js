@@ -5,7 +5,7 @@ import {closeDetail, openDetail} from './detail.js';
 import {endDrag} from './drag.js';
 import {endPlacardDrag, placardKey} from './placards.js';
 import {screen} from './screen.js';
-import {clearSelection} from './selection.js';
+import {clearSelection, closeStyling} from './selection.js';
 import {app} from './store.svelte.js';
 import {walk} from './walk.js';
 
@@ -13,6 +13,8 @@ function escape(){
   if(screen.topbar.menuIsOpen()){screen.topbar.closeMenu();screen.topbar.focusMenuButton();return;}
   if(app.drag&&app.drag.started){endDrag(false);return;}
   if(app.plDrag&&app.plDrag.started){endPlacardDrag(false);return;}
+  /* the first press puts the styling panel away and keeps the books selected */
+  if(app.styling){closeStyling();return;}
   closeDetail();closeEditor();clearSelection();
 }
 function press(e){

@@ -6,6 +6,7 @@ import {app} from './store.svelte.js';
 
 export function openDetail(id){
   closeEditor();
+  app.styling=false;
   app.pulled=id;app.lastStatus='';app.confirmRemove=false;
   flushSync();
 }

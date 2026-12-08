@@ -21,6 +21,8 @@ class App {
   plEdit=$state(null);
   selected=$state({});
   anchor=$state(null);
+  /* whether the panel for styling the selected books is open */
+  styling=$state(false);
   /* the status line, the bookcase nearest the middle, and a restore waiting to be confirmed */
   message=$state.raw({text:''});
   bay=$state(0);

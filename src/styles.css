@@ -106,8 +106,8 @@ button:disabled:hover{background:#35271f}
 
 .hint{flex:none;min-height:30px;padding:6px 16px;font-size:12px;color:var(--muted);background:var(--panel);border-top:1px solid rgba(255,255,255,.08)}
 
-#detail,#editor,#adder{position:fixed;right:16px;bottom:44px;width:min(350px,calc(100vw - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 22px 56px rgba(0,0,0,.6);padding:16px;z-index:40;animation:rise .22s ease}
-#detail[hidden],#editor[hidden],#adder[hidden]{display:none}
+#detail,#restyle,#editor,#adder{position:fixed;right:16px;bottom:44px;width:min(350px,calc(100vw - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 22px 56px rgba(0,0,0,.6);padding:16px;z-index:40;animation:rise .22s ease}
+#detail[hidden],#restyle[hidden],#editor[hidden],#adder[hidden]{display:none}
 #editor h2,#adder h2{font:400 24px/1.05 var(--display);margin:0 0 12px}
 #editor label,#adder label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
 #editor input[type=text],#adder input{width:100%;font:500 14px var(--ui);color:var(--ink);background:#35271f;border:1px solid rgba(255,226,186,.14);border-radius:8px;padding:7px 10px}
@@ -122,8 +122,15 @@ button:disabled:hover{background:#35271f}
 .swatches button:hover{background:var(--frame);filter:brightness(1.15)}
 .swatches button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--lamp)}
 #editor .acts,#adder .acts{margin-top:14px}
+#restyle h2{font:400 24px/1.05 var(--display);margin:0 0 6px;padding-right:32px}
+#restyle .note{margin:0 0 12px}
+.mixed{font-size:12px;color:var(--muted)}
+#stylebtn{margin:-3px 0 -3px 10px;padding:0 10px;font-size:12px;line-height:18px;color:#2a1d05;background:var(--lamp);border-color:var(--lamp)}
+#stylebtn:hover{background:#ffd69c}
+/* while styling, drop the wash over selected spines so their true colours show */
+body:has(#restyle:not([hidden])) .book.selected::after{box-shadow:inset 0 0 0 2px var(--lamp)}
 @keyframes rise{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
-#detail .x,#editor .x,#adder .x{position:absolute;top:8px;right:8px;padding:3px 8px}
+#detail .x,#restyle .x,#editor .x,#adder .x{position:absolute;top:8px;right:8px;padding:3px 8px}
 .cover-wrap{display:flex;gap:14px}
 .vol{width:132px;height:198px;flex:none;position:relative}
 .cover{position:absolute;left:0;top:0;overflow:hidden}
@@ -252,7 +259,7 @@ dd{margin:0}
   .cart{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
   .cart-bar{min-height:32px}
   .wall{gap:12px;padding-left:6px;padding-right:6px}
-  #detail .x,#editor .x,#adder .x{position:sticky;float:right;top:0;margin:-8px -8px 0 8px;min-width:36px;min-height:36px;z-index:2}
+  #detail .x,#restyle .x,#editor .x,#adder .x{position:sticky;float:right;top:0;margin:-8px -8px 0 8px;min-width:36px;min-height:36px;z-index:2}
 }
 @media (max-width:640px){
   .bar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand actions menu" "bays bays zoom"}
@@ -267,15 +274,16 @@ dd{margin:0}
   .case{scroll-snap-align:center}
   body:has(.ghost) .scroller,.scroller.zoomed{scroll-snap-type:none}
   /* the panels are sheets rising from the bottom, leaving the top of the room in view */
-  #detail,#editor,#adder{left:0;right:0;bottom:0;width:auto;max-height:65%;border-radius:16px 16px 0 0;border-width:1px 0 0;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  #detail,#restyle,#editor,#adder{left:0;right:0;bottom:0;width:auto;max-height:65%;border-radius:16px 16px 0 0;border-width:1px 0 0;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
 }
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
   .bar{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:none}
   .brand,.frieze{display:none}
   /* the message line floats, so it takes no height from the shelves */
   .hint{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
-  .hint:has(#msg:empty){display:none}
-  #detail,#editor,#adder{left:auto;right:0;top:0;bottom:0;width:min(350px,55vw);max-height:none;z-index:75;border-radius:16px 0 0 16px;overscroll-behavior:contain;padding-right:max(16px,env(safe-area-inset-right))}
+  .hint:has(#msg:empty):not(:has(button)){display:none}
+  #stylebtn{pointer-events:auto}
+  #detail,#restyle,#editor,#adder{left:auto;right:0;top:0;bottom:0;width:min(350px,55vw);max-height:none;z-index:75;border-radius:16px 0 0 16px;overscroll-behavior:contain;padding-right:max(16px,env(safe-area-inset-right))}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
