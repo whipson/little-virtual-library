@@ -11,12 +11,12 @@ import {app} from './store.svelte.js';
 
 /* ---------- backup and restore ---------- */
 /* One file holding everything this browser keeps: the CSV, hand-added books and the layout. */
-function backupData(){
+export function backupData(){
   return {app:'virtual-library',format:1,saved:new Date().toISOString(),csv:app.csvText,added:app.added,layout:layoutData(),cartClosed:app.cartClosed};
 }
 function day(d){function pad(n){return (n<10?'0':'')+n;}return isNaN(d)?'':d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
 /* Check the whole file before anything is replaced. Throws with a readable reason. */
-function readBackup(text){
+export function readBackup(text){
   var d;try{d=JSON.parse(text);}catch(e){throw new Error('That is not a backup file.');}
   if(!d||d.app!=='virtual-library')throw new Error('That is not a backup file.');
   if(d.format!==1)throw new Error('This backup is from a newer version of the app.');
@@ -54,7 +54,7 @@ function restoreText(text){
   try{b=readBackup(text);}catch(e){say('Restore failed. '+e.message);return;}
   if(!app.books.length&&!app.added.length&&!app.csvText&&!loadSaved()){applyBackup(b);return;}
   screen.topbar.openMenu();app.pending=b;
-  say('Click \u201cReplace library?\u201d to swap the library in this browser for the backup'+(b.saved?' of '+b.saved:'')+'. This cannot be undone.');
+  say('Click \u201cReplace library?\u201d to swap the library in this browser for the backup'+(b.saved?' of '+b.saved:'')+(app.user?', here and in your synced copy':'')+'. This cannot be undone.');
   pendingT=setTimeout(function(){disarmRestore();say('Restore cancelled.');},8000);
 }
 

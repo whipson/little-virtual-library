@@ -6,7 +6,11 @@ Use it at <https://whipson.github.io/little-virtual-library/>.
 
 ## v0.0.18
 
-- Sign in with Google from the ☰ menu. This is the first step towards sync: nothing leaves the browser's library yet
+- Sign in with Google from the ☰ menu to sync your library between devices
+- Changes are sent shortly after you make them, and picked up when you return to the app; offline changes go up later
+- If two devices both changed, you choose which library to keep; nothing is merged
+- The browser's own copy stays: the app works signed out and offline
+- Access is limited by the database rules in `firestore.rules`
 
 ## v0.0.17
 
@@ -149,7 +153,8 @@ Web fonts are blocked and font sizes are left out of the snapshots. Phone layout
 | `store.svelte.js` | every shared value that changes |
 | `keys.js` | what the keyboard does across the page |
 | `pinch.js` | two-finger zoom of the shelves |
-| `account.js`, `firebase.js`, `firebase-config.js` | signing in |
+| `account.js`, `sync.js`, `Clash.svelte` | signing in and syncing |
+| `firebase.js`, `firebase-config.js` | the only use of the Firebase SDK |
 | `offline.js`, `sw.js` | keeping the app on the device for use without a connection |
 | `actions.js` | the only way the saved library is changed; each action saves |
 | `constants.js`, `dom.js`, `util.js`, `status.js` | shared values and helpers |
@@ -170,6 +175,6 @@ Open the site and choose **Add book**, or **Import CSV** from the ☰ menu. Requ
 - Click a name plate to style, resize, lock, move or remove that bookcase.
 - The first import shelves everything by author. Later imports keep your arrangement and put new books in the unshelved section.
 - **Add book** needs a title and author; the other fields are optional. If a later CSV has the same title and author, the CSV's version replaces the hand-added one.
-- The books and layout are stored only in this browser. Don't commit your CSV or backup files.
+- The books and layout are stored in this browser, and in your own Firebase project if you sign in. Don't commit your CSV or backup files.
 
-Not yet: editing book data, automatic sync between devices.
+Not yet: editing book data.

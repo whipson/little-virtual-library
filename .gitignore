@@ -6,3 +6,4 @@ dist/
 virtual-library-backup-*.json
 test-results/
 playwright-report/
+dist-fake/

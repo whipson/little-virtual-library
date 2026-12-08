@@ -1,0 +1,30 @@
+// Paste into Firebase console > Firestore > Rules, with your own User UID in place of YOUR_USER_UID.
+// The console, not this file, is what is in force.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anything not allowed below is refused.
+    match /libraries/{userId} {
+      function mine() {
+        return request.auth != null
+          && request.auth.uid == userId
+          && request.auth.uid == 'YOUR_USER_UID'
+          && request.auth.token.firebase.sign_in_provider == 'google.com';
+      }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['format', 'rev', 'data', 'saved'])
+          && d.keys().hasAll(['format', 'rev', 'data', 'saved'])
+          && d.format == 1
+          && d.rev is int
+          && d.data is string
+          && d.data.size() <= 900000
+          && d.saved == request.time;
+      }
+      allow get: if mine();
+      allow create: if mine() && valid() && request.resource.data.rev == 1;
+      // each save must follow on from the one it saw
+      allow update: if mine() && valid() && request.resource.data.rev == resource.data.rev + 1;
+    }
+  }
+}

@@ -53,7 +53,7 @@ export function layoutData(){
   var keys={};app.books.forEach(function(b){keys[b.id]=b.key;});
   return plain({cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,designs:state.designs,keys:keys});
 }
-export function save(){if(!app.books.length)return;try{localStorage.setItem(STORE,JSON.stringify(layoutData()));}catch(e){hooks.saveFailed();}}
+export function save(){if(!app.books.length)return;try{localStorage.setItem(STORE,JSON.stringify(layoutData()));}catch(e){hooks.saveFailed();return;}hooks.saved();}
 export function isLayout(d){return !!d&&(Array.isArray(d.cases)||Array.isArray(d.shelves));}
 export function loadSaved(){
   var names=[STORE,OLD_STORE];

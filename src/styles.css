@@ -199,11 +199,12 @@ button:disabled:hover{background:#35271f}
 .empty{position:absolute;inset:0;margin:auto;width:min(420px,calc(100% - 32px));height:max-content;z-index:5;background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:20px;text-align:center}
 .bays{flex-wrap:wrap}
 .menu-wrap{position:relative;z-index:70}
-#help{width:min(420px,calc(100vw - 32px));max-height:calc(100% - 32px);overflow:auto;padding:18px 20px;color:var(--ink);background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;font-size:13px;line-height:1.5}
-#help::backdrop{background:rgba(15,8,4,.6)}
-#help h2{font:400 24px/1.05 var(--display);margin:0 0 6px}
+#help,#clash{width:min(420px,calc(100vw - 32px));max-height:calc(100% - 32px);overflow:auto;padding:18px 20px;color:var(--ink);background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;font-size:13px;line-height:1.5}
+#help::backdrop,#clash::backdrop{background:rgba(15,8,4,.6)}
+#help h2,#clash h2{font:400 24px/1.05 var(--display);margin:0 0 6px}
 #help h3{font:600 12px var(--ui);color:var(--muted);margin:12px 0 4px}
 #help ul{margin:0;padding-left:18px}
+#clash .choices{display:flex;flex-direction:column;gap:6px}
 #help .x{position:absolute;top:8px;right:8px;padding:3px 8px}
 #menubtn{font-size:16px;line-height:1;padding:6px 11px}
 #menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:flex;flex-direction:column;gap:6px;width:230px;padding:10px;background:var(--panel);border:1px solid rgba(255,226,186,.14);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.45)}

@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {readdirSync, readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
 import {defineConfig} from 'vite';
 import {svelte} from '@sveltejs/vite-plugin-svelte';
 
@@ -29,10 +30,12 @@ function offline() {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({mode}) => ({
   plugins: [svelte(), offline()],
+  /* "fake" is for the sync tests only: a stand-in for Firebase, built apart from the real site */
+  resolve: mode === 'fake' ? {alias: [{find: /^\.\/firebase\.js$/, replacement: fileURLToPath(new URL('tests/fake-firebase.js', import.meta.url))}]} : {},
   /* relative paths, so the build works under /little-virtual-library/ on GitHub Pages */
   base: './',
   /* keep the stylesheet as written: minifiers can drop or merge vendor prefixes */
-  build: {cssMinify: false}
-});
+  build: {cssMinify: false, outDir: mode === 'fake' ? 'dist-fake' : 'dist'}
+}));

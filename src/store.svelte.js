@@ -40,6 +40,10 @@ class App {
   /* who is signed in ({email} or null), and whether the sign-in code is idle, loading, ready or failed */
   user=$state.raw(null);
   account=$state('idle');
+  /* sync: a line for the menu, two copies waiting for a choice, and whether another tab has moved on */
+  sync=$state('');
+  clash=$state.raw(null);
+  stale=false;
   /* counts web fonts arriving, so that spines are measured again */
   fonts=$state(0);
   /* passing details of the current drawing and gestures: deliberately not reactive */
@@ -56,7 +60,7 @@ export var state=$state({cases:[],cart:[],variants:{},formats:{},heights:{},desi
 export function plain(value){return $state.snapshot(value);}
 
 /* the screen sets this, so the store never touches the page */
-export var hooks={saveFailed:function(){}};
+export var hooks={saveFailed:function(){},saved:function(){}};
 
 /* Books typed into the app are kept apart from the CSV, so importing again does not lose them. */
 try{app.added=JSON.parse(localStorage.getItem(ADDED)||'[]').filter(function(o){return o&&o.Title&&o.Author;});}catch(e){app.added=[];}

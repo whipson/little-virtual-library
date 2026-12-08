@@ -100,6 +100,8 @@
       <span class="lbl">Account</span>
       {#if app.user}
         <span class="who" id="who">Signed in as {app.user.email}</span>
+        <span class="who" id="syncline" role="status">{app.sync}</span>
+        {#if app.clash}<button id="choose" onclick={()=>screen.clash.show()}>Choose which to keep</button>{/if}
         <button id="signout" onclick={signOut}>Sign out</button>
       {:else if app.account==='failed'}
         <!-- a browser remembers a failed load, so only a fresh page can try again -->

@@ -35,8 +35,8 @@
   </ul>
   <h3>Keeping your library</h3>
   <ul>
-    <li>Everything is saved in this browser only.</li>
-    <li>Signing in with Google, from the &#9776; menu, does not sync anything yet.</li>
+    <li>Everything is saved in this browser.</li>
+    <li>Sign in with Google, from the &#9776; menu, to keep your devices in step. If two have changed, you choose which library to keep.</li>
     <li>Use Back up in the &#9776; menu to keep a copy, and Restore to load it.</li>
     <li class="touch-only">On iPhone, choose Share, then Add to Home Screen. The home screen app keeps its own library, so use Restore inside it.</li>
   </ul>

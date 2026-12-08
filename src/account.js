@@ -1,8 +1,9 @@
 import {say} from './status.js';
 import {app} from './store.svelte.js';
+import {startSync, stopSync} from './sync.js';
 
 /* ---------- signing in ---------- */
-/* Signing in does not sync anything yet. The library is untouched by it. */
+/* Signing in starts syncing (sync.js); signing out stops it and leaves the library here. */
 var SIGNED_IN='virtual-library-signed-in';
 var sdk=null, loading=null;
 
@@ -13,7 +14,8 @@ export function prepareAccount(){
   loading=import('./firebase.js').then(function(module){
     sdk=module;
     sdk.watch(function(user){
-      app.user=user?{email:user.email||'your Google account'}:null;
+      app.user=user?{email:user.email||'your Google account',uid:user.uid}:null;
+      if(user)startSync(sdk,user.uid);else stopSync();
       app.account='ready';
       try{if(user)localStorage.setItem(SIGNED_IN,'1');else localStorage.removeItem(SIGNED_IN);}catch(e){}
     });
@@ -37,7 +39,7 @@ function why(error){var code=error&&error.code||'unknown';return (REASONS[code]|
 export function signIn(){
   if(!sdk)return;
   sdk.signIn().then(function(result){
-    say('Signed in as '+(result.user.email||'your Google account')+'. Nothing syncs yet.');
+    say('Signed in as '+(result.user.email||'your Google account')+'.');
   },function(error){
     /* a second click replaces the first window; that is not a failure */
     if(error&&error.code==='auth/cancelled-popup-request')return;
