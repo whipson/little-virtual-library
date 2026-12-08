@@ -56,6 +56,31 @@ test.describe('upright', () => {
     await expect.poll(async () => (await stored(page)).cases[0].shelves[2]).toContain(first[0]);
   });
 
+  async function pinch(page, at, from, to) {
+    const session = await page.context().newCDPSession(page);
+    const send = (type, gap) => session.send('Input.dispatchTouchEvent', {type,
+      touchPoints: gap ? [{x: at.x - gap / 2, y: at.y, id: 1}, {x: at.x + gap / 2, y: at.y, id: 2}] : []});
+    await send('touchStart', from);
+    for (let i = 1; i <= 8; i++) await send('touchMove', from + (to - from) * i / 8);
+    await send('touchEnd');
+  }
+  test('pinching resizes the shelves and leaves the page and panels alone', async ({page}) => {
+    await library(page);
+    const width = async () => (await box(page, '#wall .case')).width;
+    const fitted = await width(), bar = await box(page, '.bar');
+    await pinch(page, await point(page.locator('#wall .book').nth(3)), 80, 180);
+    await expect.poll(width).toBeGreaterThan(fitted * 1.5);
+    expect(await page.evaluate(() => visualViewport.scale)).toBe(1);
+    expect(await box(page, '.bar')).toEqual(bar);
+    await expect(page.locator('#detail, .ghost, .gap')).toHaveCount(1); /* the hidden panel only */
+    await expect(page.locator('#detail')).toBeHidden();
+    await page.locator('#wall .book').nth(3).tap();
+    await expect.poll(async () => (await box(page, '#detail')).width).toBe(390);
+    await page.locator('#detail .x').tap();
+    await pinch(page, {x: 195, y: 500}, 220, 40);
+    await expect.poll(width).toBeCloseTo(fitted, 0);
+  });
+
   test('the instructions describe touch', async ({page}) => {
     await open(page);
     await menu(page, 'helpbtn');

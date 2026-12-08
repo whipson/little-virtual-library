@@ -18,7 +18,7 @@
   <h3>Books</h3>
   <ul>
     <li class="mouse-only">Click a book to pull it out.</li>
-    <li class="touch-only">Tap a book to pull it out; pinch to look closer.</li>
+    <li class="touch-only">Tap a book to pull it out; pinch the shelves to look closer.</li>
     <li class="mouse-only">Drag a book to reshelve it.</li>
     <li class="touch-only">Press and hold a book, then drag to reshelve it.</li>
     <li>Drop it away from the shelves to unshelve it.</li>

@@ -39,6 +39,8 @@ export function render(){
   $('empty').hidden=!!app.books.length;
   fitDetail();
   scroller.scrollTop=scroller.scrollHeight-scroller.clientHeight-fromFloor;
+  var fit=fitWidth();
+  scroller.classList.toggle('zoomed',!!fit&&app.S>fit);
   updateBays();
   /* keep the bottom shelves and floor in view when a case is taller than the window */
   if(!app.rendered&&state.cases.length){app.rendered=true;scroller.scrollTop=scroller.scrollHeight;}

@@ -227,6 +227,8 @@ dd{margin:0}
   .slot .add::after{content:"";position:absolute;left:-8px;right:-8px;top:0;bottom:-12px}
   .slot .add{position:relative}
   .slot input{align-self:flex-start;min-height:28px;font-size:16px}
+  /* scrolling only: a pinch resizes the shelves (pinch.js) instead of zooming the whole page */
+  *,.book{touch-action:pan-x pan-y}
 }
 @media (hover:none){
   .book:not(.pulled):not(.selected):hover{transform:none}
@@ -261,7 +263,7 @@ dd{margin:0}
   /* one bookcase to a screen: a swipe settles on the next one (not while something is being dragged) */
   .scroller{scroll-snap-type:x proximity}
   .case{scroll-snap-align:center}
-  body:has(.ghost) .scroller{scroll-snap-type:none}
+  body:has(.ghost) .scroller,.scroller.zoomed{scroll-snap-type:none}
   /* the panels are sheets rising from the bottom, leaving the top of the room in view */
   #detail,#editor,#adder{left:0;right:0;bottom:0;width:auto;max-height:65%;border-radius:16px 16px 0 0;border-width:1px 0 0;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
 }

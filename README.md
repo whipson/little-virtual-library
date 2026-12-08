@@ -7,6 +7,7 @@ Use it at <https://whipson.github.io/little-virtual-library/>.
 ## v0.0.17
 
 - A phone layout: compact top bar, one bookcase across the screen held upright, panels as sheets
+- Pinching resizes the shelves only; panels and the top bar keep their size
 - Held sideways, the shelves take most of the screen and panels open at the side
 - Touch fixes: no leftover hover lift or long-press callout, narrower scroll edges while dragging, touch wording in How to use
 - Add to Home Screen, with its own icon; once opened online, the app also opens without a connection
@@ -143,6 +144,7 @@ Web fonts are blocked and font sizes are left out of the snapshots. Phone layout
 | `screen.js` | the mounted components, for code outside them |
 | `store.svelte.js` | every shared value that changes |
 | `keys.js` | what the keyboard does across the page |
+| `pinch.js` | two-finger zoom of the shelves |
 | `offline.js`, `sw.js` | keeping the app on the device for use without a connection |
 | `actions.js` | the only way the saved library is changed; each action saves |
 | `constants.js`, `dom.js`, `util.js`, `status.js` | shared values and helpers |

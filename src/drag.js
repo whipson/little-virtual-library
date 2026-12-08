@@ -130,7 +130,7 @@ export function endDrag(commit){
 }
 function press(e){
   var bk=e.target.closest&&e.target.closest('.book');
-  if(!bk||(e.pointerType==='mouse'&&e.button!==0))return;
+  if(!bk||e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;
   if(e.shiftKey)e.preventDefault();
   app.drag={id:bk.dataset.id,el:bk,range:e.shiftKey,toggle:e.ctrlKey||e.metaKey,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,started:false,touch:e.pointerType==='touch',ready:e.pointerType!=='touch',timer:0};
   if(app.drag.touch){app.drag.timer=setTimeout(function(){if(app.drag&&!app.drag.started){app.drag.ready=true;startDrag();}},320);}

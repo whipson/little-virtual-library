@@ -12,6 +12,7 @@ import {setupDrag} from './drag.js';
 import Help from './Help.svelte';
 import {setupKeys} from './keys.js';
 import {setupOffline} from './offline.js';
+import {setupPinch} from './pinch.js';
 import {setupPlacards} from './placards.js';
 import {autoZoom, render} from './render.js';
 import {screen} from './screen.js';
@@ -43,6 +44,7 @@ setupPlacards();
 setupSelection();
 setupDrag();
 setupKeys();
+setupPinch();
 setupOffline();
 
 /* ---------- boot ---------- */
