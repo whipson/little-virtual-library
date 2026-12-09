@@ -23,6 +23,7 @@ function dealt(b){
     d={bg:bg,fg:fg,ac:ac,a2:mix(ac,bg,.45),pal:PALETTES[PAL.indexOf(pal)].key,font:font,layout:layout,mark:mark,pat:pat};
   }
   d.spineMotif=d.layout;
+  d.spineName='short';d.spineOrder='below';
   d.spineType=d.layout==='stack'?'stacked':(d.layout==='banded'?'title':'side');
   d.coverType=d.modern?'left':'centred';
   d.coverMotif=(d.modern?'m':'c')+d.pat;
@@ -36,13 +37,13 @@ export function look(b){
     var p=PALETTES.filter(function(x){return x.key===o.pal;})[0];
     L.pal=p.key;L.bg=p.bg;L.fg=p.fg;L.ac=p.ac;L.a2=p.a2||mix(p.ac,p.bg,.45);
   }
-  ['spineType','spineMotif','coverType','coverMotif'].forEach(function(k){if(o[k])L[k]=o[k];});
+  ['spineType','spineName','spineOrder','spineMotif','coverType','coverMotif'].forEach(function(k){if(o[k])L[k]=o[k];});
   return L;
 }
 /* what a picker shows as current */
 export function partValue(L,part){return part==='font'?fontName(L.font):L[part];}
 export function partValues(L){
-  var v={};['font','pal','spineType','spineMotif','coverType','coverMotif'].forEach(function(k){v[k]=partValue(L,k);});
+  var v={};['font','pal','spineType','spineName','spineOrder','spineMotif','coverType','coverMotif'].forEach(function(k){v[k]=partValue(L,k);});
   return v;
 }
 function splitLines(t){

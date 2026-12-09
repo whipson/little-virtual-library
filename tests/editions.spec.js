@@ -1,0 +1,114 @@
+/* v0.0.21: author name and position, black and white palettes, the Editions designs, and two phone fixes. */
+import {test, expect, open, library, book, stored, KEYS} from './helpers.js';
+import {csv, records, idOf} from './fixtures.js';
+import {PARTS, PALETTES} from '../src/designs.js';
+
+const rows = records(8);
+const ids = rows.map(idOf);
+const seeded = designs => ({[KEYS.csv]: csv(rows), [KEYS.layout]: {cases: [], cart: ids, designs}});
+const textBoxes = (page, id) => book(page, id).evaluate(el => [...el.querySelectorAll('span')].map(s => {
+  const r = s.getBoundingClientRect();
+  return {text: s.textContent, top: r.top};
+}));
+
+test('new design parts and options are offered', async ({page}) => {
+  await library(page, rows);
+  await book(page, ids[0]).click();
+  await page.locator('#detail summary').click();
+  await expect(page.locator('#d-spineName option')).toHaveText(['Initial and surname', 'Full name']);
+  await expect(page.locator('#d-spineOrder option')).toHaveText(['Below the title', 'Above the title']);
+  await expect(page.locator('#d-spineMotif option', {hasText: 'Black classic'})).toHaveCount(1);
+  await expect(page.locator('#d-coverMotif option', {hasText: 'Clothbound foliage'})).toHaveCount(1);
+  await page.locator('#detail [data-act="swatches"]').click();
+  await expect(page.locator('[data-pal="Black with white"]')).toBeVisible();
+  await expect(page.locator('[data-pal="White with black"]')).toBeVisible();
+  expect(PALETTES.filter(p => p.group === 'Clothbound')).toHaveLength(6);
+});
+
+test('full author name and author above the title', async ({page}) => {
+  const id = ids[0]; /* Ada Quill */
+  await open(page, seeded({}));
+  const before = await textBoxes(page, id);
+  expect(before.map(t => t.text).join(' ')).toMatch(/A\.\s*Quill/i);
+
+  await book(page, id).click();
+  await page.locator('#detail summary').click();
+  await page.locator('#d-spineType').selectOption('side');
+  await page.locator('#d-spineMotif').selectOption('classic');
+  await page.locator('#d-spineName').selectOption('full');
+  await page.locator('#detail .x').click();
+  const full = await textBoxes(page, id);
+  expect(full.map(t => t.text).join(' ')).toMatch(/Ada Quill|Ada\s*Quill/i);
+  const below = full.find(t => /Quill/i.test(t.text)), title = full.find(t => /Lighthouse/i.test(t.text));
+  expect(below.top).toBeGreaterThan(title.top);
+
+  await book(page, id).click();
+  await page.locator('#d-spineOrder').selectOption('above');
+  await page.locator('#detail .x').click();
+  const above = await textBoxes(page, id);
+  const a = above.find(t => /Quill/i.test(t.text)), t = above.find(x => /Lighthouse/i.test(x.text));
+  expect(a.top).toBeLessThan(t.top);
+  const saved = (await stored(page)).designs[id];
+  expect(saved).toMatchObject({spineName: 'full', spineOrder: 'above'});
+});
+
+test('author position leaves books with no author on the spine alone', async ({page}) => {
+  const id = ids[0];
+  await open(page, seeded({[id]: {spineType: 'title'}}));
+  const html = await book(page, id).evaluate(el => el.innerHTML);
+  await page.evaluate(([k, id]) => {
+    const l = JSON.parse(localStorage.getItem(k)); l.designs[id].spineOrder = 'above';
+    localStorage.setItem(k, JSON.stringify(l));
+  }, [KEYS.layout, id]);
+  await page.reload();
+  expect(await book(page, id).evaluate(el => el.innerHTML)).toBe(html);
+});
+
+test('every Editions motif and palette draws on a spine and a cover', async ({page}) => {
+  const spine = PARTS.spineMotif.list.filter(o => o[2] === 'Editions').map(o => o[0]);
+  const cover = PARTS.coverMotif.list.filter(o => o[2] === 'Editions').map(o => o[0]);
+  const pals = PALETTES.filter(p => p.edition).map(p => p.key);
+  expect(spine).toHaveLength(5);
+  expect(cover).toHaveLength(5);
+  const designs = Object.fromEntries(ids.map((id, i) => [id, {spineMotif: spine[i % 5], coverMotif: cover[i % 5], pal: pals[i % pals.length]}]));
+  await open(page, seeded(designs));
+  await expect(page.locator('#cartbooks .book')).toHaveCount(ids.length);
+  for (const id of ids.slice(0, 5)) {
+    await book(page, id).press('Enter');
+    await expect(page.locator('#detail .vol svg')).toBeVisible();
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('a library saved before these choices existed loads unchanged', async ({page}) => {
+  const old = Object.fromEntries(ids.map(id => [id, {spineMotif: 'chevron', pal: 'Jewel 1'}]));
+  await open(page, seeded(old));
+  await expect(page.locator('#cartbooks .book')).toHaveCount(ids.length);
+  expect((await stored(page)).designs[ids[0]]).toEqual({spineMotif: 'chevron', pal: 'Jewel 1'});
+});
+
+test.describe('phone fixes', () => {
+  test.describe('on its side', () => {
+    test.use({viewport: {width: 852, height: 393}, hasTouch: true, isMobile: true});
+    test('the title stays at the top left of the bar', async ({page}) => {
+      await library(page, rows);
+      const brand = await page.locator('.brand').boundingBox(), bar = await page.locator('.bar').boundingBox();
+      expect(brand.y).toBeGreaterThanOrEqual(bar.y);
+      expect(brand.y + brand.height).toBeLessThanOrEqual(bar.y + bar.height);
+      expect(brand.x).toBeLessThan(40);
+      const full = await page.locator('.brand').evaluate(el => el.scrollWidth <= el.clientWidth);
+      expect(full).toBe(true);
+    });
+  });
+  test.describe('upright', () => {
+    test.use({viewport: {width: 393, height: 852}, hasTouch: true, isMobile: true});
+    test('Date read stays clear of Rating', async ({page}) => {
+      await library(page, rows);
+      await page.locator('#addbook').tap();
+      const d = await page.locator('#a-read').boundingBox(), r = await page.locator('#a-rating').boundingBox();
+      expect(d.x + d.width).toBeLessThanOrEqual(r.x);
+      const panel = await page.locator('#adder').boundingBox();
+      expect(d.x + d.width).toBeLessThanOrEqual(panel.x + panel.width);
+    });
+  });
+});

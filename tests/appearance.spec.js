@@ -18,10 +18,12 @@ test('first import: wall and unshelved section', async ({page}) => {
 
 /* One book per option of every design part, so every branch of the drawing code is on screen. */
 const parts = ['font', 'pal', 'spineType', 'spineMotif', 'coverType', 'coverMotif'];
-const total = Math.max(...parts.map(p => PARTS[p].list.length));
+/* The Editions options (v0.0.21) are left out, so these snapshots still prove that every earlier design draws as it did; editions.spec.js covers the new ones. */
+const options = p => PARTS[p].list.filter(o => o[2] !== 'Editions');
+const total = Math.max(...parts.map(p => options(p).length));
 const rows = records(total);
 const designs = Object.fromEntries(rows.map((row, i) =>
-  [idOf(row), Object.fromEntries(parts.map(p => [p, PARTS[p].list[i % PARTS[p].list.length][0]]))]));
+  [idOf(row), Object.fromEntries(parts.map(p => [p, options(p)[i % options(p).length][0]]))]));
 const formats = Object.fromEntries(rows.filter((_, i) => i % 3 === 0).map(row => [idOf(row), 'hard']));
 const seeded = {[KEYS.csv]: csv(rows), [KEYS.layout]: {cases: [], cart: rows.map(idOf), designs, formats}};
 

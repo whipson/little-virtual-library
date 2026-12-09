@@ -1,3 +1,4 @@
+import {CLOTH} from './editions.js';
 /* ---------- palettes [spine, text, accent] and fonts ---------- */
 var PALSETS={
  'Literary':[['#2f3e46','#f2e8cf','#c8a86a'],['#7b2d26','#f6e7cb','#d9b26f'],['#e8dcc4','#2b2b2b','#a63d2f'],['#1f3a5f','#f0ebe0','#d1a054'],['#4a5d3a','#efe6d2','#d98b3a']],
@@ -53,6 +54,15 @@ var BOLDPALS={
 export var BOLD=[];
 Object.keys(BOLDPALS).forEach(function(g){BOLDPALS[g].forEach(function(p,i){BOLD.push({key:g+' '+(i+1),group:g,bg:p[0],fg:p[1],ac:p[2]});});});
 PALETTES=PALETTES.concat(BOLD);
+/* Editions palettes, also added last: black and white, and six cloth colours with a foil-like accent. */
+var EDPALS={
+ 'Monochrome':[['#0e0e0e','#f8f6f0','#f8f6f0'],['#f8f6f0','#0e0e0e','#0e0e0e']],
+ 'Clothbound':[['#1f5f5b','#f3ead2','#e0c274'],['#6e1f2c','#f6ead6','#d9b46c'],['#1f2f5a','#f2ecdd','#c9a24d'],['#2e5236','#f1ead6','#d8b45a'],['#b9812c','#1d1608','#fff1cf'],['#6b3a5e','#f4e8ee','#e3bf7a']]
+};
+var MONONAMES=['Black with white','White with black'];
+export var EDITIONS=[];
+Object.keys(EDPALS).forEach(function(g){EDPALS[g].forEach(function(p,i){EDITIONS.push({key:g==='Monochrome'?MONONAMES[i]:g+' '+(i+1),group:g,edition:true,bg:p[0],fg:p[1],ac:p[2]});});});
+PALETTES=PALETTES.concat(EDITIONS);
 /* [key, name, family] */
 var SPINE_TYPES=[['side','Sideways'],['surname','Sideways, surname only'],['title','Title only'],['stacked','Stacked title only'],['caps','Spaced capitals'],['initials','Title and author initials']];
 var COVER_TYPES=[['centred','Centred','Classic'],['left','Left-set','Contemporary'],['author','Author first','Classic'],['stacked','Large stacked words','Contemporary'],['caps','Spaced capitals','Classic'],['label','Boxed label','Classic'],['band','Title band','Contemporary'],['vertical','Sideways title','Contemporary']];
@@ -62,10 +72,15 @@ var SPINE_MOTIFS=[['plain','Plain']].concat(
 var COVER_MOTIFS=[['plain','Plain']].concat(
   ['Rings','Bars','Diagonals','Peaks','Sunburst','Dots','Waves','Frame and diamond','Arches','Mosaic','Starfield','Deco fan','Lattice','Laurel'].map(function(n,i){return ['c'+i,n,'Classic'];}),
   ['Blobs','Orbs','Rising circles','Quarter circles','Dunes','Blocks','Sunset stripes','Checkerboard','Petals'].map(function(n,i){return ['m'+i,n,'Contemporary'];}));
+/* appended last: the "Editions" family */
+SPINE_MOTIFS=SPINE_MOTIFS.concat([['blackclassic','Black classic','Editions']],CLOTH.map(function(n,i){return ['cloth'+i,'Clothbound '+n.toLowerCase(),'Editions'];}));
+COVER_MOTIFS=COVER_MOTIFS.concat([['e0','Black classic','Editions']],CLOTH.map(function(n,i){return ['e'+(i+1),'Clothbound '+n.toLowerCase(),'Editions'];}));
 export var PARTS={
   font:{name:'Font',list:ALLFONTS.map(function(f,i){return [fontName(f),fontName(f),i<FONTS.length?'Classic':'Contemporary'];})},
-  pal:{name:'Palette',list:PALETTES.map(function(p){return [p.key,p.key,p.modern?'Contemporary':'Classic'];})},
+  pal:{name:'Palette',list:PALETTES.map(function(p){return [p.key,p.key,p.modern?'Contemporary':p.edition?'Editions':'Classic'];})},
   spineType:{name:'Typesetting',list:SPINE_TYPES},
+  spineName:{name:'Author name',list:[['short','Initial and surname'],['full','Full name']]},
+  spineOrder:{name:'Author position',list:[['below','Below the title'],['above','Above the title']]},
   spineMotif:{name:'Motif',list:SPINE_MOTIFS},
   coverType:{name:'Typesetting',list:COVER_TYPES},
   coverMotif:{name:'Motif',list:COVER_MOTIFS}

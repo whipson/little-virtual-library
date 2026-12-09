@@ -112,6 +112,10 @@ button:disabled:hover{background:#35271f}
 #editor input[type=text],#adder input{width:100%;font:500 14px var(--ui);color:var(--ink);background:#35271f;border:1px solid rgba(255,226,186,.14);border-radius:8px;padding:7px 10px}
 #editor .row,#adder .row{display:flex;gap:10px}
 #editor .row>div,#adder .row>div{flex:1;min-width:0}
+/* a date field has a minimum width of its own in Safari, wider than half the panel: let it shrink to its column */
+#adder input[type=date]{display:block;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;min-height:34px}
+#adder input[type=date]::-webkit-date-and-time-value{min-width:0;text-align:left}
+#adder input[type=date]::-webkit-datetime-edit{padding:0}
 #editor select,#adder select{width:100%}
 .swatches{display:flex;flex-wrap:wrap;gap:6px}
 .swatches button{width:34px;height:34px;padding:0;background:var(--frame);border:2px solid rgba(255,255,255,.18)}
@@ -184,6 +188,9 @@ body:has(#restyle:not([hidden])) .book.selected::after{box-shadow:inset 0 0 0 2p
 .vol.set-band .cover .ct{top:17%;padding:9px 10%;line-height:1.08}
 .vol.set-vertical .cover .ct{writing-mode:vertical-rl;top:6%;bottom:15%;left:7%;right:auto;padding:0;text-align:left;line-height:1.02}
 .vol.set-vertical .cover .ca{left:38%;text-align:right;padding:0 7%;letter-spacing:.06em}
+.vol.cloth.set-left .cover .ct{top:14%;left:19%;right:17%}
+.vol.cloth.set-stacked .cover .ct{top:13%;padding:0 15%}
+.vol.cloth.set-vertical .cover .ct{left:17%;top:13%;bottom:auto;max-height:44%}
 .vol.set-left .cover .ca{text-align:left;padding:0 8%;letter-spacing:.04em;text-transform:none;font-size:9px}
 .info{flex:1;min-width:0;padding-right:20px}
 .info h2{font:400 24px/1.05 var(--display);margin:0 0 6px}
@@ -275,8 +282,9 @@ dd{margin:0}
   #detail,#restyle,#editor,#adder{left:0;right:0;bottom:0;width:auto;max-height:65%;border-radius:16px 16px 0 0;border-width:1px 0 0;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
 }
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
-  .bar{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:none}
-  .brand,  /* the message line floats, so it takes no height from the shelves */
+  .bar{grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-areas:none}
+  .brand{white-space:nowrap;overflow:visible}
+  /* the message line floats, so it takes no height from the shelves */
   .hint{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
   .hint:has(#msg:empty):not(:has(button)){display:none}
   #stylebtn{pointer-events:auto}

@@ -75,6 +75,14 @@ details.design
     button title="Shuffle palette" aria-label="Shuffle palette"
       "⟳"
     div.chips
+      button title="Black with white" aria-label="Black with white" aria-pressed="false" {background: linear-gradient(90deg, rgb(14, 14, 14) 0px, rgb(14, 14, 14) 50%, rgb(248, 246, 240) 50%, rgb(248, 246, 240) 72%, rgb(248, 246, 240) 72%)}
+      button title="White with black" aria-label="White with black" aria-pressed="false" {background: linear-gradient(90deg, rgb(248, 246, 240) 0px, rgb(248, 246, 240) 50%, rgb(14, 14, 14) 50%, rgb(14, 14, 14) 72%, rgb(14, 14, 14) 72%)}
+      button title="Clothbound 1" aria-label="Clothbound 1" aria-pressed="false" {background: linear-gradient(90deg, rgb(31, 95, 91) 0px, rgb(31, 95, 91) 50%, rgb(243, 234, 210) 50%, rgb(243, 234, 210) 72%, rgb(224, 194, 116) 72%)}
+      button title="Clothbound 2" aria-label="Clothbound 2" aria-pressed="false" {background: linear-gradient(90deg, rgb(110, 31, 44) 0px, rgb(110, 31, 44) 50%, rgb(246, 234, 214) 50%, rgb(246, 234, 214) 72%, rgb(217, 180, 108) 72%)}
+      button title="Clothbound 3" aria-label="Clothbound 3" aria-pressed="false" {background: linear-gradient(90deg, rgb(31, 47, 90) 0px, rgb(31, 47, 90) 50%, rgb(242, 236, 221) 50%, rgb(242, 236, 221) 72%, rgb(201, 162, 77) 72%)}
+      button title="Clothbound 4" aria-label="Clothbound 4" aria-pressed="false" {background: linear-gradient(90deg, rgb(46, 82, 54) 0px, rgb(46, 82, 54) 50%, rgb(241, 234, 214) 50%, rgb(241, 234, 214) 72%, rgb(216, 180, 90) 72%)}
+      button title="Clothbound 5" aria-label="Clothbound 5" aria-pressed="false" {background: linear-gradient(90deg, rgb(185, 129, 44) 0px, rgb(185, 129, 44) 50%, rgb(29, 22, 8) 50%, rgb(29, 22, 8) 72%, rgb(255, 241, 207) 72%)}
+      button title="Clothbound 6" aria-label="Clothbound 6" aria-pressed="false" {background: linear-gradient(90deg, rgb(107, 58, 94) 0px, rgb(107, 58, 94) 50%, rgb(244, 232, 238) 50%, rgb(244, 232, 238) 72%, rgb(227, 191, 122) 72%)}
       button title="Red 1" aria-label="Red 1" aria-pressed="false" {background: linear-gradient(90deg, rgb(224, 0, 0) 0px, rgb(224, 0, 0) 50%, rgb(255, 246, 236) 50%, rgb(255, 246, 236) 72%, rgb(255, 208, 0) 72%)}
       button title="Red 2" aria-label="Red 2" aria-pressed="false" {background: linear-gradient(90deg, rgb(176, 0, 20) 0px, rgb(176, 0, 20) 50%, rgb(255, 241, 230) 50%, rgb(255, 241, 230) 72%, rgb(255, 157, 138) 72%)}
       button title="Red 3" aria-label="Red 3" aria-pressed="false" {background: linear-gradient(90deg, rgb(255, 26, 10) 0px, rgb(255, 26, 10) 50%, rgb(23, 2, 0) 50%, rgb(23, 2, 0) 72%, rgb(255, 255, 255) 72%)}
@@ -184,6 +192,24 @@ details.design
     button title="Shuffle spine typesetting" aria-label="Shuffle spine typesetting"
       "⟳"
     label
+      "Author name"
+    select id="d-spineName" value="short"
+      option
+        "Initial and surname"
+      option
+        "Full name"
+    button title="Shuffle spine author name" aria-label="Shuffle spine author name"
+      "⟳"
+    label
+      "Author position"
+    select id="d-spineOrder" value="below"
+      option
+        "Below the title"
+      option
+        "Above the title"
+    button title="Shuffle spine author position" aria-label="Shuffle spine author position"
+      "⟳"
+    label
       "Motif"
     select id="d-spineMotif" value="sun"
       option
@@ -244,6 +270,17 @@ details.design
           "Checkerboard"
         option
           "Slanted block"
+      optgroup
+        option
+          "Black classic"
+        option
+          "Clothbound lattice"
+        option
+          "Clothbound scales"
+        option
+          "Clothbound fleurons"
+        option
+          "Clothbound foliage"
     button title="Shuffle spine motif" aria-label="Shuffle spine motif"
       "⟳"
     h3
@@ -322,5 +359,16 @@ details.design
           "Checkerboard"
         option
           "Petals"
+      optgroup
+        option
+          "Black classic"
+        option
+          "Clothbound lattice"
+        option
+          "Clothbound scales"
+        option
+          "Clothbound fleurons"
+        option
+          "Clothbound foliage"
     button title="Shuffle cover motif" aria-label="Shuffle cover motif"
       "⟳"

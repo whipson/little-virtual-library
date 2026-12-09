@@ -1,12 +1,12 @@
 <!-- The six design choices, for one book or several. An empty value means the books differ. -->
 <script>
   import {flushSync} from 'svelte';
-  import {ALLFONTS, BOLD, FONTS, PALETTES, PARTS, fontName} from './designs.js';
+  import {ALLFONTS, BOLD, EDITIONS, FONTS, PALETTES, PARTS, fontName} from './designs.js';
 
   /* values: the current choice of each part; chosen: the shared font and palette colours, if any */
   let {values, chosen, swatchesOpen=$bindable(), fontsOpen=$bindable(), onchoose, onshuffle, ontoggle=()=>{}}=$props();
   let fontList=$state();
-  const SWATCHES=BOLD.concat(PALETTES.filter(p=>BOLD.indexOf(p)<0));
+  const SWATCHES=EDITIONS.concat(BOLD,PALETTES.filter(p=>BOLD.indexOf(p)<0&&EDITIONS.indexOf(p)<0));
 
   const chip=p=>'background:linear-gradient(90deg,'+p.bg+' 0 50%,'+p.fg+' 50% 72%,'+p.ac+' 72%)';
   const face=f=>'font-family:"'+fontName(f)+'";font-weight:'+f.w;
@@ -75,6 +75,8 @@
     {/if}
     <h3>Spine</h3>
     {@render picker('spineType','spine typesetting')}
+    {@render picker('spineName','spine author name')}
+    {@render picker('spineOrder','spine author position')}
     {@render picker('spineMotif','spine motif')}
     <h3>Cover</h3>
     {@render picker('coverType','cover typesetting')}

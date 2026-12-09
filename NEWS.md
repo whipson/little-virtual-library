@@ -1,0 +1,138 @@
+# News
+
+What changed in each release of Virtual Library, newest first. The README covers how to use it.
+
+## v0.0.21
+
+- Fixed: held sideways on a phone, the "Virtual Library" title was pushed into the bottom-left corner and cut off
+- Fixed: in **Add book**, the Date read field no longer runs into the Rating field on iPhone
+- Spine layouts: **Author name** (initial and surname, or the full name) and **Author position** (below or above the title), set in the Design pickers; they combine with any typesetting and motif
+- New palettes: Black with white, White with black, and six Clothbound colours
+- New "Editions" designs for spines and covers, inspired by black-jacketed classics and cloth-bound editions: a **Black classic** motif and four **Clothbound** patterns (lattice, scales, fleurons, foliage)
+- Books you have already styled look exactly as before; the new choices are saved with the rest of the layout
+- Release notes moved out of the README into this file (`NEWS.md`)
+
+## v0.0.20
+
+- Removed the strip of arched windows above the shelves; the bookcases get that space
+
+## v0.0.19
+
+- With books selected, **Style N books** changes format, height, font, palette, typesetting or motif for all of them at once
+- Only the part you choose changes; where the books differ, the control reads "Mixed"
+- Undo takes back a change to several books in one step
+
+## v0.0.18
+
+- Sign in with Google from the ☰ menu to sync your library between devices
+- Changes are sent shortly after you make them, and picked up when you return to the app; offline changes go up later
+- If two devices both changed, you choose which library to keep; nothing is merged
+- The browser's own copy stays: the app works signed out and offline
+- Access is limited by the database rules in `firestore.rules`
+
+## v0.0.17
+
+- A phone layout: compact top bar, one bookcase across the screen held upright, panels as sheets
+- Pinching resizes the shelves only; panels and the top bar keep their size
+- Held sideways, the shelves take most of the screen and panels open at the side
+- Touch fixes: no leftover hover lift or long-press callout, narrower scroll edges while dragging, touch wording in How to use
+- Add to Home Screen, with its own icon; once opened online, the app also opens without a connection
+- On iPhone the home screen app keeps its own library: **Back up** elsewhere, then **Restore** inside it
+- Not yet on touch screens: selecting several books
+
+## v0.0.16
+
+- No visible changes: the interface is now built from Svelte 5 components that draw from one central store
+- Browser tests cover how the app looks and behaves
+- Saved libraries and backup files carry over unchanged
+
+## v0.0.15
+
+- No visible changes: the single page is split into modules under `src/`, built with Vite
+- Published with GitHub Pages on every push to `main`
+- Opening `index.html` straight from disk no longer works
+
+### Moving a library from an opened file to the website
+
+The website does not see what was saved while opening the file from disk. In the old copy (the `v0.0.14` branch has it) choose **Back up** from the ☰ menu, then choose **Restore** on the website.
+
+## v0.0.14
+
+- **Back up** downloads your books, hand-added books and layout as one JSON file
+- **Restore** loads that file, on this or another browser; replacing an existing library takes a second click
+- A ☰ menu holds arranging, adding a bookcase, importing, backup and restore, leaving a shorter top bar
+- The instructions moved from the bottom of the page into a **How to use** pop-up in the menu
+- **Add book** has an optional publication year (negative for BCE)
+
+## v0.0.13
+
+- More design options: 8 spine motifs, 7 cover motifs, 3 cover typesettings and 1 spine typesetting
+- 16 stronger palettes (four each of red, yellow, blue and green), listed first among the swatches
+- The font list shows each name in its own typeface
+- New look is removed; each part's shuffle button now draws from everything in its picker (Plain excepted)
+- Existing books are unchanged, including any look picked with New look before
+
+## v0.0.12
+
+- Add a book by hand: title, author, page count, date read and rating; it lands in the unshelved section
+- Hand-added books are kept through later CSV imports, and can be removed from their book details
+- Warmer, softer look: umber walls, lamplight, muted book colours and gentler edges
+
+## v0.0.11
+
+- Drop a book (or a selection) anywhere away from the shelves to unshelve it; Undo brings it back
+- The unshelved section is always there as a drop target, and collapses to a single bar
+- Books can be reordered within the unshelved section
+
+## v0.0.10
+
+- Placards on any shelf: click the front edge of a shelf to add one, in a left, centre or right position
+- Faint plus marks show the free positions while you move or scroll, and fade when you pause
+- Click a placard to rename or remove it; drag it to another position, shelf or bookcase
+
+## v0.0.9
+
+- Each book's design is split into parts you can change in the book details: font and palette (shared by spine and cover), then typesetting and motif for the spine and for the cover
+- Pick a part from its list or shuffle it alone; New look still redeals everything
+
+## v0.0.8
+
+- A contemporary family of book designs alongside the classic one: flat colour, large soft shapes, gradients, bold modern type and left-set covers
+- About half of books take a contemporary look; the rest look as before. New look redraws from both
+
+## v0.0.7
+
+- Resize a book's height with a slider in the book details; it stops on tick marks so books can be matched, and Reset restores the original
+- Larger author names on spines: they turn upright or wrap when that reads bigger, falling back to the surname
+
+## v0.0.6
+
+- Each book can be a hardcover (rounded corners, visible boards) or a softcover (square corners, pages flush with the cover); choose in the book details
+- Books start as softcovers
+- More variety: new colour palettes, spine designs, cover patterns, ornaments and fonts (existing books are restyled)
+
+## v0.0.5
+
+- Titles in the book details no longer break in the middle of a word; the type shrinks to fit instead
+
+## v0.0.4
+
+- Bookcase style is split into material, finish and ornamentation
+- Materials: seven wood species, MDF, steel, and glass shelves on a metal frame
+- Finishes depend on the material: clear coat, stains, paint, powder coat or metal
+- Ornamentation (wood and MDF): crown and dentil moulding, pediments, fluted pilasters, corbels, beadboard back, plinth
+- v0.0.3 finishes carry over
+
+## v0.0.3
+
+- Separate bookcases in place of three long shelves, each with its own width, shelf count, finish and name plate
+- Add, reorder, remove and lock bookcases; arranging flows books across the unlocked ones
+- A v0.0.2 layout is carried over into standard bookcases
+- Multi-select: Shift+click for a range, Ctrl/⌘+click for single books, drag to move them together
+
+## v0.0.2
+
+- CSV import from a refined Goodreads export, replacing the generated sample books
+- Spine titles, half stars, BCE years, median width for blank page counts
+- Wall grows to fit the library; layout survives re-imports, with an unshelved cart for new books
+- Spine text shrinks to fit

@@ -1,3 +1,4 @@
+import {clothUrl} from './editions.js';
 import {look, readable, typeset} from './look.js';
 import {lastName, shortName} from './sorting.js';
 import {app, state} from './store.svelte.js';
@@ -27,7 +28,11 @@ export function buildSpine(b){
   el.setAttribute('aria-label',b.title+', '+b.author);
   el.title=b.title+' by '+b.author;
   el.style.cssText='width:'+w+'px;height:'+h+'px;background-color:'+L.bg+';color:'+L.fg;
-  function add(css,html){var d=document.createElement('div');d.style.cssText='position:absolute;'+css;if(html!=null)d.innerHTML=html;el.appendChild(d);return d;}
+  /* Author above the title: the whole design is drawn upside down, and each piece of text is turned back,
+     so every motif works both ways. Books with no author on the spine are left as they are. */
+  var above=L.spineOrder==='above'&&type!=='title'&&type!=='stacked',host=el,flip=above?';transform:scaleY(-1)':'';
+  if(above){host=document.createElement('div');host.style.cssText='position:absolute;inset:0;transform:scaleY(-1)';el.appendChild(host);}
+  function add(css,html){var d=document.createElement('div');d.style.cssText='position:absolute;'+css+(html!=null&&html.indexOf('<span')===0?flip:'');if(html!=null)d.innerHTML=html;host.appendChild(d);return d;}
   function spacing(){return type==='caps'?'text-transform:uppercase;letter-spacing:.08em;':'';}
   function vtext(y,len,text,maxFs,o){
     o=o||{};
@@ -53,14 +58,14 @@ export function buildSpine(b){
     }
     var t=best(type==='surname'?lastName(b.author):A);
     if(type==='initials')t={lines:[initials],side:false,fs:Math.min(max,wide*.84/(initials.length*f),len/1.1)};
-    else if(t.fs<8*u){var short=best(lastName(b.author));if(short.fs>t.fs)t=short;}
+    else if(t.fs<(full?5.5:8)*u){var short=best(lastName(b.author));if(short.fs>t.fs)t=short;}
     var css='font-family:'+font.name+';font-weight:'+font.w+';font-size:'+Math.max(t.fs,5.5*u)+'px;'+spacing()+'line-height:1.08;color:'+(o.color||L.fg)+';opacity:'+(o.op||1);
     var box='left:0;width:'+w+'px;top:'+y+'px;height:'+len+'px;display:flex;align-items:center;justify-content:center;overflow:hidden';
     if(t.side)add(box,'<span style="writing-mode:vertical-rl;white-space:nowrap;text-align:center;'+css+'">'+t.lines.map(esc).join('<br>')+'</span>');
     else add(box+';flex-direction:column;'+css,t.lines.map(function(x){return '<span style="white-space:nowrap">'+esc(x)+'</span>';}).join(''));
   }
-  function mark(y,size,color){add('left:'+((w-size)/2)+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px;'+markCss(L.mark,color,u));}
-  var T=b.spine,A=shortName(b.author);
+  function mark(y,size,color){add('left:'+((w-size)/2)+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px;'+markCss(L.mark,color,u)+flip);}
+  var T=b.spine,full=L.spineName==='full',A=full?b.author:shortName(b.author);
   var initials=b.author.split(/[\s.]+/).filter(Boolean).map(function(x){return x.charAt(0).toUpperCase();}).slice(0,3).join('');
   var noAuthor=type==='title'||type==='stacked';
   /* Title horizontally, one word per line; sideways if the words would be too small to read. */
@@ -139,8 +144,8 @@ export function buildSpine(b){
     edge:function(){
       add('left:0;top:0;bottom:0;width:'+(w*.18)+'px;background:'+L.ac);
       var inner='left:'+(w*.18)+'px;width:'+(w*.82)+'px;';
-      title(.07*h,.62*h,w*.55,{wf:.65}); el.lastChild.style.cssText+=';'+inner;
-      byline(.73*h,.22*h,{wf:.65,op:.85}); el.lastChild.style.cssText+=';'+inner;
+      title(.07*h,.62*h,w*.55,{wf:.65}); host.lastChild.style.cssText+=';'+inner;
+      byline(.73*h,.22*h,{wf:.65,op:.85}); host.lastChild.style.cssText+=';'+inner;
     },
     capped:function(){
       add('left:0;right:0;top:0;height:'+(.08*h)+'px;background:'+L.ac);
@@ -194,11 +199,36 @@ export function buildSpine(b){
       byline(.76*h,.2*h,{op:.85});
       add('left:0;right:0;bottom:'+(.025*h)+'px;height:'+u+'px;background:'+L.ac);
     },
+    blackclassic:function(){
+      var hair=Math.max(.8,.8*u),d=Math.min(w*.34,7*u);
+      add('left:'+(w*.12)+'px;right:'+(w*.12)+'px;top:'+(.045*h)+'px;height:'+hair+'px;background:'+L.ac);
+      title(.085*h,(noAuthor?.78:.55)*h,w*.64);
+      if(!noAuthor){
+        add('left:'+(w*.28)+'px;right:'+(w*.28)+'px;top:'+(.655*h)+'px;height:'+hair+'px;background:'+L.ac+';opacity:.8');
+        byline(.68*h,.2*h,{op:.9});
+      }
+      add('left:'+((w-d)/2)+'px;top:'+(.94*h-d/2)+'px;width:'+d+'px;height:'+d+'px;border-radius:50%;border:'+hair+'px solid '+L.ac);
+    },
     plain:function(){
       title(.06*h,(noAuthor?.88:.64)*h,w*.66);
       byline(.74*h,.22*h,{op:.85});
     }
   };
+  /* clothbound: a pattern over the whole spine, with the title and author on framed plates */
+  [0,1,2,3].forEach(function(kind){
+    layouts['cloth'+kind]=function(){
+      var tile=Math.max(7*u,Math.min(w*.55,14*u)),px=w*.1,pw=w*.8;
+      add('inset:0;background-color:'+L.bg+';background-image:'+clothUrl(kind,L.ac,tile)+';background-size:'+tile+'px '+tile+'px');
+      function plate(y,len){
+        add('left:'+px+'px;width:'+pw+'px;top:'+y+'px;height:'+len+'px;background:'+L.bg+';box-shadow:inset 0 0 0 '+u+'px '+L.ac+',inset 0 0 0 '+3*u+'px '+L.bg+',inset 0 0 0 '+4*u+'px '+L.ac);
+      }
+      if(noAuthor){plate(.08*h,.84*h);title(.11*h,.78*h,w*.55,{wf:.66});}
+      else{
+        plate(.07*h,.56*h);title(.1*h,.5*h,w*.55,{wf:.66});
+        plate(.67*h,.26*h);byline(.69*h,.22*h,{wf:.66});
+      }
+    };
+  });
   /* contemporary spines: flat colour and large soft shapes, no rules or frames */
   function shape(x,y,sw,sh,color,radius,extra){add('left:'+x+'px;top:'+y+'px;width:'+sw+'px;height:'+sh+'px;background:'+color+';border-radius:'+(radius||0)+(extra?';'+extra:''));}
   var modern={

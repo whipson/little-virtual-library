@@ -103,6 +103,24 @@ aside id="detail" role="dialog" aria-label="Book details"
       button title="Shuffle spine typesetting" aria-label="Shuffle spine typesetting"
         "⟳"
       label
+        "Author name"
+      select id="d-spineName" value="short"
+        option
+          "Initial and surname"
+        option
+          "Full name"
+      button title="Shuffle spine author name" aria-label="Shuffle spine author name"
+        "⟳"
+      label
+        "Author position"
+      select id="d-spineOrder" value="below"
+        option
+          "Below the title"
+        option
+          "Above the title"
+      button title="Shuffle spine author position" aria-label="Shuffle spine author position"
+        "⟳"
+      label
         "Motif"
       select id="d-spineMotif" value="sun"
         option
@@ -163,6 +181,17 @@ aside id="detail" role="dialog" aria-label="Book details"
             "Checkerboard"
           option
             "Slanted block"
+        optgroup
+          option
+            "Black classic"
+          option
+            "Clothbound lattice"
+          option
+            "Clothbound scales"
+          option
+            "Clothbound fleurons"
+          option
+            "Clothbound foliage"
       button title="Shuffle spine motif" aria-label="Shuffle spine motif"
         "⟳"
       h3
@@ -241,6 +270,17 @@ aside id="detail" role="dialog" aria-label="Book details"
             "Checkerboard"
           option
             "Petals"
+        optgroup
+          option
+            "Black classic"
+          option
+            "Clothbound lattice"
+          option
+            "Clothbound scales"
+          option
+            "Clothbound fleurons"
+          option
+            "Clothbound foliage"
       button title="Shuffle cover motif" aria-label="Shuffle cover motif"
         "⟳"
   div.acts
