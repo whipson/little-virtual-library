@@ -1,4 +1,4 @@
-<!-- The six design choices, for one book or several. An empty value means the books differ. -->
+<!-- The design choices, for one book or several. An empty value means the books differ. -->
 <script>
   import {flushSync} from 'svelte';
   import {ALLFONTS, BOLD, EDITIONS, FONTS, PALETTES, PARTS, fontName} from './designs.js';
@@ -75,6 +75,7 @@
     {/if}
     <h3>Spine</h3>
     {@render picker('spineType','spine typesetting')}
+    {@render picker('spineAuthor','spine author name')}
     {@render picker('spineOrder','spine author position')}
     {@render picker('spineMotif','spine motif')}
     <h3>Cover</h3>

@@ -2,6 +2,13 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.25
+
+- The spine **Typesetting** list is split in two: **Typesetting** (Sideways, Spaced capitals, Stacked) and a new **Author name** picker (Full name, Initial and surname, Surname only, Initials, No author), so any name style combines with any typesetting
+- Books you have already set up look exactly as before: each old typesetting (for example "Spaced capitals, full name" or "Stacked, with author") becomes the matching typesetting and author name. This also covers books that were never styled
+- "Title only" and "Stacked title only" are now the "No author" choice. Picking a new typesetting on a book that has no author on its spine keeps it that way until you choose an author name
+- Library copies saved by this version carry a format marker; an older copy of the app (such as a stale cached page) will show the new choices as plain typesetting and may drop the author name when it re-saves
+
 ## v0.0.24
 
 - New spine **Typesetting** option, "Stacked, with author": the title one word per line, as in "Stacked title only", with the author kept on the spine

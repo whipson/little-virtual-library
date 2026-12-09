@@ -1,4 +1,4 @@
-import {FILL, MAX_H, MIN_H, OLD_STORE, STORE, TEXT_DEFAULT, TEXT_SIZES} from './constants.js';
+import {DESIGNS_V, FILL, MAX_H, MIN_H, OLD_STORE, STORE, TEXT_DEFAULT, TEXT_SIZES} from './constants.js';
 import {PARTS, isOption} from './designs.js';
 import {styleOf} from './materials.js';
 import {byAuthor} from './sorting.js';
@@ -51,7 +51,7 @@ function copyPlaces(){return JSON.parse(JSON.stringify({cases:state.cases,cart:s
 export function snapshot(){app.undoStack.push(copyPlaces());if(app.undoStack.length>30)app.undoStack.shift();}
 export function layoutData(){
   var keys={};app.books.forEach(function(b){keys[b.id]=b.key;});
-  return plain({cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,sizes:state.sizes,designs:state.designs,keys:keys});
+  return plain({cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,sizes:state.sizes,designs:state.designs,designsV:DESIGNS_V,keys:keys});
 }
 export function save(){if(!app.books.length)return;try{localStorage.setItem(STORE,JSON.stringify(layoutData()));}catch(e){hooks.saveFailed();return;}hooks.saved();}
 export function isLayout(d){return !!d&&(Array.isArray(d.cases)||Array.isArray(d.shelves));}
@@ -73,6 +73,16 @@ function fromLongShelves(rows){
   });
   return cases;
 }
+/* Before v0.0.25 the spine typesetting also said how the author was named (v0.0.22 folded a separate Author name into it).
+   Each old value becomes the typesetting and author name that drew the same spine. A v0.0.21 `spineName: full` is read the same way. */
+var OLD_SPINE_TYPES={surname:['side','surname'],full:['side','full'],capsfull:['caps','full'],initials:['side','initials'],title:['side','none'],stacked:['stacked','none'],stackedby:['stacked','short']};
+function upgradeDesign(d){
+  var o=Object.assign({},d),t=d.spineType,full=d.spineName==='full';
+  if(OLD_SPINE_TYPES[t]){o.spineType=OLD_SPINE_TYPES[t][0];o.spineAuthor=OLD_SPINE_TYPES[t][1];}
+  else if(t==='side'||t==='caps'){o.spineAuthor=full?'full':'short';}
+  else if(!t&&full){o.spineType='side';o.spineAuthor='full';}
+  return o;
+}
 /* Fit a saved layout to the current book list: keep what still exists, send the rest to the cart. */
 export function restore(saved){
   app.undoStack=[];
@@ -87,12 +97,8 @@ export function restore(saved){
   Object.keys(saved.sizes||{}).forEach(function(old){var id=now(old),n=saved.sizes[old];if(id&&Number.isInteger(n)&&n>=0&&n<TEXT_SIZES.length&&n!==TEXT_DEFAULT)state.sizes[id]=n;});
   Object.keys(saved.designs||{}).forEach(function(old){
     var id=now(old);if(!id)return;
-    var d={};Object.keys(PARTS).forEach(function(k){var v=saved.designs[old][k];if(isOption(k,v))d[k]=v;});
-    /* v0.0.21 kept the full author name as its own choice; it is now part of the typesetting */
-    if(saved.designs[old].spineName==='full'){
-      var t=saved.designs[old].spineType;
-      if(!t||t==='side')d.spineType='full';else if(t==='caps')d.spineType='capsfull';
-    }
+    var raw=saved.designsV>=DESIGNS_V?saved.designs[old]:upgradeDesign(saved.designs[old]);
+    var d={};Object.keys(PARTS).forEach(function(k){var v=raw[k];if(isOption(k,v))d[k]=v;});
     state.designs[id]=d;
   });
   function keep(old){var id=now(old);if(!id||placed[id])return null;placed[id]=1;return id;}

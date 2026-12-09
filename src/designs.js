@@ -64,8 +64,10 @@ export var EDITIONS=[];
 Object.keys(EDPALS).forEach(function(g){EDPALS[g].forEach(function(p,i){EDITIONS.push({key:g==='Monochrome'?MONONAMES[i]:g+' '+(i+1),group:g,edition:true,bg:p[0],fg:p[1],ac:p[2]});});});
 PALETTES=PALETTES.concat(EDITIONS);
 /* [key, name, family] */
-/* Listed in the order the picker shows them, under headings. Nothing depends on this order: books store the key, and a dealt spine names its typesetting directly. */
-var SPINE_TYPES=[['side','Sideways','Sideways'],['surname','Sideways, surname only','Sideways'],['full','Sideways, full name','Sideways'],['caps','Spaced capitals','Spaced capitals'],['capsfull','Spaced capitals, full name','Spaced capitals'],['initials','Title and author initials','Title and initials'],['title','Title only','Title only'],['stacked','Stacked title only','Stacked'],['stackedby','Stacked, with author','Stacked']];
+/* Display order only: books store the key. Typesetting says how the title is set; the author's name is its own choice (SPINE_AUTHORS). */
+var SPINE_TYPES=[['side','Sideways'],['caps','Spaced capitals'],['stacked','Stacked']];
+/* how the author is named on the spine ('short' is the initial and surname every dealt spine uses; 'none' leaves the author off) */
+var SPINE_AUTHORS=[['full','Full name'],['short','Initial and surname'],['surname','Surname only'],['initials','Initials'],['none','No author']];
 var COVER_TYPES=[['centred','Centred','Classic'],['left','Left-set','Contemporary'],['author','Author first','Classic'],['stacked','Large stacked words','Contemporary'],['caps','Spaced capitals','Classic'],['label','Boxed label','Classic'],['band','Title band','Contemporary'],['vertical','Sideways title','Contemporary']];
 var SPINE_MOTIFS=[['plain','Plain']].concat(
   [['classic','Double rules'],['banded','Banded head'],['split','Split block'],['ornate','Framed'],['minimal','Single dot'],['label','Title label'],['raised','Raised bands'],['stripes','Triple stripes'],['edge','Side bar'],['capped','Capped'],['diamond','Diamond'],['stack','Short rule'],['pinstripe','Pinstripes'],['arch','Arched head'],['chevron','Chevrons'],['medallion','Medallion']].map(function(m){return m.concat('Classic');}),
@@ -80,6 +82,7 @@ export var PARTS={
   font:{name:'Font',list:ALLFONTS.map(function(f,i){return [fontName(f),fontName(f),i<FONTS.length?'Classic':'Contemporary'];})},
   pal:{name:'Palette',list:PALETTES.map(function(p){return [p.key,p.key,p.modern?'Contemporary':p.edition?'Editions':'Classic'];})},
   spineType:{name:'Typesetting',list:SPINE_TYPES},
+  spineAuthor:{name:'Author name',list:SPINE_AUTHORS},
   spineOrder:{name:'Author position',list:[['below','Below the title'],['above','Above the title']]},
   spineMotif:{name:'Motif',list:SPINE_MOTIFS},
   coverType:{name:'Typesetting',list:COVER_TYPES},
@@ -88,7 +91,7 @@ export var PARTS={
 export function isOption(part,v){return PARTS[part].list.some(function(o){return o[0]===v;});}
 /* A different option for one part, from anywhere in its picker. */
 export function shuffled(part,current){
-  var pool=PARTS[part].list.filter(function(o){return o[0]!==current&&o[0]!=='plain';});
+  var pool=PARTS[part].list.filter(function(o){return o[0]!==current&&o[0]!=='plain'&&o[0]!=='none';});
   return pool[Math.floor(Math.random()*pool.length)][0];
 }
 /* ---------- library data (from the CSV export) ---------- */

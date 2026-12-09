@@ -105,30 +105,28 @@ aside id="detail" role="dialog" aria-label="Book details"
       label
         "Typesetting"
       select id="d-spineType" value="side"
-        optgroup
-          option
-            "Sideways"
-          option
-            "Sideways, surname only"
-          option
-            "Sideways, full name"
-        optgroup
-          option
-            "Spaced capitals"
-          option
-            "Spaced capitals, full name"
-        optgroup
-          option
-            "Title and author initials"
-        optgroup
-          option
-            "Title only"
-        optgroup
-          option
-            "Stacked title only"
-          option
-            "Stacked, with author"
+        option
+          "Sideways"
+        option
+          "Spaced capitals"
+        option
+          "Stacked"
       button title="Shuffle spine typesetting" aria-label="Shuffle spine typesetting"
+        "⟳"
+      label
+        "Author name"
+      select id="d-spineAuthor" value="short"
+        option
+          "Full name"
+        option
+          "Initial and surname"
+        option
+          "Surname only"
+        option
+          "Initials"
+        option
+          "No author"
+      button title="Shuffle spine author name" aria-label="Shuffle spine author name"
         "⟳"
       label
         "Author position"

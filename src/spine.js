@@ -25,8 +25,8 @@ export function sizeOf(b){var i=state.sizes[b.id];return i==null?TEXT_DEFAULT:i;
 export function textScale(b){return TEXT_SIZES[sizeOf(b)];}
 export function buildSpine(b){
   var L=look(b),u=app.S,w=b.w*u,h=heightOf(b)*u,font=L.font,type=L.spineType,sc=textScale(b);
-  /* the typesetting also says how the author is named: full name for 'full' and 'capsfull' */
-  var caps=type==='caps'||type==='capsfull',full=type==='full'||type==='capsfull';
+  /* typesetting (sideways, spaced capitals, stacked) and the author's name (full, initial and surname, surname, initials, none) are separate choices */
+  var caps=type==='caps',au=L.spineAuthor,full=au==='full';
   if(caps)font={name:font.name,w:font.w,f:font.f*1.14,up:1};
   var el=document.createElement('div');
   el.className='book '+formatOf(b);
@@ -36,7 +36,7 @@ export function buildSpine(b){
   el.style.cssText='width:'+w+'px;height:'+h+'px;background-color:'+L.bg+';color:'+L.fg;
   /* Author above the title: the whole design is drawn upside down, and each piece of text is turned back,
      so every motif works both ways. Books with no author on the spine are left as they are. */
-  var above=L.spineOrder==='above'&&type!=='title'&&type!=='stacked',host=el,flip=above?';transform:scaleY(-1)':'';
+  var above=L.spineOrder==='above'&&au!=='none',host=el,flip=above?';transform:scaleY(-1)':'';
   if(above){host=document.createElement('div');host.style.cssText='position:absolute;inset:0;transform:scaleY(-1)';el.appendChild(host);}
   function add(css,html){var d=document.createElement('div');d.style.cssText='position:absolute;'+css+(html!=null&&html.indexOf('<span')===0?flip:'');if(html!=null)d.innerHTML=html;host.appendChild(d);return d;}
   function spacing(){return caps?'text-transform:uppercase;letter-spacing:.08em;':'';}
@@ -62,8 +62,8 @@ export function buildSpine(b){
       });
       return all.reduce(function(a,c){return c.fs>a.fs*1.05?c:a;});
     }
-    var t=best(type==='surname'?lastName(b.author):A);
-    if(type==='initials')t={lines:[initials],side:false,fs:Math.min(max,wide*.84/(initials.length*f),len/1.1)};
+    var t=best(au==='surname'?lastName(b.author):A);
+    if(au==='initials')t={lines:[initials],side:false,fs:Math.min(max,wide*.84/(initials.length*f),len/1.1)};
     else if(t.fs<(full?5.5:8)*u){var short=best(lastName(b.author));if(short.fs>t.fs)t=short;}
     var css='font-family:'+font.name+';font-weight:'+font.w+';font-size:'+Math.max(t.fs,5.5*u)*sc+'px;'+spacing()+'line-height:1.08;color:'+(o.color||L.fg)+';opacity:'+(o.op||1);
     var box='left:0;width:'+w+'px;top:'+y+'px;height:'+len+'px;display:flex;align-items:center;justify-content:center;overflow:hidden';
@@ -73,9 +73,9 @@ export function buildSpine(b){
   function mark(y,size,color){add('left:'+((w-size)/2)+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px;'+markCss(L.mark,color,u)+flip);}
   var T=b.spine,A=full?b.author:shortName(b.author);
   var initials=b.author.split(/[\s.]+/).filter(Boolean).map(function(x){return x.charAt(0).toUpperCase();}).slice(0,3).join('');
-  var noAuthor=type==='title'||type==='stacked';
+  var noAuthor=au==='none';
   /* Title horizontally, one word per line; sideways if the words would be too small to read.
-     'stacked' shows the title alone; 'stackedby' keeps the author below it (or above, per Author position). */
+     The author, if any, stays below it (or above, per Author position). */
   function stacked(y,len,color,wf){
     var words=(font.up?T.toUpperCase():T).split(' '),longest=Math.max.apply(null,words.map(function(x){return x.length;}));
     var f=font.f*(font.up?1.12:1);
@@ -88,7 +88,7 @@ export function buildSpine(b){
   /* A motif gives the title slot and the author slot; the typesetting decides what fills them. */
   function title(y,len,maxFs,o){
     o=o||{};
-    if((type==='stacked'||type==='stackedby')&&stacked(y,len,o.color,o.wf&&o.wf*1.05))return;
+    if(type==='stacked'&&stacked(y,len,o.color,o.wf&&o.wf*1.05))return;
     vtext(y,len,T,maxFs,o);
   }
   function byline(y,len,o){if(!noAuthor)author(y,len,o);}
@@ -171,7 +171,7 @@ export function buildSpine(b){
     stack:function(){
       /* a dealt stacked book whose words are too long for it falls back to double rules */
       if(type==='stacked'&&!(state.designs[b.id]||{}).spineType){
-        if(!stacked(.07*h,(noAuthor?.62:.6)*h)){type='side';noAuthor=false;layouts.classic();return;}
+        if(!stacked(.07*h,(noAuthor?.62:.6)*h)){type='side';if(!(state.designs[b.id]||{}).spineAuthor){au='short';noAuthor=false;}layouts.classic();return;}
       }else title(.07*h,.62*h,w*.62);
       add('left:'+(w*.25)+'px;width:'+(w*.5)+'px;top:'+(.72*h)+'px;height:'+(2*u)+'px;background:'+L.ac);
       if(noAuthor){var ms=Math.min(w*.4,9*u);mark(.8*h,ms,L.ac);}

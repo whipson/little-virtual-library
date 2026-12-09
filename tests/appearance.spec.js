@@ -18,11 +18,11 @@ test('first import: wall and unshelved section', async ({page}) => {
 
 /* One book per option of every design part, so every branch of the drawing code is on screen. */
 const parts = ['font', 'pal', 'spineType', 'spineMotif', 'coverType', 'coverMotif'];
-/* The Editions options (v0.0.21) and the full-name typesettings (v0.0.22) are left out, and the spine typesettings keep their v0.0.20 order, so these snapshots still prove that every earlier design draws as it did; editions.spec.js covers the new ones. */
-/* the spine typesettings in the order v0.0.20 listed them, whatever order the picker shows now */
+/* The Editions options (v0.0.21) are left out, and the spine typesettings are the six of v0.0.20, so these snapshots still prove that every earlier design draws as it did; editions.spec.js covers the new ones. */
+/* The spine typesettings are seeded as v0.0.20 saved them (no designsV), so this also proves that old saved designs are upgraded to spines that draw as before. */
 const FIRST_SIX = ['side', 'surname', 'title', 'stacked', 'caps', 'initials'];
 const options = p => p === 'spineType'
-  ? FIRST_SIX.map(k => PARTS[p].list.find(o => o[0] === k))
+  ? FIRST_SIX.map(k => [k])
   : PARTS[p].list.filter(o => o[2] !== 'Editions');
 const total = Math.max(...parts.map(p => options(p).length));
 const rows = records(total);

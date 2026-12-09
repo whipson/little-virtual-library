@@ -15,7 +15,8 @@ test('new design parts and options are offered', async ({page}) => {
   await library(page, rows);
   await book(page, ids[0]).click();
   await page.locator('#detail summary').click();
-  await expect(page.locator('#d-spineType option', {hasText: 'full name'})).toHaveText(['Sideways, full name', 'Spaced capitals, full name']);
+  await expect(page.locator('#d-spineType option')).toHaveText(['Sideways', 'Spaced capitals', 'Stacked']);
+  await expect(page.locator('#d-spineAuthor option')).toHaveText(['Full name', 'Initial and surname', 'Surname only', 'Initials', 'No author']);
   await expect(page.locator('#d-spineName')).toHaveCount(0);
   await expect(page.locator('#d-spineOrder option')).toHaveText(['Below the title', 'Above the title']);
   await expect(page.locator('#d-spineMotif option', {hasText: 'Black classic'})).toHaveCount(1);
@@ -26,18 +27,13 @@ test('new design parts and options are offered', async ({page}) => {
   expect(PALETTES.filter(p => p.group === 'Clothbound')).toHaveLength(6);
 });
 
-test('spine typesettings are grouped, with the sideways variants together', async ({page}) => {
+test('spine typesetting and author name are separate pickers, in that order (v0.0.25)', async ({page}) => {
   await library(page, rows);
   await book(page, ids[0]).click();
   await page.locator('#detail summary').click();
-  const groups = await page.locator('#d-spineType optgroup').evaluateAll(gs => gs.map(g => [g.label, [...g.querySelectorAll('option')].map(o => o.textContent)]));
-  expect(groups).toEqual([
-    ['Sideways', ['Sideways', 'Sideways, surname only', 'Sideways, full name']],
-    ['Spaced capitals', ['Spaced capitals', 'Spaced capitals, full name']],
-    ['Title and initials', ['Title and author initials']],
-    ['Title only', ['Title only']],
-    ['Stacked', ['Stacked title only', 'Stacked, with author']]
-  ]);
+  await expect(page.locator('#d-spineType optgroup')).toHaveCount(0);
+  const order = await page.locator('#detail .parts [data-part^="spine"]').evaluateAll(els => els.map(e => e.dataset.part));
+  expect(order).toEqual(['spineType', 'spineAuthor', 'spineOrder', 'spineMotif']);
 });
 
 test('full author name and author above the title', async ({page}) => {
@@ -49,7 +45,7 @@ test('full author name and author above the title', async ({page}) => {
   await book(page, id).click();
   await page.locator('#detail summary').click();
   await page.locator('#d-spineMotif').selectOption('classic');
-  await page.locator('#d-spineType').selectOption('full');
+  await page.locator('#d-spineAuthor').selectOption('full');
   await page.locator('#detail .x').click();
   const full = await textBoxes(page, id);
   expect(full.map(t => t.text).join(' ')).toMatch(/Ada Quill|Ada\s*Quill/i);
@@ -63,23 +59,57 @@ test('full author name and author above the title', async ({page}) => {
   const a = above.find(t => /Quill/i.test(t.text)), t = above.find(x => /Lighthouse/i.test(x.text));
   expect(a.top).toBeLessThan(t.top);
   const saved = (await stored(page)).designs[id];
-  expect(saved).toMatchObject({spineType: 'full', spineOrder: 'above'});
+  expect(saved).toMatchObject({spineAuthor: 'full', spineOrder: 'above'});
 });
 
-test('a v0.0.21 full-name choice becomes the matching typesetting', async ({page}) => {
-  await open(page, seeded({[ids[0]]: {spineName: 'full'}, [ids[1]]: {spineName: 'full', spineType: 'caps'}, [ids[2]]: {spineName: 'full', spineType: 'surname'}, [ids[3]]: {spineName: 'short', spineOrder: 'above'}}));
-  await expect(page.locator('#cartbooks .book')).toHaveCount(ids.length);
-  for (const [i, want] of [[0, 'full'], [1, 'capsfull'], [2, 'surname']]) {
-    await book(page, ids[i]).press('Enter');
+test('every pre-v0.0.25 typesetting becomes the typesetting and author name that drew the same spine', async ({page}) => {
+  const old = {side: ['side', 'short'], surname: ['side', 'surname'], full: ['side', 'full'], caps: ['caps', 'short'], capsfull: ['caps', 'full'], initials: ['side', 'initials'], title: ['side', 'none'], stacked: ['stacked', 'none'], stackedby: ['stacked', 'short']};
+  const keys = Object.keys(old);
+  const more = records(keys.length + 3), ids2 = more.map(idOf);
+  const designs = Object.fromEntries(keys.map((k, i) => [ids2[i], {spineType: k}]));
+  /* a v0.0.21 full-name choice, alone and with spaced capitals, and a design with no typesetting at all */
+  designs[ids2[keys.length]] = {spineName: 'full'};
+  designs[ids2[keys.length + 1]] = {spineName: 'full', spineType: 'caps'};
+  designs[ids2[keys.length + 2]] = {spineName: 'short', spineOrder: 'above'};
+  await open(page, {[KEYS.csv]: csv(more), [KEYS.layout]: {cases: [], cart: ids2, designs}});
+  await expect(page.locator('#cartbooks .book')).toHaveCount(ids2.length);
+  const want = keys.map(k => old[k]).concat([['side', 'full'], ['caps', 'full']]);
+  for (const [i, [type, name]] of want.entries()) {
+    await book(page, ids2[i]).press('Enter');
     if (i === 0) await page.locator('#detail summary').click(); /* the section stays open from one book to the next */
-    await expect(page.locator('#d-spineType')).toHaveValue(want);
+    await expect(page.locator('#d-spineType'), keys[i]).toHaveValue(type);
+    await expect(page.locator('#d-spineAuthor'), keys[i]).toHaveValue(name);
     await page.keyboard.press('Escape');
   }
+  const saved = (await stored(page)).designs[ids2[keys.length + 2]];
+  expect(saved).toEqual({spineOrder: 'above'});
+});
+
+test('a library saved by v0.0.25 is not upgraded again, and the two choices combine freely', async ({page}) => {
+  const id = ids[0];
+  /* stacked with the dealt author name (initial and surname) must stay stacked with an author, not become title only */
+  await open(page, {[KEYS.csv]: csv(rows), [KEYS.layout]: {cases: [], cart: ids, designsV: 2, designs: {[id]: {spineType: 'stacked', spineMotif: 'classic'}, [ids[1]]: {spineType: 'caps', spineAuthor: 'initials', spineMotif: 'classic'}}}});
+  const stackedText = (await textBoxes(page, id)).map(t => t.text).join(' ');
+  expect(stackedText).toMatch(/Quill/i);
+  await book(page, id).click();
+  await page.locator('#detail summary').click();
+  await expect(page.locator('#d-spineType')).toHaveValue('stacked');
+  await expect(page.locator('#d-spineAuthor')).toHaveValue('short');
+  await page.locator('#d-spineAuthor').selectOption('full');
+  await page.locator('#detail .x').click();
+  expect((await textBoxes(page, id)).map(t => t.text).join(' ')).toMatch(/Ada\s*Quill/i);
+  expect((await stored(page)).designsV).toBe(2);
+  const initials = (await textBoxes(page, ids[1])).map(t => t.text).join(' ');
+  expect(initials).not.toMatch(/Quill|Ada|Bartholomew/i);
+  await book(page, id).click();
+  await page.locator('#d-spineAuthor').selectOption('none');
+  await page.locator('#detail .x').click();
+  expect((await textBoxes(page, id)).map(t => t.text).join(' ')).not.toMatch(/Quill|Ada/i);
 });
 
 test('author position leaves books with no author on the spine alone', async ({page}) => {
   const id = ids[0];
-  await open(page, seeded({[id]: {spineType: 'title'}}));
+  await open(page, seeded({[id]: {spineAuthor: 'none'}}));
   const html = await book(page, id).evaluate(el => el.innerHTML);
   await page.evaluate(([k, id]) => {
     const l = JSON.parse(localStorage.getItem(k)); l.designs[id].spineOrder = 'above';
