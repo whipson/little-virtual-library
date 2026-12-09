@@ -15,7 +15,8 @@ test('new design parts and options are offered', async ({page}) => {
   await library(page, rows);
   await book(page, ids[0]).click();
   await page.locator('#detail summary').click();
-  await expect(page.locator('#d-spineName option')).toHaveText(['Initial and surname', 'Full name']);
+  await expect(page.locator('#d-spineType option', {hasText: 'full name'})).toHaveText(['Sideways, full name', 'Spaced capitals, full name']);
+  await expect(page.locator('#d-spineName')).toHaveCount(0);
   await expect(page.locator('#d-spineOrder option')).toHaveText(['Below the title', 'Above the title']);
   await expect(page.locator('#d-spineMotif option', {hasText: 'Black classic'})).toHaveCount(1);
   await expect(page.locator('#d-coverMotif option', {hasText: 'Clothbound foliage'})).toHaveCount(1);
@@ -33,9 +34,8 @@ test('full author name and author above the title', async ({page}) => {
 
   await book(page, id).click();
   await page.locator('#detail summary').click();
-  await page.locator('#d-spineType').selectOption('side');
   await page.locator('#d-spineMotif').selectOption('classic');
-  await page.locator('#d-spineName').selectOption('full');
+  await page.locator('#d-spineType').selectOption('full');
   await page.locator('#detail .x').click();
   const full = await textBoxes(page, id);
   expect(full.map(t => t.text).join(' ')).toMatch(/Ada Quill|Ada\s*Quill/i);
@@ -49,7 +49,18 @@ test('full author name and author above the title', async ({page}) => {
   const a = above.find(t => /Quill/i.test(t.text)), t = above.find(x => /Lighthouse/i.test(x.text));
   expect(a.top).toBeLessThan(t.top);
   const saved = (await stored(page)).designs[id];
-  expect(saved).toMatchObject({spineName: 'full', spineOrder: 'above'});
+  expect(saved).toMatchObject({spineType: 'full', spineOrder: 'above'});
+});
+
+test('a v0.0.21 full-name choice becomes the matching typesetting', async ({page}) => {
+  await open(page, seeded({[ids[0]]: {spineName: 'full'}, [ids[1]]: {spineName: 'full', spineType: 'caps'}, [ids[2]]: {spineName: 'full', spineType: 'surname'}, [ids[3]]: {spineName: 'short', spineOrder: 'above'}}));
+  await expect(page.locator('#cartbooks .book')).toHaveCount(ids.length);
+  for (const [i, want] of [[0, 'full'], [1, 'capsfull'], [2, 'surname']]) {
+    await book(page, ids[i]).press('Enter');
+    if (i === 0) await page.locator('#detail summary').click(); /* the section stays open from one book to the next */
+    await expect(page.locator('#d-spineType')).toHaveValue(want);
+    await page.keyboard.press('Escape');
+  }
 });
 
 test('author position leaves books with no author on the spine alone', async ({page}) => {

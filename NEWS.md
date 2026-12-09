@@ -2,6 +2,12 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.22
+
+- The author's full name is now part of the spine **Typesetting** list ("Sideways, full name" and "Spaced capitals, full name"), so the two no longer conflict; the separate **Author name** picker is gone
+- **Author position** (below or above the title) stays its own choice
+- A full-name choice made in v0.0.21 carries over to the matching typesetting
+
 ## v0.0.21
 
 - Fixed: held sideways on a phone, the "Virtual Library" title was pushed into the bottom-left corner and cut off

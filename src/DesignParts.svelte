@@ -75,7 +75,6 @@
     {/if}
     <h3>Spine</h3>
     {@render picker('spineType','spine typesetting')}
-    {@render picker('spineName','spine author name')}
     {@render picker('spineOrder','spine author position')}
     {@render picker('spineMotif','spine motif')}
     <h3>Cover</h3>

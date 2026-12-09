@@ -32,7 +32,7 @@ Click a book to pull it out, then open **Design**. Each choice can also be shuff
 
 - **Format**: hardcover or softcover. **Height**: a slider that stops on tick marks so books can be matched.
 - **Font** and **Palette** are shared by the spine and the cover. Palettes include strong reds, yellows, blues and greens, black with white, white with black, and cloth colours.
-- **Spine**: typesetting, author name (initial and surname, or full name), author position (below or above the title) and motif.
+- **Spine**: typesetting (including full author name), author position (below or above the title) and motif.
 - **Cover**: typesetting and motif.
 - **Editions** motifs, for black-jacketed classics and cloth-bound editions, are listed under their own heading in the motif pickers. Pair a **Black classic** motif with the black palette, or a **Clothbound** pattern with a cloth colour.
 - Select several books and choose **Style N books** to change any of these for all of them at once.

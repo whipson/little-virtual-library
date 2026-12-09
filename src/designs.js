@@ -64,7 +64,7 @@ export var EDITIONS=[];
 Object.keys(EDPALS).forEach(function(g){EDPALS[g].forEach(function(p,i){EDITIONS.push({key:g==='Monochrome'?MONONAMES[i]:g+' '+(i+1),group:g,edition:true,bg:p[0],fg:p[1],ac:p[2]});});});
 PALETTES=PALETTES.concat(EDITIONS);
 /* [key, name, family] */
-var SPINE_TYPES=[['side','Sideways'],['surname','Sideways, surname only'],['title','Title only'],['stacked','Stacked title only'],['caps','Spaced capitals'],['initials','Title and author initials']];
+var SPINE_TYPES=[['side','Sideways'],['surname','Sideways, surname only'],['title','Title only'],['stacked','Stacked title only'],['caps','Spaced capitals'],['initials','Title and author initials'],['full','Sideways, full name'],['capsfull','Spaced capitals, full name']];
 var COVER_TYPES=[['centred','Centred','Classic'],['left','Left-set','Contemporary'],['author','Author first','Classic'],['stacked','Large stacked words','Contemporary'],['caps','Spaced capitals','Classic'],['label','Boxed label','Classic'],['band','Title band','Contemporary'],['vertical','Sideways title','Contemporary']];
 var SPINE_MOTIFS=[['plain','Plain']].concat(
   [['classic','Double rules'],['banded','Banded head'],['split','Split block'],['ornate','Framed'],['minimal','Single dot'],['label','Title label'],['raised','Raised bands'],['stripes','Triple stripes'],['edge','Side bar'],['capped','Capped'],['diamond','Diamond'],['stack','Short rule'],['pinstripe','Pinstripes'],['arch','Arched head'],['chevron','Chevrons'],['medallion','Medallion']].map(function(m){return m.concat('Classic');}),
@@ -79,7 +79,6 @@ export var PARTS={
   font:{name:'Font',list:ALLFONTS.map(function(f,i){return [fontName(f),fontName(f),i<FONTS.length?'Classic':'Contemporary'];})},
   pal:{name:'Palette',list:PALETTES.map(function(p){return [p.key,p.key,p.modern?'Contemporary':p.edition?'Editions':'Classic'];})},
   spineType:{name:'Typesetting',list:SPINE_TYPES},
-  spineName:{name:'Author name',list:[['short','Initial and surname'],['full','Full name']]},
   spineOrder:{name:'Author position',list:[['below','Below the title'],['above','Above the title']]},
   spineMotif:{name:'Motif',list:SPINE_MOTIFS},
   coverType:{name:'Typesetting',list:COVER_TYPES},

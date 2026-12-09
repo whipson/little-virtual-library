@@ -21,7 +21,9 @@ export function formatOf(b){return state.formats[b.id]==='hard'?'hard':'soft';}
 export function heightOf(b){return state.heights[b.id]||b.h;}
 export function buildSpine(b){
   var L=look(b),u=app.S,w=b.w*u,h=heightOf(b)*u,font=L.font,type=L.spineType;
-  if(type==='caps')font={name:font.name,w:font.w,f:font.f*1.14,up:1};
+  /* the typesetting also says how the author is named: full name for 'full' and 'capsfull' */
+  var caps=type==='caps'||type==='capsfull',full=type==='full'||type==='capsfull';
+  if(caps)font={name:font.name,w:font.w,f:font.f*1.14,up:1};
   var el=document.createElement('div');
   el.className='book '+formatOf(b);
   el.dataset.id=b.id;el.tabIndex=0;el.setAttribute('role','button');
@@ -33,7 +35,7 @@ export function buildSpine(b){
   var above=L.spineOrder==='above'&&type!=='title'&&type!=='stacked',host=el,flip=above?';transform:scaleY(-1)':'';
   if(above){host=document.createElement('div');host.style.cssText='position:absolute;inset:0;transform:scaleY(-1)';el.appendChild(host);}
   function add(css,html){var d=document.createElement('div');d.style.cssText='position:absolute;'+css+(html!=null&&html.indexOf('<span')===0?flip:'');if(html!=null)d.innerHTML=html;host.appendChild(d);return d;}
-  function spacing(){return type==='caps'?'text-transform:uppercase;letter-spacing:.08em;':'';}
+  function spacing(){return caps?'text-transform:uppercase;letter-spacing:.08em;':'';}
   function vtext(y,len,text,maxFs,o){
     o=o||{};
     var t=typeset(text,len,w*(o.wf||.8),font,maxFs,u,o.noWrap);
@@ -65,7 +67,7 @@ export function buildSpine(b){
     else add(box+';flex-direction:column;'+css,t.lines.map(function(x){return '<span style="white-space:nowrap">'+esc(x)+'</span>';}).join(''));
   }
   function mark(y,size,color){add('left:'+((w-size)/2)+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px;'+markCss(L.mark,color,u)+flip);}
-  var T=b.spine,full=L.spineName==='full',A=full?b.author:shortName(b.author);
+  var T=b.spine,A=full?b.author:shortName(b.author);
   var initials=b.author.split(/[\s.]+/).filter(Boolean).map(function(x){return x.charAt(0).toUpperCase();}).slice(0,3).join('');
   var noAuthor=type==='title'||type==='stacked';
   /* Title horizontally, one word per line; sideways if the words would be too small to read. */

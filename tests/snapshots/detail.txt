@@ -100,16 +100,11 @@ aside id="detail" role="dialog" aria-label="Book details"
           "Spaced capitals"
         option
           "Title and author initials"
+        option
+          "Sideways, full name"
+        option
+          "Spaced capitals, full name"
       button title="Shuffle spine typesetting" aria-label="Shuffle spine typesetting"
-        "⟳"
-      label
-        "Author name"
-      select id="d-spineName" value="short"
-        option
-          "Initial and surname"
-        option
-          "Full name"
-      button title="Shuffle spine author name" aria-label="Shuffle spine author name"
         "⟳"
       label
         "Author position"

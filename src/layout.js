@@ -87,6 +87,11 @@ export function restore(saved){
   Object.keys(saved.designs||{}).forEach(function(old){
     var id=now(old);if(!id)return;
     var d={};Object.keys(PARTS).forEach(function(k){var v=saved.designs[old][k];if(isOption(k,v))d[k]=v;});
+    /* v0.0.21 kept the full author name as its own choice; it is now part of the typesetting */
+    if(saved.designs[old].spineName==='full'){
+      var t=saved.designs[old].spineType;
+      if(!t||t==='side')d.spineType='full';else if(t==='caps')d.spineType='capsfull';
+    }
     state.designs[id]=d;
   });
   function keep(old){var id=now(old);if(!id||placed[id])return null;placed[id]=1;return id;}
