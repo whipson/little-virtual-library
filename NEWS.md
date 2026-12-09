@@ -2,6 +2,17 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.26
+
+- New **Copy style** button in a book's details: it picks up that book's look, then tapping other books gives it to them (the style brush). It works by touch, so it is the way to style several books on a phone, where selecting several books is not available
+- While the brush is on, a bar shows the copied style (font, colours) with chips for what to give: **Font**, **Palette**, **Spine**, **Cover**, **Format** and **Text size** are on; **Height** is off until you switch it on. Your chips are remembered for the next copy. **Done** or Esc puts the brush down
+- Each tap is one Undo step. Tapping the book the style came from does nothing; the book itself is never changed
+- A book that was only ever dealt its design copies exactly as it looks, because the style is written onto each book as explicit choices. One limit: a dealt book whose colours were randomly swapped (about one in six classic books) gives its palette's usual colours, as palettes have no swapped version
+- With a mouse: Shift or Ctrl/⌘+click still selects books while the brush is on, and the bar offers **Apply to N selected**; **Paste copied style** is also in Style N books
+- A book's width is never copied: it follows page count
+- The copied style is not saved: it is gone when the page reloads. No saved data changes, so libraries, backups and synced copies load as before
+- Sideways on a phone the message line sits under the bar rather than over it while the brush is on
+
 ## v0.0.25
 
 - The spine **Typesetting** list is split in two: **Typesetting** (Sideways, Spaced capitals, Stacked) and a new **Author name** picker (Full name, Initial and surname, Surname only, Initials, No author), so any name style combines with any typesetting

@@ -2,6 +2,7 @@ import {flushSync} from 'svelte';
 
 import {moveToShelf, unshelve} from './actions.js';
 import {closeEditor} from './bookcases.js';
+import {brushApply} from './brush.js';
 import {closeDetail, openDetail} from './detail.js';
 import {scroller, wall} from './dom.js';
 import {hasRoomFor, locate, usedUnits} from './layout.js';
@@ -156,7 +157,9 @@ export function setupDrag(){
     if(!app.drag)return;
     if(!app.drag.started){
       var d=app.drag;clearTimeout(d.timer);app.drag=null;
+      /* with the style brush on, a plain tap gives the style; Shift or Ctrl/Cmd still select */
       if(d.range||d.toggle)selectClick(d.id,d.range,d.toggle);
+      else if(app.brush)brushApply(d.id);
       else{clearSelection();app.anchor=d.id;openDetail(d.id);}
       return;
     }

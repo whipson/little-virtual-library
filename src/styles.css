@@ -87,6 +87,9 @@ button:disabled:hover{background:#35271f}
 .book.selected{transform:translateY(calc(-7px*var(--S)))}
 .book.selected::after{box-shadow:inset 0 0 0 2px var(--lamp),inset 0 0 0 100px rgba(255,207,122,.25)}
 .book.dragging{display:none}
+/* the style brush: a book that has just taken a style glows briefly */
+.book.flash::after{animation:brushed .8s ease-out}
+@keyframes brushed{from{box-shadow:inset 0 0 0 2px var(--lamp),inset 0 0 0 100px rgba(255,207,122,.55)}to{box-shadow:inset 0 0 0 0 transparent,inset 0 0 0 100px rgba(255,207,122,0)}}
 /* hardcover: rounded corners, and a groove each side where the boards hinge on the spine */
 .book.hard{border-radius:calc(8px*var(--S)) calc(8px*var(--S)) calc(4px*var(--S)) calc(4px*var(--S))}
 .book.hard::after{border-radius:inherit;background:
@@ -103,6 +106,15 @@ button:disabled:hover{background:#35271f}
 .gap{flex:none;border:1.5px dashed var(--lamp);border-bottom:0;border-radius:2px 2px 0 0;background:rgba(255,207,122,.1)}
 .book.ghost{position:fixed;left:0;top:0;will-change:translate;z-index:60;pointer-events:none;transform:rotate(-2deg);box-shadow:0 16px 28px rgba(0,0,0,.55);transition:none;cursor:grabbing}
 
+/* the style brush bar: sits above the message line while a copied style waits to be given out */
+#brush{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 16px;background:var(--panel);border-top:2px solid var(--lamp)}
+#brush[hidden]{display:none}
+#brush .from{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 260px;font-size:13px}
+#brush .from .t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#brush .swatch{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:5px;border:1px solid rgba(255,255,255,.22);font-style:normal;font-size:19px;line-height:1}
+#brush .parts2{display:flex;flex-wrap:wrap;gap:6px}
+#brush .parts2 button[aria-pressed="true"]{background:var(--lamp);color:#2a1d05;border-color:var(--lamp)}
+#brush .parts2 button[aria-pressed="true"]:hover{background:#ffd18d}
 .hint{flex:none;min-height:30px;padding:6px 16px;font-size:12px;color:var(--muted);background:var(--panel);border-top:1px solid rgba(255,255,255,.08)}
 
 #detail,#restyle,#editor,#adder{position:fixed;right:16px;bottom:44px;width:min(350px,calc(100vw - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 22px 56px rgba(0,0,0,.6);padding:16px;z-index:40;animation:rise .22s ease}
@@ -265,6 +277,11 @@ dd{margin:0}
   #baybtns button{flex:none;min-width:36px}
   #menu{max-height:calc(100dvh - 70px);overflow:auto}
   #menu button{flex:none}
+  #brush{padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left))}
+  #brush button{min-height:36px;white-space:nowrap}
+  #brush .from{flex:0 1 auto}
+  #brush .parts2{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  #brush .parts2 button{flex:none}
   .hint{padding-bottom:max(6px,env(safe-area-inset-bottom))}
   .cart{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
   .cart-bar{min-height:32px}
@@ -279,6 +296,7 @@ dd{margin:0}
   #bays{grid-area:bays}
   .zoom{grid-area:zoom}
     /* one bookcase to a screen: a swipe settles on the next one (not while something is being dragged) */
+  #brush .from,#brush .parts2{flex:1 1 100%}
   .scroller{scroll-snap-type:x proximity}
   .case{scroll-snap-align:center}
   body:has(.ghost) .scroller,.scroller.zoomed{scroll-snap-type:none}
@@ -290,6 +308,8 @@ dd{margin:0}
   .brand{white-space:nowrap;overflow:visible}
   /* the message line floats, so it takes no height from the shelves */
   .hint{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
+  /* with the style brush on, the message line sits under its bar instead of floating over it */
+  body:has(#brush:not([hidden])) .hint{position:static}
   .hint:has(#msg:empty):not(:has(button)){display:none}
   #stylebtn{pointer-events:auto}
   #detail,#restyle,#editor,#adder{left:auto;right:0;top:0;bottom:0;width:min(350px,55vw);max-height:none;z-index:75;border-radius:16px 0 0 16px;overscroll-behavior:contain;padding-right:max(16px,env(safe-area-inset-right))}

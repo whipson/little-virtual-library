@@ -214,6 +214,18 @@ export function resetDesigns(ids){
   ids.forEach(function(id){Object.keys(state.designs[id]||{}).forEach(function(part){before=before.concat(setEach([id],'designs',part,null));});});
   keepChange(before);
 }
+/* Give every book in ids a copied style: {designs:{part:value}, format, height, size}, where a missing
+   format, height or size is left alone. One Undo step. Returns how many books actually changed. */
+export function applyStyle(ids,style){
+  var before=[];
+  Object.keys(style.designs).forEach(function(part){before=before.concat(setEach(ids,'designs',part,style.designs[part]));});
+  if(style.format)before=before.concat(setEach(ids,'formats',null,style.format));
+  if(style.height!=null)before=before.concat(setEach(ids,'heights',null,style.height));
+  if(style.size!=null)before=before.concat(setEach(ids,'sizes',null,sizeValue(style.size)));
+  keepChange(before);
+  var changed={};before.forEach(function(x){changed[x.id]=1;});
+  return Object.keys(changed).length;
+}
 export function resetSizes(ids){keepChange(setEach(ids,'sizes',null,null));}
 var sizing=null;
 export function previewSizes(ids,i){

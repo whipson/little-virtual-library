@@ -23,6 +23,10 @@ class App {
   anchor=$state(null);
   /* whether the panel for styling the selected books is open */
   styling=$state(false);
+  /* the style brush: a copied style waiting to be given out (null when off), and the book that just took it, for a brief flash.
+     Held in memory only; it is not part of the saved library */
+  brush=$state(null);
+  flash=$state(null);
   /* the status line, the bookcase nearest the middle, and a restore waiting to be confirmed */
   message=$state.raw({text:''});
   bay=$state(0);

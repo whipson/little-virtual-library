@@ -9,6 +9,7 @@
   import {closeDetail} from './detail.js';
   import {caseName, locate} from './layout.js';
   import {look, partValue, partValues} from './look.js';
+  import {copyStyle} from './brush.js';
   import {bookEl, fitDetail, render} from './render.js';
   import HeightSlider from './HeightSlider.svelte';
   import TextSizeSlider from './TextSizeSlider.svelte';
@@ -104,6 +105,7 @@
         {:else}
           <button data-act="place" onclick={()=>act('place')}>Put on a shelf</button>
         {/if}
+        <button data-act="copy" title="Copy this book's style, then tap other books to give it to them" onclick={()=>copyStyle(book.id)}>Copy style</button>
         <button data-act="dealt" disabled={!layout.designs[book.id]} onclick={()=>act('dealt')}>Undo design choices</button>
         {#if book.added}
           <button data-act="delete" onclick={()=>act('delete')}>{app.confirmRemove?'Click again to remove':'Remove book'}</button>

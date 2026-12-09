@@ -20,6 +20,6 @@
 </script>
 
 {#if book}
-  <div bind:this={el} class={['book',formatOf(book)]} class:pulled={app.pulled===id} class:selected={!!app.selected[id]} class:dragging={!!app.dragging[id]}
+  <div bind:this={el} class={['book',formatOf(book)]} class:pulled={app.pulled===id} class:selected={!!app.selected[id]} class:dragging={!!app.dragging[id]} class:flash={app.flash===id}
     data-id={id} tabindex="0" role="button" aria-label={book.title+', '+book.author} title={book.title+' by '+book.author}></div>
 {/if}

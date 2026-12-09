@@ -1,6 +1,7 @@
 <!-- Styling every selected book at once. Each control changes only its own part; Undo covers it. -->
 <script>
   import {commitHeights, commitSizes, previewHeights, previewSizes, resetDesigns, resetHeights, resetSizes, setDesigns, setFormats} from './actions.js';
+  import {giveStyle} from './brush.js';
   import DesignParts from './DesignParts.svelte';
   import {shuffled} from './designs.js';
   import HeightSlider from './HeightSlider.svelte';
@@ -62,6 +63,7 @@
       <DesignParts {values} {chosen} bind:swatchesOpen bind:fontsOpen onchoose={choose} onshuffle={shuffle}/>
     </div>
     <div class="acts">
+      <button data-act="paste" disabled={!app.brush} title={app.brush?'Give these books the style copied from '+app.brush.title:'Copy a style from a book\'s details first'} onclick={()=>giveStyle(ids)}>Paste copied style</button>
       <button data-act="dealt" disabled={!books.some(b=>layout.designs[b.id])} onclick={()=>{resetDesigns(ids);render();}}>Undo design choices</button>
     </div>
   {/if}

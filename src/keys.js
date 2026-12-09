@@ -1,6 +1,7 @@
 /* The page's keyboard handler: what Escape, Enter, space and the arrow keys do, in one place.
    Keys that only matter inside one control (a bookcase's name, the height slider) stay with that component. */
 import {closeEditor} from './bookcases.js';
+import {brushApply, endBrush} from './brush.js';
 import {closeDetail, openDetail} from './detail.js';
 import {endDrag} from './drag.js';
 import {endPlacardDrag, placardKey} from './placards.js';
@@ -13,7 +14,9 @@ function escape(){
   if(screen.topbar.menuIsOpen()){screen.topbar.closeMenu();screen.topbar.focusMenuButton();return;}
   if(app.drag&&app.drag.started){endDrag(false);return;}
   if(app.plDrag&&app.plDrag.started){endPlacardDrag(false);return;}
-  /* the first press puts the styling panel away and keeps the books selected */
+  /* the first press puts the style brush down */
+  if(app.brush){endBrush();return;}
+  /* then the styling panel goes away and keeps the books selected */
   if(app.styling){closeStyling();return;}
   closeDetail();closeEditor();clearSelection();
 }
@@ -27,7 +30,7 @@ function press(e){
   if(tn==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='ArrowLeft')walk(-1);
   else if(e.key==='ArrowRight')walk(1);
-  else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('book'))openDetail(e.target.dataset.id);
+  else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('book')){if(app.brush)brushApply(e.target.dataset.id);else openDetail(e.target.dataset.id);}
   else return;
   e.preventDefault();
 }

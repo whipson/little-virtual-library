@@ -24,6 +24,7 @@
     <li>Drop it away from the shelves to unshelve it.</li>
     <li class="mouse-only">Shift+click selects a range; Ctrl/⌘+click picks single books.</li>
     <li class="mouse-only">With books selected, use Style at the bottom to restyle them together.</li>
+    <li>To copy one book’s style to others, open it and choose Copy style, then tap the books that should match. Done stops.</li>
   </ul>
   <h3>Shelves</h3>
   <ul>

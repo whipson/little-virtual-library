@@ -36,6 +36,7 @@ Click a book to pull it out, then open **Design**. Each choice can also be shuff
 - **Cover**: typesetting and motif.
 - **Editions** motifs, for black-jacketed classics and cloth-bound editions, are listed under their own heading in the motif pickers. Pair a **Black classic** motif with the black palette, or a **Clothbound** pattern with a cloth colour.
 - Select several books and choose **Style N books** to change any of these for all of them at once.
+- **Copy style** (in a book's details) picks up that book's look; then tap other books to give it to them. Chips choose what is copied: font, palette, spine, cover, format and text size (height is off at first). Done or Esc puts the brush down; each tap is one Undo step. Shift or Ctrl/⌘+click still selects books, and then **Apply to N selected** (or **Paste copied style** in Style N books) styles them together. Width always follows page count.
 - **Undo design choices** returns a book to the design it was dealt.
 
 ## On a phone
