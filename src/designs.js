@@ -64,7 +64,8 @@ export var EDITIONS=[];
 Object.keys(EDPALS).forEach(function(g){EDPALS[g].forEach(function(p,i){EDITIONS.push({key:g==='Monochrome'?MONONAMES[i]:g+' '+(i+1),group:g,edition:true,bg:p[0],fg:p[1],ac:p[2]});});});
 PALETTES=PALETTES.concat(EDITIONS);
 /* [key, name, family] */
-var SPINE_TYPES=[['side','Sideways'],['surname','Sideways, surname only'],['title','Title only'],['stacked','Stacked title only'],['caps','Spaced capitals'],['initials','Title and author initials'],['full','Sideways, full name'],['capsfull','Spaced capitals, full name']];
+/* Listed in the order the picker shows them, under headings. Nothing depends on this order: books store the key, and a dealt spine names its typesetting directly. */
+var SPINE_TYPES=[['side','Sideways','Sideways'],['surname','Sideways, surname only','Sideways'],['full','Sideways, full name','Sideways'],['caps','Spaced capitals','Spaced capitals'],['capsfull','Spaced capitals, full name','Spaced capitals'],['initials','Title and author initials','Title and initials'],['title','Title only','Title only'],['stacked','Stacked title only','Title only']];
 var COVER_TYPES=[['centred','Centred','Classic'],['left','Left-set','Contemporary'],['author','Author first','Classic'],['stacked','Large stacked words','Contemporary'],['caps','Spaced capitals','Classic'],['label','Boxed label','Classic'],['band','Title band','Contemporary'],['vertical','Sideways title','Contemporary']];
 var SPINE_MOTIFS=[['plain','Plain']].concat(
   [['classic','Double rules'],['banded','Banded head'],['split','Split block'],['ornate','Framed'],['minimal','Single dot'],['label','Title label'],['raised','Raised bands'],['stripes','Triple stripes'],['edge','Side bar'],['capped','Capped'],['diamond','Diamond'],['stack','Short rule'],['pinstripe','Pinstripes'],['arch','Arched head'],['chevron','Chevrons'],['medallion','Medallion']].map(function(m){return m.concat('Classic');}),

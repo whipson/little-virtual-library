@@ -2,6 +2,11 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.23
+
+- The spine **Typesetting** list is grouped under headings (Sideways, Spaced capitals, Title and initials, Title only), so the variants sit together
+- Display only: saved libraries, backups and synced copies are unchanged
+
 ## v0.0.22
 
 - The author's full name is now part of the spine **Typesetting** list ("Sideways, full name" and "Spaced capitals, full name"), so the two no longer conflict; the separate **Author name** picker is gone

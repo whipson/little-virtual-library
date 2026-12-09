@@ -177,22 +177,26 @@ details.design
     label
       "Typesetting"
     select id="d-spineType" value="side"
-      option
-        "Sideways"
-      option
-        "Sideways, surname only"
-      option
-        "Title only"
-      option
-        "Stacked title only"
-      option
-        "Spaced capitals"
-      option
-        "Title and author initials"
-      option
-        "Sideways, full name"
-      option
-        "Spaced capitals, full name"
+      optgroup
+        option
+          "Sideways"
+        option
+          "Sideways, surname only"
+        option
+          "Sideways, full name"
+      optgroup
+        option
+          "Spaced capitals"
+        option
+          "Spaced capitals, full name"
+      optgroup
+        option
+          "Title and author initials"
+      optgroup
+        option
+          "Title only"
+        option
+          "Stacked title only"
     button title="Shuffle spine typesetting" aria-label="Shuffle spine typesetting"
       "⟳"
     label

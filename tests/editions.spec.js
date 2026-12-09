@@ -26,6 +26,19 @@ test('new design parts and options are offered', async ({page}) => {
   expect(PALETTES.filter(p => p.group === 'Clothbound')).toHaveLength(6);
 });
 
+test('spine typesettings are grouped, with the sideways variants together', async ({page}) => {
+  await library(page, rows);
+  await book(page, ids[0]).click();
+  await page.locator('#detail summary').click();
+  const groups = await page.locator('#d-spineType optgroup').evaluateAll(gs => gs.map(g => [g.label, [...g.querySelectorAll('option')].map(o => o.textContent)]));
+  expect(groups).toEqual([
+    ['Sideways', ['Sideways', 'Sideways, surname only', 'Sideways, full name']],
+    ['Spaced capitals', ['Spaced capitals', 'Spaced capitals, full name']],
+    ['Title and initials', ['Title and author initials']],
+    ['Title only', ['Title only', 'Stacked title only']]
+  ]);
+});
+
 test('full author name and author above the title', async ({page}) => {
   const id = ids[0]; /* Ada Quill */
   await open(page, seeded({}));
