@@ -5,6 +5,8 @@ export var STORE='virtual-library-v3', OLD_STORE='virtual-library-v2', DATA='vir
 export var SYNC='virtual-library-sync';
 /* Height limits for a spine: the tallest still clears the shelf above (214 less 8 of headroom). */
 export var MIN_H=140, MAX_H=206, TICK_H=6;
+/* Text size for a book's spine and cover: seven steps, the middle one being the usual size. */
+export var TEXT_SIZES=[.6,.75,.9,1,1.15,1.3,1.5], TEXT_DEFAULT=3;
 /* phones: held upright, or on their side. styles.css uses the same two queries. */
 export var UPRIGHT='(max-width:640px)', SIDEWAYS='(orientation:landscape) and (max-height:500px) and (pointer:coarse)';
 /* where the folded-or-open choice for the unshelved panel is kept */

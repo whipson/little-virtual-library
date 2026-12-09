@@ -1,5 +1,5 @@
 <script>
-  import {changeShelf, commitHeight, nudge, previewHeight, resetDesign, resetHeight, setDesign, setFormat, shelveAnywhere} from './actions.js';
+  import {changeShelf, commitHeight, commitSize, nudge, previewHeight, previewSize, resetDesign, resetHeight, resetSize, setDesign, setFormat, shelveAnywhere} from './actions.js';
   import {removeAdded} from './adding.js';
   import {stars, year} from './books.js';
   import {MAX_H, MIN_H} from './constants.js';
@@ -11,7 +11,8 @@
   import {look, partValue, partValues} from './look.js';
   import {bookEl, fitDetail, render} from './render.js';
   import HeightSlider from './HeightSlider.svelte';
-  import {formatOf, heightOf} from './spine.js';
+  import TextSizeSlider from './TextSizeSlider.svelte';
+  import {formatOf, heightOf, sizeOf} from './spine.js';
   /* renamed: a variable called `state` would clash with the $state rune */
   import {app, state as layout} from './store.svelte.js';
 
@@ -55,6 +56,7 @@
     else if(what==='place')app.lastStatus=shelveAnywhere(id);
     else if(what==='hard'||what==='soft')setFormat(id,what);
     else if(what==='autoh')resetHeight(id);
+    else if(what==='autotext')resetSize(id);
     else if(what==='dealt')resetDesign(id);
     render();
     const el=bookEl(id);
@@ -88,6 +90,7 @@
         {/each}
       </div>
       <HeightSlider value={heightOf(book)} canReset={!!layout.heights[book.id]} onslide={slide} oncommit={commitHeight} onreset={()=>act('autoh')}/>
+      <TextSizeSlider value={sizeOf(book)} canReset={layout.sizes[book.id]!=null} onslide={i=>{previewSize(book.id,i);render();}} oncommit={commitSize} onreset={()=>act('autotext')}/>
       <details class="design" bind:open={designOpen}>
         <summary>Design</summary>
         <DesignParts values={partValues(design)} chosen={design} bind:swatchesOpen bind:fontsOpen onchoose={choose} onshuffle={shuffle} ontoggle={()=>app.confirmRemove=false}/>

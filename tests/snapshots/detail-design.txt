@@ -195,8 +195,11 @@ details.design
       optgroup
         option
           "Title only"
+      optgroup
         option
           "Stacked title only"
+        option
+          "Stacked, with author"
     button title="Shuffle spine typesetting" aria-label="Shuffle spine typesetting"
       "⟳"
     label
@@ -280,6 +283,8 @@ details.design
           "Clothbound fleurons"
         option
           "Clothbound foliage"
+        option
+          "Windowed library"
     button title="Shuffle spine motif" aria-label="Shuffle spine motif"
       "⟳"
     h3
@@ -369,5 +374,7 @@ details.design
           "Clothbound fleurons"
         option
           "Clothbound foliage"
+        option
+          "Windowed library"
     button title="Shuffle cover motif" aria-label="Shuffle cover motif"
       "⟳"

@@ -3,7 +3,7 @@
   Nothing in this file touches the page: callers redraw afterwards.
 */
 import {buildBooks, readRecords, setBooks, titleKey} from './books.js';
-import {ADDED, CART_PREF, DATA, OLD_STORE, STORE} from './constants.js';
+import {ADDED, CART_PREF, DATA, OLD_STORE, STORE, TEXT_DEFAULT} from './constants.js';
 import {arrange, hasRoom, layoutData, loadSaved, locate, newCase, placardAt, restore, save, snapshot, takeOut, usedUnits} from './layout.js';
 import {styleOf} from './materials.js';
 import {SORTS, byAuthor} from './sorting.js';
@@ -88,7 +88,7 @@ export function removeBook(id){
   var b=app.byId[id];
   app.added=app.added.filter(function(o){return titleKey(o)!==titleKey({Title:b.title,Author:b.author});});
   keepAdded();takeOut(id);delete app.selected[id];if(app.anchor===id)app.anchor=null;
-  [state.variants,state.formats,state.heights,state.designs].forEach(function(m){delete m[id];});
+  [state.variants,state.formats,state.heights,state.sizes,state.designs].forEach(function(m){delete m[id];});
   app.undoStack.forEach(function(u){
     function other(x){return x!==id;}
     if(u.choices){u.choices=u.choices.filter(function(x){return x.id!==id;});return;}
@@ -161,6 +161,11 @@ export function setFormat(id,format){state.formats[id]=format;save();}
 export function previewHeight(id,height){state.heights[id]=height;}
 export function commitHeight(){save();}
 export function resetHeight(id){delete state.heights[id];save();}
+/* text size: a step number, where the default step is simply not stored */
+const sizeValue=i=>i===TEXT_DEFAULT?null:i;
+export function previewSize(id,i){if(i===TEXT_DEFAULT)delete state.sizes[id];else state.sizes[id]=i;}
+export function commitSize(){save();}
+export function resetSize(id){delete state.sizes[id];save();}
 export function setDesign(id,part,value){
   if(!state.designs[id])state.designs[id]={};
   state.designs[id][part]=value;
@@ -207,6 +212,17 @@ export function setDesigns(ids,part,value){keepChange(setEach(ids,'designs',part
 export function resetDesigns(ids){
   var before=[];
   ids.forEach(function(id){Object.keys(state.designs[id]||{}).forEach(function(part){before=before.concat(setEach([id],'designs',part,null));});});
+  keepChange(before);
+}
+export function resetSizes(ids){keepChange(setEach(ids,'sizes',null,null));}
+var sizing=null;
+export function previewSizes(ids,i){
+  if(!sizing)sizing={};
+  setEach(ids,'sizes',null,sizeValue(i)).forEach(function(old){if(!(old.id in sizing))sizing[old.id]=old;});
+}
+export function commitSizes(){
+  var before=sizing?Object.keys(sizing).map(function(id){return sizing[id];}):[];
+  sizing=null;
   keepChange(before);
 }
 export function resetHeights(ids){keepChange(setEach(ids,'heights',null,null));}

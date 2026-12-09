@@ -2,6 +2,14 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.24
+
+- New spine **Typesetting** option, "Stacked, with author": the title one word per line, as in "Stacked title only", with the author kept on the spine
+- The two stacked options now sit together under a "Stacked" heading
+- New **Windowed library** motif for spines and covers (under Editions), inspired by black-jacketed library classics: a small light window holding the title and author, and a ring device at the foot of the spine. Original drawing, no publisher name or logo
+- Cover titles and authors are now fitted inside a framed cover's margins, so a long word no longer runs into the frame (this was already the case before this release)
+- New **Text size** slider in the book panel and in Style books: seven steps (60% to 150%) that scale all the lettering on a book's spine and cover; Reset returns to the usual size. Saved with the layout; books you have not touched look exactly as before
+
 ## v0.0.23
 
 - The spine **Typesetting** list is grouped under headings (Sideways, Spaced capitals, Title and initials, Title only), so the variants sit together

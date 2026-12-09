@@ -1,13 +1,14 @@
 <!-- Styling every selected book at once. Each control changes only its own part; Undo covers it. -->
 <script>
-  import {commitHeights, previewHeights, resetDesigns, resetHeights, setDesigns, setFormats} from './actions.js';
+  import {commitHeights, commitSizes, previewHeights, previewSizes, resetDesigns, resetHeights, resetSizes, setDesigns, setFormats} from './actions.js';
   import DesignParts from './DesignParts.svelte';
   import {shuffled} from './designs.js';
   import HeightSlider from './HeightSlider.svelte';
+  import TextSizeSlider from './TextSizeSlider.svelte';
   import {look, partValues} from './look.js';
   import {render} from './render.js';
   import {closeStyling, selection} from './selection.js';
-  import {formatOf, heightOf} from './spine.js';
+  import {formatOf, heightOf, sizeOf} from './spine.js';
   /* renamed: a variable called `state` would clash with the $state rune */
   import {app, state as layout} from './store.svelte.js';
 
@@ -31,6 +32,7 @@
   });
   let format=$derived(shared(books.map(formatOf)));
   let height=$derived(shared(books.map(heightOf)));
+  let textSize=$derived(shared(books.map(sizeOf)));
 
   /* nothing left selected: the panel has nothing to act on */
   $effect(()=>{if(app.styling&&!ids.length)app.styling=false;});
@@ -54,6 +56,8 @@
     </div>
     <HeightSlider value={height||heightOf(books[0])} note={height?'':'Mixed'} canReset={books.some(b=>layout.heights[b.id])}
       onslide={h=>previewHeights(ids,h)} oncommit={()=>{commitHeights();render();}} onreset={()=>{resetHeights(ids);render();}}/>
+    <TextSizeSlider value={textSize===''?sizeOf(books[0]):textSize} note={textSize===''?'Mixed':''} canReset={books.some(b=>layout.sizes[b.id]!=null)}
+      onslide={i=>{previewSizes(ids,i);render();}} oncommit={commitSizes} onreset={()=>{resetSizes(ids);render();}}/>
     <div class="design">
       <DesignParts {values} {chosen} bind:swatchesOpen bind:fontsOpen onchoose={choose} onshuffle={shuffle}/>
     </div>

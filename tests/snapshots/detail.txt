@@ -66,6 +66,23 @@ aside id="detail" role="dialog" aria-label="Book details"
         i
     button data-act="autoh" disabled
       "Reset"
+  div.height.textsize
+    label
+      "Text size"
+    div.scale
+      input id="booktext" type="range" value="3"
+      div.ticks
+        i
+        i
+        i
+        i
+        i
+        i
+        i
+    span.pct
+      "100%"
+    button data-act="autotext" disabled
+      "Reset"
   details.design
     summary
       "Design"
@@ -106,8 +123,11 @@ aside id="detail" role="dialog" aria-label="Book details"
         optgroup
           option
             "Title only"
+        optgroup
           option
             "Stacked title only"
+          option
+            "Stacked, with author"
       button title="Shuffle spine typesetting" aria-label="Shuffle spine typesetting"
         "⟳"
       label
@@ -191,6 +211,8 @@ aside id="detail" role="dialog" aria-label="Book details"
             "Clothbound fleurons"
           option
             "Clothbound foliage"
+          option
+            "Windowed library"
       button title="Shuffle spine motif" aria-label="Shuffle spine motif"
         "⟳"
       h3
@@ -280,6 +302,8 @@ aside id="detail" role="dialog" aria-label="Book details"
             "Clothbound fleurons"
           option
             "Clothbound foliage"
+          option
+            "Windowed library"
       button title="Shuffle cover motif" aria-label="Shuffle cover motif"
         "⟳"
   div.acts

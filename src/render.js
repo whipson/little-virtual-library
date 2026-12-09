@@ -10,19 +10,27 @@ import {$} from './util.js';
 import {updateBays} from './walk.js';
 
 /* ---------- rendering ---------- */
-/* Titles in the book details never break inside a word: shrink until the longest word fits. */
+/* How wide the text actually is, in layout pixels. scrollWidth cannot be used: it counts the padding, so a long word could run through it into a cover's frame. */
+function textWidth(el){
+  var r=document.createRange(),l=1e9,rt=-1e9,k=el.offsetWidth?el.getBoundingClientRect().width/el.offsetWidth:1;
+  r.selectNodeContents(el);
+  Array.prototype.forEach.call(r.getClientRects(),function(q){if(q.width>0){l=Math.min(l,q.left);rt=Math.max(rt,q.right);}});
+  return rt<l?0:(rt-l)/(k||1);
+}
+function contentWidth(el){var cs=getComputedStyle(el);return el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);}
+/* Titles in the book details never break inside a word: shrink until the longest word fits inside the padding (and so inside a cover's frame). */
 export function fitDetail(){
   var panel=screen.detail&&screen.detail.element();
   if(!panel||panel.hidden)return;
-  Array.prototype.forEach.call(panel.querySelectorAll('.cover .ct,.info h2'),function(el){
+  Array.prototype.forEach.call(panel.querySelectorAll('.cover .ct,.cover .ca,.info h2'),function(el){
     if(el.dataset.fs==null)el.dataset.fs=el.style.fontSize;
     el.style.fontSize=el.dataset.fs;
     var fs=parseFloat(getComputedStyle(el).fontSize);
-    var max=el.classList.contains('ct')?el.parentNode.clientHeight*.5:1e9;
+    var max=el.classList.contains('ct')?el.parentNode.clientHeight*(+el.dataset.max||.5):1e9;
     var up=el.classList.contains('ct')&&getComputedStyle(el).writingMode==='vertical-rl';
     function tooBig(){
       if(up)return el.scrollHeight>el.clientHeight||el.offsetWidth>el.parentNode.clientWidth*.68;
-      return el.scrollWidth>el.clientWidth||el.offsetHeight>max;
+      return textWidth(el)>contentWidth(el)+.5||el.offsetHeight>max;
     }
     while(tooBig()&&fs>6){fs-=.5;el.style.fontSize=fs+'px';}
   });

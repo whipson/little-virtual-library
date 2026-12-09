@@ -25,12 +25,16 @@ export function clothUrl(kind,c,s){
   var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+s+'" height="'+s+'" viewBox="0 0 '+s+' '+s+'">'+clothTile(kind,c,s)+'</svg>';
   return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
 }
-/* Cover art for the Editions motifs (200 x 300 viewBox). 0 is the black classic; 1 to 4 are the cloth patterns. */
+/* Cover art for the Editions motifs (200 x 300 viewBox). 0 is the black classic; 1 to 4 are the cloth patterns; 5 is the windowed library binding. */
 export function editionArt(n,L){
   var a=L.ac,bg=L.bg,fg=L.fg;
   if(n===0){
     return '<rect x="26" y="186" width="148" height="1.5" fill="'+a+'"/><rect x="26" y="191" width="148" height="1" fill="'+a+'" opacity=".7"/>'+
       '<circle cx="100" cy="224" r="11" fill="none" stroke="'+a+'" stroke-width="1.5"/><circle cx="100" cy="224" r="3" fill="'+a+'"/>';
+  }
+  if(n===5){
+    /* black-jacketed library binding: a centred light window; the title and author are set over it in the dark colour */
+    return '<rect x="28" y="84" width="144" height="132" fill="'+fg+'"/><rect x="33" y="89" width="134" height="122" fill="none" stroke="'+bg+'" stroke-width=".8" opacity=".4"/><rect x="80" y="170" width="40" height=".8" fill="'+bg+'" opacity=".5"/>';
   }
   var s=26;
   return '<defs><pattern id="cloth" width="'+s+'" height="'+s+'" patternUnits="userSpaceOnUse">'+clothTile(n-1,a,s)+'</pattern></defs>'+

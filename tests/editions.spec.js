@@ -35,7 +35,8 @@ test('spine typesettings are grouped, with the sideways variants together', asyn
     ['Sideways', ['Sideways', 'Sideways, surname only', 'Sideways, full name']],
     ['Spaced capitals', ['Spaced capitals', 'Spaced capitals, full name']],
     ['Title and initials', ['Title and author initials']],
-    ['Title only', ['Title only', 'Stacked title only']]
+    ['Title only', ['Title only']],
+    ['Stacked', ['Stacked title only', 'Stacked, with author']]
   ]);
 });
 
@@ -92,9 +93,9 @@ test('every Editions motif and palette draws on a spine and a cover', async ({pa
   const spine = PARTS.spineMotif.list.filter(o => o[2] === 'Editions').map(o => o[0]);
   const cover = PARTS.coverMotif.list.filter(o => o[2] === 'Editions').map(o => o[0]);
   const pals = PALETTES.filter(p => p.edition).map(p => p.key);
-  expect(spine).toHaveLength(5);
-  expect(cover).toHaveLength(5);
-  const designs = Object.fromEntries(ids.map((id, i) => [id, {spineMotif: spine[i % 5], coverMotif: cover[i % 5], pal: pals[i % pals.length]}]));
+  expect(spine).toHaveLength(6);
+  expect(cover).toHaveLength(6);
+  const designs = Object.fromEntries(ids.map((id, i) => [id, {spineMotif: spine[i % 6], coverMotif: cover[i % 6], pal: pals[i % pals.length]}]));
   await open(page, seeded(designs));
   await expect(page.locator('#cartbooks .book')).toHaveCount(ids.length);
   for (const id of ids.slice(0, 5)) {
@@ -135,4 +136,32 @@ test.describe('phone fixes', () => {
       expect(d.x + d.width).toBeLessThanOrEqual(panel.x + panel.width);
     });
   });
+});
+
+test('stacked with author keeps the author, which stacked title only drops (v0.0.24)', async ({page}) => {
+  const id = ids[0]; /* Ada Quill */
+  await open(page, seeded({[id]: {spineType: 'stackedby', spineMotif: 'classic'}, [ids[1]]: {spineType: 'stacked', spineMotif: 'classic'}}));
+  const withBy = await textBoxes(page, id);
+  expect(withBy.map(t => t.text).join(' ')).toMatch(/Quill/i);
+  const title = withBy.find(t => /Lighthouse/i.test(t.text)), by = withBy.find(t => /Quill/i.test(t.text));
+  expect(by.top).toBeGreaterThan(title.top);
+  expect((await textBoxes(page, ids[1])).map(t => t.text).join(' ')).not.toMatch(/Quill|Ada/i);
+});
+
+test('cover titles and authors stay inside the frame, however long the word (v0.0.24)', async ({page}) => {
+  const id = ids[1]; /* Migratory Teacups, by Bartholomew Fennimore-Oakes */
+  for (const [coverMotif, coverType, inset] of [['e5', 'caps', 18], ['e1', 'caps', 15], ['e5', 'centred', 18], ['e5', 'left', 18], ['e3', 'stacked', 15]]) {
+    await open(page, seeded({[id]: {coverMotif, coverType}}));
+    await book(page, id).click();
+    await page.waitForTimeout(500);
+    const r = await page.evaluate(() => {
+      const cover = document.querySelector('#detail .cover').getBoundingClientRect(), k = cover.width / document.querySelector('#detail .cover').offsetWidth;
+      return [...document.querySelectorAll('#detail .cover .ct, #detail .cover .ca')].map(el => {
+        const g = document.createRange(); g.selectNodeContents(el);
+        const q = [...g.getClientRects()].filter(x => x.width > 0);
+        return {left: (Math.min(...q.map(x => x.left)) - cover.left) / k, right: (cover.right - Math.max(...q.map(x => x.right))) / k};
+      });
+    });
+    for (const m of r) { expect(m.left, coverMotif + coverType).toBeGreaterThanOrEqual(inset); expect(m.right, coverMotif + coverType).toBeGreaterThanOrEqual(inset); }
+  }
 });

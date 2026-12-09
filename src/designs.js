@@ -65,7 +65,7 @@ Object.keys(EDPALS).forEach(function(g){EDPALS[g].forEach(function(p,i){EDITIONS
 PALETTES=PALETTES.concat(EDITIONS);
 /* [key, name, family] */
 /* Listed in the order the picker shows them, under headings. Nothing depends on this order: books store the key, and a dealt spine names its typesetting directly. */
-var SPINE_TYPES=[['side','Sideways','Sideways'],['surname','Sideways, surname only','Sideways'],['full','Sideways, full name','Sideways'],['caps','Spaced capitals','Spaced capitals'],['capsfull','Spaced capitals, full name','Spaced capitals'],['initials','Title and author initials','Title and initials'],['title','Title only','Title only'],['stacked','Stacked title only','Title only']];
+var SPINE_TYPES=[['side','Sideways','Sideways'],['surname','Sideways, surname only','Sideways'],['full','Sideways, full name','Sideways'],['caps','Spaced capitals','Spaced capitals'],['capsfull','Spaced capitals, full name','Spaced capitals'],['initials','Title and author initials','Title and initials'],['title','Title only','Title only'],['stacked','Stacked title only','Stacked'],['stackedby','Stacked, with author','Stacked']];
 var COVER_TYPES=[['centred','Centred','Classic'],['left','Left-set','Contemporary'],['author','Author first','Classic'],['stacked','Large stacked words','Contemporary'],['caps','Spaced capitals','Classic'],['label','Boxed label','Classic'],['band','Title band','Contemporary'],['vertical','Sideways title','Contemporary']];
 var SPINE_MOTIFS=[['plain','Plain']].concat(
   [['classic','Double rules'],['banded','Banded head'],['split','Split block'],['ornate','Framed'],['minimal','Single dot'],['label','Title label'],['raised','Raised bands'],['stripes','Triple stripes'],['edge','Side bar'],['capped','Capped'],['diamond','Diamond'],['stack','Short rule'],['pinstripe','Pinstripes'],['arch','Arched head'],['chevron','Chevrons'],['medallion','Medallion']].map(function(m){return m.concat('Classic');}),
@@ -74,8 +74,8 @@ var COVER_MOTIFS=[['plain','Plain']].concat(
   ['Rings','Bars','Diagonals','Peaks','Sunburst','Dots','Waves','Frame and diamond','Arches','Mosaic','Starfield','Deco fan','Lattice','Laurel'].map(function(n,i){return ['c'+i,n,'Classic'];}),
   ['Blobs','Orbs','Rising circles','Quarter circles','Dunes','Blocks','Sunset stripes','Checkerboard','Petals'].map(function(n,i){return ['m'+i,n,'Contemporary'];}));
 /* appended last: the "Editions" family */
-SPINE_MOTIFS=SPINE_MOTIFS.concat([['blackclassic','Black classic','Editions']],CLOTH.map(function(n,i){return ['cloth'+i,'Clothbound '+n.toLowerCase(),'Editions'];}));
-COVER_MOTIFS=COVER_MOTIFS.concat([['e0','Black classic','Editions']],CLOTH.map(function(n,i){return ['e'+(i+1),'Clothbound '+n.toLowerCase(),'Editions'];}));
+SPINE_MOTIFS=SPINE_MOTIFS.concat([['blackclassic','Black classic','Editions']],CLOTH.map(function(n,i){return ['cloth'+i,'Clothbound '+n.toLowerCase(),'Editions'];}),[['window','Windowed library','Editions']]);
+COVER_MOTIFS=COVER_MOTIFS.concat([['e0','Black classic','Editions']],CLOTH.map(function(n,i){return ['e'+(i+1),'Clothbound '+n.toLowerCase(),'Editions'];}),[['e5','Windowed library','Editions']]);
 export var PARTS={
   font:{name:'Font',list:ALLFONTS.map(function(f,i){return [fontName(f),fontName(f),i<FONTS.length?'Classic':'Contemporary'];})},
   pal:{name:'Palette',list:PALETTES.map(function(p){return [p.key,p.key,p.modern?'Contemporary':p.edition?'Editions':'Classic'];})},

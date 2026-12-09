@@ -1,6 +1,6 @@
 import {editionArt} from './editions.js';
 import {look} from './look.js';
-import {formatOf} from './spine.js';
+import {formatOf, textScale} from './spine.js';
 import {state} from './store.svelte.js';
 import {esc, hash, rng} from './util.js';
 
@@ -49,16 +49,19 @@ export function coverHTML(b){
   else if(pat===8){for(i=0;i<4;i++){var rr=62-i*15;art+='<path d="M'+(100-rr)+' 248 V'+(218-(3-i)*3)+' a'+rr+' '+rr+' 0 0 1 '+(rr*2)+' 0 V248" fill="none" stroke="'+ac+'" stroke-width="5" opacity="'+(1-i*.18)+'"/>';}}
   else if(pat===9){for(i=0;i<24;i++)if(r()<.7)art+='<rect x="'+(40+(i%6)*20)+'" y="'+(180+Math.floor(i/6)*20)+'" width="18" height="18" fill="'+ac+'" opacity="'+(.4+r()*.6)+'"/>';}
   else{for(i=0;i<5;i++)art+='<polygon points="'+(i*40)+',300 '+(i*40+20)+','+(200+r()*60)+' '+(i*40+40)+',300" fill="'+ac+'" opacity="'+(.5+r()*.5)+'"/>';}
-  var f=L.font,type=L.coverType,t=f.up||type==='caps'?b.spine.toUpperCase():b.spine;
+  var win=fam==='e'&&pat===5;
+  var f=L.font,type=win&&L.coverType!=='caps'?'centred':L.coverType,t=f.up||type==='caps'?b.spine.toUpperCase():b.spine;
   var fs=Math.max(11,Math.min(22,22-Math.max(0,b.spine.length-16)*.5));
   if(type==='left')fs=Math.max(14,Math.min(27,27-Math.max(0,b.spine.length-10)*.6));
   if(type==='stacked')fs=Math.max(16,Math.min(30,30-Math.max(0,b.spine.length-8)*.8));
   if(type==='caps')fs*=.82;
   if(type==='label')fs*=.82;
   if(type==='vertical')fs=30;
-  var ink=type==='band'?';background:'+L.fg+';color:'+L.bg:type==='label'?';background:'+L.bg+';border-color:'+L.ac:'';
+  if(win)fs=Math.min(fs,15);
+  var sc=textScale(b);fs*=sc;
+  var ink=win?';color:'+L.bg:type==='band'?';background:'+L.fg+';color:'+L.bg:type==='label'?';background:'+L.bg+';border-color:'+L.ac:'';
   var words=type==='stacked'?t.split(' ').map(esc).join('<br>'):esc(t);
-  return '<div class="vol '+formatOf(b)+' set-'+type+(fam==='e'&&pat>0?' cloth':'')+'"><div class="board" style="background:'+L.bg+'"></div><div class="leaves"></div><div class="cover" style="background:'+L.bg+';color:'+L.fg+'"><svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">'+art+'</svg>'+
-    '<div class="ct" style="font-family:'+f.name+';font-weight:'+f.w+';font-size:'+fs+'px'+ink+'">'+words+'</div>'+
-    '<div class="ca"><span style="background:'+L.bg+'">'+esc(b.author)+'</span></div></div></div>';
+  return '<div class="vol '+formatOf(b)+' set-'+type+(win?' window':fam==='e'&&pat>0?' cloth':'')+'"><div class="board" style="background:'+L.bg+'"></div><div class="leaves"></div><div class="cover" style="background:'+L.bg+';color:'+L.fg+'"><svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">'+art+'</svg>'+
+    '<div class="ct"'+(win?' data-max=".3"':'')+' style="font-family:'+f.name+';font-weight:'+f.w+';font-size:'+fs+'px'+ink+'">'+words+'</div>'+
+    '<div class="ca"'+(sc===1?'':' style="font-size:'+(win?7:type==='left'?9:8)*sc+'px"')+'><span style="background:'+(win?L.fg+';color:'+L.bg:L.bg)+'">'+esc(b.author)+'</span></div></div></div>';
 }
