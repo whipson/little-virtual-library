@@ -56,6 +56,8 @@ export function buildSpine(b){
       var all=[{lines:[words.join(' ')],side:true}];
       if(words.length>1)all.push({lines:[words.slice(0,-1).join(' '),words[words.length-1]],side:true},{lines:words,side:false});
       else all.push({lines:words,side:false});
+      /* stacked typesetting stacks the author too: one word per line, set horizontally */
+      if(type==='stacked')all=[{lines:words,side:false}];
       all.forEach(function(c){
         var n=c.lines.length,l=longest(c.lines)*f;
         c.fs=c.side?Math.min(max,len/l,wide*.8/(n*1.1)):Math.min(max,wide*.84/l,len/(n*1.1));

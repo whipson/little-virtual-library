@@ -195,3 +195,13 @@ test('cover titles and authors stay inside the frame, however long the word (v0.
     for (const m of r) { expect(m.left, coverMotif + coverType).toBeGreaterThanOrEqual(inset); expect(m.right, coverMotif + coverType).toBeGreaterThanOrEqual(inset); }
   }
 });
+
+test('stacked typesetting also stacks the author, one word per line (v0.0.25)', async ({page}) => {
+  const id = ids[0]; /* Ada Quill */
+  await open(page, {[KEYS.csv]: csv(rows), [KEYS.layout]: {cases: [], cart: ids, designsV: 2, designs: {[id]: {spineType: 'stacked', spineAuthor: 'full', spineMotif: 'classic'}}}});
+  const boxes = await textBoxes(page, id);
+  const ada = boxes.find(t => /^ada$/i.test(t.text)), quill = boxes.find(t => /^quill$/i.test(t.text));
+  expect(ada, 'Ada on its own line').toBeTruthy();
+  expect(quill, 'Quill on its own line').toBeTruthy();
+  expect(quill.top).toBeGreaterThan(ada.top);
+});
