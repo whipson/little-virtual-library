@@ -1,4 +1,4 @@
-import {TEXT_DEFAULT, TEXT_SIZES} from './constants.js';
+import {GAP_DEFAULT, GAP_STEPS, TEXT_DEFAULT, TEXT_SIZES} from './constants.js';
 import {clothUrl} from './editions.js';
 import {look, readable, typeset} from './look.js';
 import {lastName, shortName} from './sorting.js';
@@ -23,10 +23,24 @@ export function heightOf(b){return state.heights[b.id]||b.h;}
 /* the text size step chosen for a book (the middle one if none), and what it multiplies the type by */
 export function sizeOf(b){var i=state.sizes[b.id];return i==null?TEXT_DEFAULT:i;}
 export function textScale(b){return TEXT_SIZES[sizeOf(b)];}
+/* the spacing step chosen for a book (the middle one if none): space between title and author, tight to wide */
+export function gapOf(b){var i=state.gaps[b.id];return i==null?GAP_DEFAULT:i;}
+export function gapStep(b){return GAP_STEPS[gapOf(b)];}
+/* does the spacing do anything on this book's cover? Only where title and author sit close enough to move:
+   the windowed library edition and the author-first typesetting. */
+export function coverTakesGap(L){return L.coverMotif==='e5'||L.coverType==='author';}
+/* does it do anything on this book's spine? Only if an author is shown. */
+export function spineTakesGap(L){return L.spineAuthor!=='none';}
 export function buildSpine(b){
   var L=look(b),u=app.S,w=b.w*u,h=heightOf(b)*u,font=L.font,type=L.spineType,sc=textScale(b);
   /* typesetting (sideways, spaced capitals, stacked) and the author's name (full, initial and surname, surname, initials, none) are separate choices */
   var caps=type==='caps',au=L.spineAuthor,full=au==='full';
+  /* Spacing between title and author. Wide shrinks the two slots away from each other (the text is fitted to what is left).
+     Tight slides each text towards the other inside its own slot, by a third, two thirds or all of the spare room (the slot less
+     the text's estimated length), so it never leaves the space the motif gave it and so never meets a rule, plate or the other text.
+     The middle step leaves the layout exactly as the motif draws it. */
+  var gs=gapStep(b),spread=gs>0?gs*4*u:0,pull=gs<0?-gs/3:0;
+  function slide(len,est){return pull?Math.max(0,(len-est*1.2)/2)*pull*.85:0;}
   if(caps)font={name:font.name,w:font.w,f:font.f*1.14,up:1};
   var el=document.createElement('div');
   el.className='book '+formatOf(b);
@@ -42,13 +56,18 @@ export function buildSpine(b){
   function spacing(){return caps?'text-transform:uppercase;letter-spacing:.08em;':'';}
   function vtext(y,len,text,maxFs,o){
     o=o||{};
+    if(spread&&!noAuthor)len=Math.max(len*.45,len-spread);
     var t=typeset(text,len,w*(o.wf||.8),font,maxFs,u,o.noWrap);
+    if(!noAuthor)y+=slide(len,Math.max.apply(null,t.lines.map(function(x){return x.length;}))*font.f*(font.up?1.12:1)*t.fs*sc);
     add('left:0;width:'+w+'px;top:'+y+'px;height:'+len+'px;display:flex;align-items:center;justify-content:center;overflow:hidden',
       '<span style="writing-mode:vertical-rl;white-space:nowrap;text-align:center;font-family:'+font.name+';font-weight:'+font.w+';font-size:'+t.fs*sc+'px;'+spacing()+'line-height:1.08;color:'+(o.color||L.fg)+';opacity:'+(o.op||1)+'">'+t.lines.map(esc).join('<br>')+'</span>');
   }
   /* The author goes whichever way reads largest: sideways on one line, sideways on two, or upright.
      If even that is tiny, only the surname is used. */
   function author(y,len,o){
+    /* wide: the author's slot starts later (the title's ends sooner, see vtext) */
+    var move=0;
+    if(spread){move=Math.min(spread,len*.55);y+=move;len-=move;}
     var f=font.f*(font.up?1.12:1),max=11*u,wide=w*(o.wf?.82:1);
     function longest(l){return Math.max.apply(null,l.map(function(x){return x.length;}));}
     function best(name){
@@ -67,10 +86,11 @@ export function buildSpine(b){
     var t=best(au==='surname'?lastName(b.author):A);
     if(au==='initials')t={lines:[initials],side:false,fs:Math.min(max,wide*.84/(initials.length*f),len/1.1)};
     else if(t.fs<(full?5.5:8)*u){var short=best(lastName(b.author));if(short.fs>t.fs)t=short;}
+    y-=slide(len,t.side?longest(t.lines)*f*t.fs*sc:t.lines.length*1.08*t.fs*sc);
     var css='font-family:'+font.name+';font-weight:'+font.w+';font-size:'+Math.max(t.fs,5.5*u)*sc+'px;'+spacing()+'line-height:1.08;color:'+(o.color||L.fg)+';opacity:'+(o.op||1);
     var box='left:0;width:'+w+'px;top:'+y+'px;height:'+len+'px;display:flex;align-items:center;justify-content:center;overflow:hidden';
-    if(t.side)add(box,'<span style="writing-mode:vertical-rl;white-space:nowrap;text-align:center;'+css+'">'+t.lines.map(esc).join('<br>')+'</span>');
-    else add(box+';flex-direction:column;'+css,t.lines.map(function(x){return '<span style="white-space:nowrap">'+esc(x)+'</span>';}).join(''));
+    if(t.side)return add(box,'<span style="writing-mode:vertical-rl;white-space:nowrap;text-align:center;'+css+'">'+t.lines.map(esc).join('<br>')+'</span>');
+    return add(box+';flex-direction:column;'+css,t.lines.map(function(x){return '<span style="white-space:nowrap">'+esc(x)+'</span>';}).join(''));
   }
   function mark(y,size,color){add('left:'+((w-size)/2)+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px;'+markCss(L.mark,color,u)+flip);}
   var T=b.spine,A=full?b.author:shortName(b.author);
@@ -81,8 +101,10 @@ export function buildSpine(b){
   function stacked(y,len,color,wf){
     var words=(font.up?T.toUpperCase():T).split(' '),longest=Math.max.apply(null,words.map(function(x){return x.length;}));
     var f=font.f*(font.up?1.12:1);
+    if(spread&&!noAuthor)len=Math.max(len*.45,len-spread);
     var fs=Math.min(w*(wf||.86)/(longest*f),15*u,len/(words.length*1.1));
     if(fs<6.5*u)return false;
+    if(!noAuthor)y+=slide(len,words.length*1.05*fs*sc);
     add('left:0;width:'+w+'px;top:'+y+'px;height:'+len+'px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;line-height:1.05;font-family:'+font.name+';font-weight:'+font.w+';font-size:'+fs*sc+'px;color:'+(color||L.fg),
       words.map(function(x){return '<span>'+esc(x)+'</span>';}).join(''));
     return true;

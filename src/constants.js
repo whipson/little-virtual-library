@@ -9,6 +9,8 @@ export var MIN_H=140, MAX_H=206, TICK_H=6;
 /* 2: spine typesetting and author name are separate choices (v0.0.25); saved designs without it are upgraded when loaded */
 export var DESIGNS_V=2;
 export var TEXT_SIZES=[.6,.75,.9,1,1.15,1.3,1.5], TEXT_DEFAULT=3;
+/* Space between a book's title and author: seven steps from tight (-3) to wide (+3), the middle one being the usual layout. */
+export var GAP_STEPS=[-3,-2,-1,0,1,2,3], GAP_DEFAULT=3;
 /* phones: held upright, or on their side. styles.css uses the same two queries. */
 export var UPRIGHT='(max-width:640px)', SIDEWAYS='(orientation:landscape) and (max-height:500px) and (pointer:coarse)';
 /* where the folded-or-open choice for the unshelved panel is kept */

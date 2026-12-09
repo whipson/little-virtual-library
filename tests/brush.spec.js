@@ -109,7 +109,7 @@ test('switching every part off says so and changes nothing', async ({page}) => {
   const [a, b] = await firstIds(page);
   await openBook(page, a);
   await page.locator('#detail [data-act="copy"]').click();
-  for (const key of ['font', 'pal', 'spine', 'cover', 'format', 'size']) await bar(page).locator(`[data-brush="${key}"]`).click();
+  for (const key of ['font', 'pal', 'spine', 'cover', 'format', 'size', 'gap']) await bar(page).locator(`[data-brush="${key}"]`).click();
   await book(page, b).click();
   await expect(page.locator('#msg')).toContainText('at least one part');
   expect(await designs(page, [b])).toEqual([null]);

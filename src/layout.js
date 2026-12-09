@@ -1,4 +1,4 @@
-import {DESIGNS_V, FILL, MAX_H, MIN_H, OLD_STORE, STORE, TEXT_DEFAULT, TEXT_SIZES} from './constants.js';
+import {DESIGNS_V, FILL, GAP_DEFAULT, GAP_STEPS, MAX_H, MIN_H, OLD_STORE, STORE, TEXT_DEFAULT, TEXT_SIZES} from './constants.js';
 import {PARTS, isOption} from './designs.js';
 import {styleOf} from './materials.js';
 import {byAuthor} from './sorting.js';
@@ -51,7 +51,7 @@ function copyPlaces(){return JSON.parse(JSON.stringify({cases:state.cases,cart:s
 export function snapshot(){app.undoStack.push(copyPlaces());if(app.undoStack.length>30)app.undoStack.shift();}
 export function layoutData(){
   var keys={};app.books.forEach(function(b){keys[b.id]=b.key;});
-  return plain({cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,sizes:state.sizes,designs:state.designs,designsV:DESIGNS_V,keys:keys});
+  return plain({cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,sizes:state.sizes,gaps:state.gaps,designs:state.designs,designsV:DESIGNS_V,keys:keys});
 }
 export function save(){if(!app.books.length)return;try{localStorage.setItem(STORE,JSON.stringify(layoutData()));}catch(e){hooks.saveFailed();return;}hooks.saved();}
 export function isLayout(d){return !!d&&(Array.isArray(d.cases)||Array.isArray(d.shelves));}
@@ -86,7 +86,7 @@ function upgradeDesign(d){
 /* Fit a saved layout to the current book list: keep what still exists, send the rest to the cart. */
 export function restore(saved){
   app.undoStack=[];
-  state.cases=[];state.cart=[];state.variants={};state.formats={};state.heights={};state.sizes={};state.designs={};
+  state.cases=[];state.cart=[];state.variants={};state.formats={};state.heights={};state.sizes={};state.gaps={};state.designs={};
   if(!saved){arrange(app.books.slice().sort(byAuthor));return;}
   var byKey={};app.books.forEach(function(b){byKey[b.key]=b.id;});
   function now(old){return app.byId[old]?old:byKey[(saved.keys||{})[old]];}
@@ -95,6 +95,7 @@ export function restore(saved){
   Object.keys(saved.formats||{}).forEach(function(old){var id=now(old);if(id)state.formats[id]=saved.formats[old];});
   Object.keys(saved.heights||{}).forEach(function(old){var id=now(old),h=saved.heights[old];if(id&&isFinite(h))state.heights[id]=Math.max(MIN_H,Math.min(MAX_H,+h));});
   Object.keys(saved.sizes||{}).forEach(function(old){var id=now(old),n=saved.sizes[old];if(id&&Number.isInteger(n)&&n>=0&&n<TEXT_SIZES.length&&n!==TEXT_DEFAULT)state.sizes[id]=n;});
+  Object.keys(saved.gaps||{}).forEach(function(old){var id=now(old),n=saved.gaps[old];if(id&&Number.isInteger(n)&&n>=0&&n<GAP_STEPS.length&&n!==GAP_DEFAULT)state.gaps[id]=n;});
   Object.keys(saved.designs||{}).forEach(function(old){
     var id=now(old);if(!id)return;
     var raw=saved.designsV>=DESIGNS_V?saved.designs[old]:upgradeDesign(saved.designs[old]);

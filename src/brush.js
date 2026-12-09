@@ -10,15 +10,15 @@ import {closeDetail} from './detail.js';
 import {look, partValues} from './look.js';
 import {render} from './render.js';
 import {selection} from './selection.js';
-import {formatOf, heightOf, sizeOf} from './spine.js';
+import {formatOf, gapOf, heightOf, sizeOf} from './spine.js';
 import {say} from './status.js';
 import {app} from './store.svelte.js';
 
 /* what can be copied: [key, name]. Height is off at first: it is closer to a book's shape than its style */
-export const BRUSH_PARTS=[['font','Font'],['pal','Palette'],['spine','Spine'],['cover','Cover'],['format','Format'],['size','Text size'],['height','Height']];
+export const BRUSH_PARTS=[['font','Font'],['pal','Palette'],['spine','Spine'],['cover','Cover'],['format','Format'],['size','Text size'],['gap','Spacing'],['height','Height']];
 /* the design choices each group carries */
 const GROUPS={font:['font'],pal:['pal'],spine:['spineType','spineAuthor','spineOrder','spineMotif'],cover:['coverType','coverMotif']};
-const DEFAULT_ON={font:true,pal:true,spine:true,cover:true,format:true,size:true,height:false};
+const DEFAULT_ON={font:true,pal:true,spine:true,cover:true,format:true,size:true,gap:true,height:false};
 /* the parts last switched on or off, kept for the next copy */
 var remembered=Object.assign({},DEFAULT_ON);
 
@@ -27,7 +27,7 @@ export function copyStyle(id){
   var b=app.byId[id],L=look(b);
   app.brush={
     id:id,title:b.title,look:partValues(L),colours:{bg:L.bg,fg:L.fg,ac:L.ac},
-    format:formatOf(b),height:heightOf(b),size:sizeOf(b),on:Object.assign({},remembered)
+    format:formatOf(b),height:heightOf(b),size:sizeOf(b),gap:gapOf(b),on:Object.assign({},remembered)
   };
   app.styling=false;closeEditor();closeDetail();
   render();
@@ -47,7 +47,7 @@ export function toggleBrushPart(key){
 function chosenStyle(br){
   var designs={};
   Object.keys(GROUPS).forEach(function(g){if(br.on[g])GROUPS[g].forEach(function(k){designs[k]=br.look[k];});});
-  return {designs:designs,format:br.on.format?br.format:null,height:br.on.height?br.height:null,size:br.on.size?br.size:null};
+  return {designs:designs,format:br.on.format?br.format:null,height:br.on.height?br.height:null,size:br.on.size?br.size:null,gap:br.on.gap?br.gap:null};
 }
 function anyOn(br){return BRUSH_PARTS.some(function(p){return br.on[p[0]];});}
 

@@ -2,6 +2,14 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.27
+
+- New **Spacing** slider in the book panel and in Style books: seven steps from tight to wide for the space between a book's title and author, the middle step being the usual layout. Saved with the layout; books you have not touched look exactly as before. Reset returns to the usual spacing
+- On spines it works with every design that shows an author, including author above the title and the windowed library (its short rule stays midway between the two). Wide moves the author's area away from the title's, so long titles may get smaller; tight slides each line towards the other inside the space the design gave it, so it can never run into a rule, plate or the other line. Titles that already fill their space have little room to tighten
+- On covers it applies only to the windowed library (tight brings title and author much closer; wide has little room in that small window) and to Author first (it moves the title). It is greyed out for other covers and for books with no author on the spine
+- Style brush: a new **Spacing** chip (on at first) copies it; **Paste copied style** in Style N books covers it too
+- Saved libraries, backups and synced copies load unchanged. An older copy of the app (such as a stale cached page) would drop the spacing when it re-saves
+
 ## v0.0.26
 
 - New **Copy style** button in a book's details: it picks up that book's look, then tapping other books gives it to them (the style brush). It works by touch, so it is the way to style several books on a phone, where selecting several books is not available

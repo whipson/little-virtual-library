@@ -1,15 +1,16 @@
 <!-- Styling every selected book at once. Each control changes only its own part; Undo covers it. -->
 <script>
-  import {commitHeights, commitSizes, previewHeights, previewSizes, resetDesigns, resetHeights, resetSizes, setDesigns, setFormats} from './actions.js';
+  import {commitGaps, commitHeights, commitSizes, previewGaps, previewHeights, previewSizes, resetDesigns, resetGaps, resetHeights, resetSizes, setDesigns, setFormats} from './actions.js';
   import {giveStyle} from './brush.js';
   import DesignParts from './DesignParts.svelte';
   import {shuffled} from './designs.js';
   import HeightSlider from './HeightSlider.svelte';
   import TextSizeSlider from './TextSizeSlider.svelte';
+  import GapSlider from './GapSlider.svelte';
   import {look, partValues} from './look.js';
   import {render} from './render.js';
   import {closeStyling, selection} from './selection.js';
-  import {formatOf, heightOf, sizeOf} from './spine.js';
+  import {coverTakesGap, formatOf, gapOf, heightOf, sizeOf, spineTakesGap} from './spine.js';
   /* renamed: a variable called `state` would clash with the $state rune */
   import {app, state as layout} from './store.svelte.js';
 
@@ -34,6 +35,8 @@
   let format=$derived(shared(books.map(formatOf)));
   let height=$derived(shared(books.map(heightOf)));
   let textSize=$derived(shared(books.map(sizeOf)));
+  let gap=$derived(shared(books.map(gapOf)));
+  let gapUseful=$derived(looks.some(l=>spineTakesGap(l)||coverTakesGap(l)));
 
   /* nothing left selected: the panel has nothing to act on */
   $effect(()=>{if(app.styling&&!ids.length)app.styling=false;});
@@ -59,6 +62,8 @@
       onslide={h=>previewHeights(ids,h)} oncommit={()=>{commitHeights();render();}} onreset={()=>{resetHeights(ids);render();}}/>
     <TextSizeSlider value={textSize===''?sizeOf(books[0]):textSize} note={textSize===''?'Mixed':''} canReset={books.some(b=>layout.sizes[b.id]!=null)}
       onslide={i=>{previewSizes(ids,i);render();}} oncommit={commitSizes} onreset={()=>{resetSizes(ids);render();}}/>
+    <GapSlider value={gap===''?gapOf(books[0]):gap} note={gap===''?'Mixed':''} canReset={books.some(b=>layout.gaps[b.id]!=null)} disabled={!gapUseful} hint="Space between title and author, where the design has room for it"
+      onslide={i=>{previewGaps(ids,i);render();}} oncommit={commitGaps} onreset={()=>{resetGaps(ids);render();}}/>
     <div class="design">
       <DesignParts {values} {chosen} bind:swatchesOpen bind:fontsOpen onchoose={choose} onshuffle={shuffle}/>
     </div>

@@ -3,7 +3,7 @@
   Nothing in this file touches the page: callers redraw afterwards.
 */
 import {buildBooks, readRecords, setBooks, titleKey} from './books.js';
-import {ADDED, CART_PREF, DATA, OLD_STORE, STORE, TEXT_DEFAULT} from './constants.js';
+import {ADDED, CART_PREF, DATA, GAP_DEFAULT, OLD_STORE, STORE, TEXT_DEFAULT} from './constants.js';
 import {arrange, hasRoom, layoutData, loadSaved, locate, newCase, placardAt, restore, save, snapshot, takeOut, usedUnits} from './layout.js';
 import {styleOf} from './materials.js';
 import {SORTS, byAuthor} from './sorting.js';
@@ -88,7 +88,7 @@ export function removeBook(id){
   var b=app.byId[id];
   app.added=app.added.filter(function(o){return titleKey(o)!==titleKey({Title:b.title,Author:b.author});});
   keepAdded();takeOut(id);delete app.selected[id];if(app.anchor===id)app.anchor=null;
-  [state.variants,state.formats,state.heights,state.sizes,state.designs].forEach(function(m){delete m[id];});
+  [state.variants,state.formats,state.heights,state.sizes,state.gaps,state.designs].forEach(function(m){delete m[id];});
   app.undoStack.forEach(function(u){
     function other(x){return x!==id;}
     if(u.choices){u.choices=u.choices.filter(function(x){return x.id!==id;});return;}
@@ -166,6 +166,11 @@ const sizeValue=i=>i===TEXT_DEFAULT?null:i;
 export function previewSize(id,i){if(i===TEXT_DEFAULT)delete state.sizes[id];else state.sizes[id]=i;}
 export function commitSize(){save();}
 export function resetSize(id){delete state.sizes[id];save();}
+/* title and author spacing: a step number, where the default step is simply not stored */
+const gapValue=i=>i===GAP_DEFAULT?null:i;
+export function previewGap(id,i){if(i===GAP_DEFAULT)delete state.gaps[id];else state.gaps[id]=i;}
+export function commitGap(){save();}
+export function resetGap(id){delete state.gaps[id];save();}
 export function setDesign(id,part,value){
   if(!state.designs[id])state.designs[id]={};
   state.designs[id][part]=value;
@@ -214,7 +219,7 @@ export function resetDesigns(ids){
   ids.forEach(function(id){Object.keys(state.designs[id]||{}).forEach(function(part){before=before.concat(setEach([id],'designs',part,null));});});
   keepChange(before);
 }
-/* Give every book in ids a copied style: {designs:{part:value}, format, height, size}, where a missing
+/* Give every book in ids a copied style: {designs:{part:value}, format, height, size, gap}, where a missing
    format, height or size is left alone. One Undo step. Returns how many books actually changed. */
 export function applyStyle(ids,style){
   var before=[];
@@ -222,11 +227,23 @@ export function applyStyle(ids,style){
   if(style.format)before=before.concat(setEach(ids,'formats',null,style.format));
   if(style.height!=null)before=before.concat(setEach(ids,'heights',null,style.height));
   if(style.size!=null)before=before.concat(setEach(ids,'sizes',null,sizeValue(style.size)));
+  if(style.gap!=null)before=before.concat(setEach(ids,'gaps',null,gapValue(style.gap)));
   keepChange(before);
   var changed={};before.forEach(function(x){changed[x.id]=1;});
   return Object.keys(changed).length;
 }
 export function resetSizes(ids){keepChange(setEach(ids,'sizes',null,null));}
+export function resetGaps(ids){keepChange(setEach(ids,'gaps',null,null));}
+var gapping=null;
+export function previewGaps(ids,i){
+  if(!gapping)gapping={};
+  setEach(ids,'gaps',null,gapValue(i)).forEach(function(old){if(!(old.id in gapping))gapping[old.id]=old;});
+}
+export function commitGaps(){
+  var before=gapping?Object.keys(gapping).map(function(id){return gapping[id];}):[];
+  gapping=null;
+  keepChange(before);
+}
 var sizing=null;
 export function previewSizes(ids,i){
   if(!sizing)sizing={};

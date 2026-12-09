@@ -30,13 +30,13 @@ Choose **Add book** to enter one by hand, or **Import CSV** from the ☰ menu. R
 
 Click a book to pull it out, then open **Design**. Each choice can also be shuffled with its ⟳ button.
 
-- **Format**: hardcover or softcover. **Height**: a slider that stops on tick marks so books can be matched. **Text size**: seven steps (60% to 150%, the middle one being the usual size) for all the lettering on that book's spine and cover; text still never grows past the space it has.
+- **Format**: hardcover or softcover. **Height**: a slider that stops on tick marks so books can be matched. **Spacing**: seven steps from tight to wide for the gap between title and author (on spines, and on the windowed and author-first covers). **Text size**: seven steps (60% to 150%, the middle one being the usual size) for all the lettering on that book's spine and cover; text still never grows past the space it has.
 - **Font** and **Palette** are shared by the spine and the cover. Palettes include strong reds, yellows, blues and greens, black with white, white with black, and cloth colours.
 - **Spine**: typesetting (sideways, spaced capitals or stacked), author name (full name, initial and surname, surname only, initials or none), author position (below or above the title) and motif.
 - **Cover**: typesetting and motif.
 - **Editions** motifs, for black-jacketed classics and cloth-bound editions, are listed under their own heading in the motif pickers. Pair a **Black classic** motif with the black palette, or a **Clothbound** pattern with a cloth colour.
 - Select several books and choose **Style N books** to change any of these for all of them at once.
-- **Copy style** (in a book's details) picks up that book's look; then tap other books to give it to them. Chips choose what is copied: font, palette, spine, cover, format and text size (height is off at first). Done or Esc puts the brush down; each tap is one Undo step. Shift or Ctrl/⌘+click still selects books, and then **Apply to N selected** (or **Paste copied style** in Style N books) styles them together. Width always follows page count.
+- **Copy style** (in a book's details) picks up that book's look; then tap other books to give it to them. Chips choose what is copied: font, palette, spine, cover, format, text size and spacing (height is off at first). Done or Esc puts the brush down; each tap is one Undo step. Shift or Ctrl/⌘+click still selects books, and then **Apply to N selected** (or **Paste copied style** in Style N books) styles them together. Width always follows page count.
 - **Undo design choices** returns a book to the design it was dealt.
 
 ## On a phone

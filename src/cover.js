@@ -1,6 +1,6 @@
 import {editionArt} from './editions.js';
 import {look} from './look.js';
-import {formatOf, textScale} from './spine.js';
+import {formatOf, gapStep, textScale} from './spine.js';
 import {state} from './store.svelte.js';
 import {esc, hash, rng} from './util.js';
 
@@ -59,9 +59,15 @@ export function coverHTML(b){
   if(type==='vertical')fs=30;
   if(win)fs=Math.min(fs,15);
   var sc=textScale(b);fs*=sc;
+  /* Spacing between title and author, only where they sit close enough to move. The windowed cover moves both
+     (tight: much closer; wide: a little, the window is small); author-first moves the title away from or towards the author. */
+  var gs=gapStep(b),ctTop=null,caBottom=null,maxAttr='';
+  if(gs&&win){var shift=gs<0?-gs*2.5:-gs*.3;ctTop=31+shift;caBottom=33+shift;maxAttr=' data-max="'+(shift>0?Math.min(.3,(28-2*shift)/100):.3)+'"';}
+  else if(gs&&type==='author'){ctTop=24+(gs<0?gs*2:gs*2.5);if(gs>0)maxAttr=' data-max="'+(.5-gs*.025)+'"';}
+  var caStyle=[];if(sc!==1)caStyle.push('font-size:'+(win?7:type==='left'?9:8)*sc+'px');if(caBottom!=null)caStyle.push('bottom:'+caBottom+'%');
   var ink=win?';color:'+L.bg:type==='band'?';background:'+L.fg+';color:'+L.bg:type==='label'?';background:'+L.bg+';border-color:'+L.ac:'';
   var words=type==='stacked'?t.split(' ').map(esc).join('<br>'):esc(t);
   return '<div class="vol '+formatOf(b)+' set-'+type+(win?' window':fam==='e'&&pat>0?' cloth':'')+'"><div class="board" style="background:'+L.bg+'"></div><div class="leaves"></div><div class="cover" style="background:'+L.bg+';color:'+L.fg+'"><svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">'+art+'</svg>'+
-    '<div class="ct"'+(win?' data-max=".3"':'')+' style="font-family:'+f.name+';font-weight:'+f.w+';font-size:'+fs+'px'+ink+'">'+words+'</div>'+
-    '<div class="ca"'+(sc===1?'':' style="font-size:'+(win?7:type==='left'?9:8)*sc+'px"')+'><span style="background:'+(win?L.fg+';color:'+L.bg:L.bg)+'">'+esc(b.author)+'</span></div></div></div>';
+    '<div class="ct"'+(maxAttr||(win?' data-max=".3"':''))+' style="font-family:'+f.name+';font-weight:'+f.w+';font-size:'+fs+'px'+ink+(ctTop!=null?';top:'+ctTop+'%':'')+'">'+words+'</div>'+
+    '<div class="ca"'+(caStyle.length?' style="'+caStyle.join(';')+'"':'')+'><span style="background:'+(win?L.fg+';color:'+L.bg:L.bg)+'">'+esc(b.author)+'</span></div></div></div>';
 }
