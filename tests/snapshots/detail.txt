@@ -326,6 +326,10 @@ aside id="detail" role="dialog" aria-label="Book details"
       "← Left"
     button data-act="right" disabled
       "Right →"
+    button title="Slide this book left as far as it can go without passing a book" data-act="snapl" disabled
+      "Snap left"
+    button title="Slide this book right as far as it can go without passing a book (the books after it come along)" data-act="snapr"
+      "Snap right"
     button data-act="up"
       "Shelf ↑"
     button data-act="down"

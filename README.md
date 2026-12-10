@@ -21,7 +21,8 @@ Choose **Add book** to enter one by hand, or **Import CSV** from the ☰ menu. R
 
 - Drag a book to move it; drop it away from the shelves to unshelve it. **Undo** takes back the last move.
 - Shift+click selects a range, Ctrl/⌘+click adds single books; drag a selection to move it. Not yet on touch screens.
-- **Arrange shelves by…** in the ☰ menu sorts by author, title, date read, rating or length, flowing across unlocked bookcases.
+- Books stand at the left of a shelf. Open a book and choose **Snap right** to slide it right as far as it can go without passing another book (the books after it come along), or select several and use **Snap right** at the bottom; **Snap left** slides back. It is a position, not a style, so Undo covers it and the style tools never copy it.
+- **Arrange shelves by…** in the ☰ menu sorts by author, title, date read, rating or length, flowing across unlocked bookcases. It also puts snapped books back at the left; locked bookcases keep them.
 - Click a name plate to style, resize, lock, move or remove that bookcase. **Add bookcase** is in the ☰ menu.
 - Click the front edge of a shelf to add a placard (left, centre or right); click one to rename or remove it, or drag it elsewhere.
 - Pinch (or the Zoom buttons) resizes the shelves.

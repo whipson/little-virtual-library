@@ -1,5 +1,5 @@
 <script>
-  import {changeShelf, commitGap, commitHeight, commitSize, nudge, previewGap, previewHeight, previewSize, resetDesign, resetGap, resetHeight, resetSize, setDesign, setFormat, shelveAnywhere} from './actions.js';
+  import {canNudge, changeShelf, commitGap, commitHeight, commitSize, nudge, previewGap, previewHeight, previewSize, resetDesign, resetGap, resetHeight, resetSize, setDesign, setFormat, shelveAnywhere, snap} from './actions.js';
   import {removeAdded} from './adding.js';
   import {stars, year} from './books.js';
   import {MAX_H, MIN_H} from './constants.js';
@@ -7,7 +7,7 @@
   import {shuffled} from './designs.js';
   import DesignParts from './DesignParts.svelte';
   import {closeDetail} from './detail.js';
-  import {caseName, locate} from './layout.js';
+  import {caseName, locate, rightOf} from './layout.js';
   import {look, partValue, partValues} from './look.js';
   import {copyStyle} from './brush.js';
   import {bookEl, fitDetail, render} from './render.js';
@@ -31,6 +31,8 @@
   let gapWhere=$derived(!design?[]:[spineTakesGap(design)?'spine':'',coverTakesGap(design)?'cover':''].filter(Boolean));
   let at=$derived(book?locate(book.id):null);
   let shelf=$derived(at?layout.cases[at.c].shelves[at.r]:null);
+  /* snapped to the right end of its shelf */
+  let snapped=$derived(at?at.p>=shelf.length-rightOf(layout.cases[at.c],at.r):false);
 
   export function element(){return panel;}
 
@@ -57,6 +59,7 @@
     app.confirmRemove=false;
     if(what==='left'||what==='right')nudge(id,what==='left'?-1:1);
     else if(what==='up'||what==='down')app.lastStatus=changeShelf(id,what==='up'?-1:1);
+    else if(what==='snapl'||what==='snapr')snap([id],what==='snapl'?-1:1);
     else if(what==='place')app.lastStatus=shelveAnywhere(id);
     else if(what==='hard'||what==='soft')setFormat(id,what);
     else if(what==='autoh')resetHeight(id);
@@ -104,8 +107,10 @@
       </details>
       <div class="acts">
         {#if at}
-          <button data-act="left" disabled={at.p===0} onclick={()=>act('left')}>← Left</button>
-          <button data-act="right" disabled={at.p===shelf.length-1} onclick={()=>act('right')}>Right →</button>
+          <button data-act="left" disabled={!canNudge(at,-1)} onclick={()=>act('left')}>← Left</button>
+          <button data-act="right" disabled={!canNudge(at,1)} onclick={()=>act('right')}>Right →</button>
+          <button data-act="snapl" disabled={!snapped} title="Slide this book left as far as it can go without passing a book" onclick={()=>act('snapl')}>Snap left</button>
+          <button data-act="snapr" disabled={snapped} title="Slide this book right as far as it can go without passing a book (the books after it come along)" onclick={()=>act('snapr')}>Snap right</button>
           <button data-act="up" disabled={at.r===0} onclick={()=>act('up')}>Shelf ↑</button>
           <button data-act="down" disabled={at.r===layout.cases[at.c].shelves.length-1} onclick={()=>act('down')}>Shelf ↓</button>
         {:else}

@@ -4,7 +4,7 @@
 */
 import {buildBooks, readRecords, setBooks, titleKey} from './books.js';
 import {ADDED, CART_PREF, DATA, GAP_DEFAULT, OLD_STORE, STORE, TEXT_DEFAULT} from './constants.js';
-import {arrange, hasRoom, layoutData, loadSaved, locate, newCase, placardAt, restore, save, snapshot, takeOut, usedUnits} from './layout.js';
+import {arrange, hasRoom, keepOnShelf, layoutData, loadSaved, locate, newCase, placardAt, restore, rightOf, save, setRight, snapshot, takeOut, usedUnits} from './layout.js';
 import {styleOf} from './materials.js';
 import {SORTS, byAuthor} from './sorting.js';
 import {app, state} from './store.svelte.js';
@@ -93,7 +93,7 @@ export function removeBook(id){
     function other(x){return x!==id;}
     if(u.choices){u.choices=u.choices.filter(function(x){return x.id!==id;});return;}
     u.cart=u.cart.filter(other);
-    u.cases.forEach(function(c){c.shelves=c.shelves.map(function(r){return r.filter(other);});});
+    u.cases.forEach(function(c){c.shelves.forEach(function(row,r){keepOnShelf(c,r,other);});});
   });
   setBooks(buildBooks(app.csvRows));
   if(app.books.length)save();
@@ -104,7 +104,11 @@ export function removeBook(id){
 export function moveToShelf(ids,c,r,index){
   snapshot();
   ids.forEach(takeOut);
-  Array.prototype.splice.apply(state.cases[c].shelves[r],[index,0].concat(ids));
+  var cs=state.cases[c],row=cs.shelves[r],k=rightOf(cs,r);
+  /* dropped among the books snapped to the right end, they join them; anywhere else they stand with the left-hand books */
+  var joins=index>row.length-k;
+  Array.prototype.splice.apply(row,[index,0].concat(ids));
+  if(joins)setRight(cs,r,k+ids.length);
   save();
 }
 /* index is the place in the unshelved panel, or null for its front. Returns how many left the shelves. */
@@ -120,10 +124,17 @@ export function unshelve(ids,index){
   save();
   return shelved?moving.length:0;
 }
+/* A book steps within its own group: books snapped right and books snapped left do not swap places. */
+export function canNudge(at,step){
+  var c=state.cases[at.c],len=c.shelves[at.r].length,j=at.p+step;
+  if(j<0||j>=len)return false;
+  var edge=len-rightOf(c,at.r);
+  return (at.p>=edge)===(j>=edge);
+}
 /* one place left (-1) or right (1) */
 export function nudge(id,step){
   var at=locate(id),a=state.cases[at.c].shelves[at.r],j=at.p+step;
-  if(j<0||j>=a.length)return;
+  if(!canNudge(at,step))return;
   snapshot();var t=a[at.p];a[at.p]=a[j];a[j]=t;
   save();
 }
@@ -132,18 +143,54 @@ export function changeShelf(id,step){
   var at=locate(id),r=at.r+step;
   if(r<0||r>=state.cases[at.c].shelves.length)return '';
   if(!hasRoom(at.c,r,id))return 'Shelf '+(r+1)+' has no room for this book.';
-  snapshot();takeOut(id);state.cases[at.c].shelves[r].push(id);
+  var wasRight=at.p>=state.cases[at.c].shelves[at.r].length-rightOf(state.cases[at.c],at.r);
+  snapshot();takeOut(id);
+  /* a book snapped right stays snapped right on the next shelf; others join the left-hand books */
+  standAtEnd(state.cases[at.c],r,id,wasRight);
   save();
   return '';
+}
+function standAtEnd(c,r,id,right){
+  var row=c.shelves[r],k=rightOf(c,r);
+  if(right){row.push(id);setRight(c,r,k+1);}
+  else row.splice(row.length-k,0,id);
 }
 /* the first shelf with room. Returns a message if there is none. */
 export function shelveAnywhere(id){
   var spot=null;
   state.cases.some(function(c,ci){return c.shelves.some(function(r,ri){if(hasRoom(ci,ri,id)){spot={c:ci,r:ri};return true;}return false;});});
   if(!spot)return 'No shelf has room. Add a bookcase.';
-  snapshot();takeOut(id);state.cases[spot.c].shelves[spot.r].push(id);
+  snapshot();takeOut(id);standAtEnd(state.cases[spot.c],spot.r,id,false);
   save();
   return '';
+}
+/*
+  Snap books to the right end of their shelf (side 1), or back to the left (side -1). Books never pass one another.
+  A shelf has one gap, between the books at the left and the books snapped to the right end. Snapping a book right
+  moves the gap to just before it, so it slides as far right as it can go and carries the books after it; snapping a
+  book left moves the gap to just after it, carrying the snapped books before it. With several books chosen, the
+  earliest (right) or latest (left) one on each shelf decides.
+  Books that are not on a shelf, or already on the side they were sent to, are left alone. Returns how many books changed sides.
+*/
+export function snap(ids,side){
+  var chosen={};ids.forEach(function(id){chosen[id]=1;});
+  var plan=[];
+  state.cases.forEach(function(c){
+    c.shelves.forEach(function(row,r){
+      var len=row.length,k=rightOf(c,r),from=len-k,next=k,i;
+      if(side>0){
+        for(i=0;i<from;i++)if(chosen[row[i]]){next=len-i;break;}
+      }else{
+        for(i=len-1;i>=from;i--)if(chosen[row[i]]){next=len-1-i;break;}
+      }
+      if(next!==k)plan.push({c:c,r:r,k:next,n:Math.abs(next-k)});
+    });
+  });
+  if(!plan.length)return 0;
+  snapshot();
+  plan.forEach(function(p){setRight(p.c,p.r,p.k);});
+  save();
+  return plan.reduce(function(a,p){return a+p.n;},0);
 }
 export function arrangeBy(by){snapshot();arrange(app.books.slice().sort(SORTS[by]));save();}
 export function undo(){

@@ -60,6 +60,11 @@
      "t:the brass orchard|fern holloway"
     ]
    ],
+   "right": [
+    0,
+    0,
+    0
+   ],
    "placards": []
   },
   {
@@ -92,6 +97,11 @@
      "t:the lighthouse ledger|ada quill"
     ],
     []
+   ],
+   "right": [
+    0,
+    0,
+    0
    ],
    "placards": []
   }

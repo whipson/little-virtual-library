@@ -87,6 +87,8 @@ button:disabled:hover{background:#35271f}
 .book.selected{transform:translateY(calc(-7px*var(--S)))}
 .book.selected::after{box-shadow:inset 0 0 0 2px var(--lamp),inset 0 0 0 100px rgba(255,207,122,.25)}
 .book.dragging{display:none}
+/* the first book snapped to the right end of a shelf: all the spare room goes before it */
+.shelf .book.edge{margin-left:auto}
 /* the style brush: a book that has just taken a style glows briefly */
 .book.flash::after{animation:brushed .8s ease-out}
 @keyframes brushed{from{box-shadow:inset 0 0 0 2px var(--lamp),inset 0 0 0 100px rgba(255,207,122,.55)}to{box-shadow:inset 0 0 0 0 transparent,inset 0 0 0 100px rgba(255,207,122,0)}}
@@ -142,6 +144,7 @@ button:disabled:hover{background:#35271f}
 .mixed{font-size:12px;color:var(--muted)}
 #stylebtn{margin:-3px 0 -3px 10px;padding:0 10px;font-size:12px;line-height:18px;color:#2a1d05;background:var(--lamp);border-color:var(--lamp)}
 #stylebtn:hover{background:#ffd69c}
+#snaplbtn,#snaprbtn{margin:-3px 0 -3px 6px;padding:0 10px;font-size:12px;line-height:18px}
 /* while styling, drop the wash over selected spines so their true colours show */
 body:has(#restyle:not([hidden])) .book.selected::after{box-shadow:inset 0 0 0 2px var(--lamp)}
 @keyframes rise{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
@@ -311,7 +314,7 @@ dd{margin:0}
   /* with the style brush on, the message line sits under its bar instead of floating over it */
   body:has(#brush:not([hidden])) .hint{position:static}
   .hint:has(#msg:empty):not(:has(button)){display:none}
-  #stylebtn{pointer-events:auto}
+  #stylebtn,#snaplbtn,#snaprbtn{pointer-events:auto}
   #detail,#restyle,#editor,#adder{left:auto;right:0;top:0;bottom:0;width:min(350px,55vw);max-height:none;z-index:75;border-radius:16px 0 0 16px;overscroll-behavior:contain;padding-right:max(16px,env(safe-area-inset-right))}
 }
 @media (prefers-reduced-motion:reduce){

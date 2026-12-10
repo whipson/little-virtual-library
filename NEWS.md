@@ -6,7 +6,11 @@ What changed in each release of Virtual Library, newest first. The README covers
 
 - Adding a book now closes the Add a book window and opens the new book, shown lifted and outlined in Unshelved with its details panel, as if you had clicked it. Any selected books are deselected, and the "Added … to Unshelved" message appears in the message line at the bottom
 - A book that is already in your library still keeps the window open, with the reason shown in it
-- No saved data changes
+- New **Snap right** and **Snap left**. Books stand at the left of a shelf; Snap right slides a book right as far as it can go without passing another book, leaving the space between. Books never change order, so a book with others to its right carries them along: snap the last book and only it moves, snap the third from last and the three stand at the right end together. Snap left is the reverse, sliding a book left and carrying any snapped books before it. They are in a book's details (next to Left, Right and Shelf up and down) and at the bottom of the screen while books are selected; with several selected, the earliest (for right) or latest (for left) on each shelf decides. On a phone, use the book's details
+- It is a position, not a style: it is not in the Design options, Style books or Copy style, and Reset or Undo design choices do not touch it. Undo takes back each snap, like a move
+- Dropping a book among the snapped books joins them; dropping it anywhere else on the shelf stands it with the left-hand books. Left and Right move a book within its own group only. Shelf up or down keeps a snapped book snapped
+- **Arrange shelves by…** puts every book back at the left; locked bookcases keep theirs
+- Saved libraries, backups and synced copies load unchanged (no snapped books) and carry a new per-shelf count from now on. An older copy of the app (such as a stale cached page) would show the books at the left again when it re-saves
 
 ## v0.0.27
 

@@ -10,11 +10,27 @@ export function placardAt(c,r,slot){return c.placards.filter(function(p){return 
 
 export function usedUnits(ids,skip){return ids.reduce(function(a,id){return id===skip?a:a+app.byId[id].w;},0);}
 function emptyRows(n){var a=[];while(n--)a.push([]);return a;}
+/* Snapped right: a case's `right` lists, per shelf, how many books at the end of the shelf are snapped to its right end.
+   Where a book stands is part of the layout, not of a book's style. A missing or bad value means none. */
+export function rightOf(c,r){
+  var n=c.right?c.right[r]:0,len=c.shelves[r].length;
+  return Number.isInteger(n)&&n>0?Math.min(n,len):0;
+}
+export function setRight(c,r,n){
+  if(!c.right)c.right=c.shelves.map(function(){return 0;});
+  c.right[r]=n;
+}
+/* keep only some of a shelf's books, and keep the right-hand count true */
+export function keepOnShelf(c,r,keep){
+  var row=c.shelves[r],from=row.length-rightOf(c,r),k=0;
+  c.shelves[r]=row.filter(function(id,i){var ok=keep(id);if(ok&&i>=from)k++;return ok;});
+  setRight(c,r,k);
+}
 export function newCase(o){
   o=o||{};
   var n=1;while(state.cases.some(function(c){return c.id==='c'+n;}))n++;
-  var st=styleOf(o);
-  return {id:'c'+n,name:o.name||'',material:st.material,finish:st.finish,trim:st.trim,width:o.width||600,locked:!!o.locked,shelves:emptyRows(o.rows||3),placards:[]};
+  var st=styleOf(o),rows=o.rows||3;
+  return {id:'c'+n,name:o.name||'',material:st.material,finish:st.finish,trim:st.trim,width:o.width||600,locked:!!o.locked,shelves:emptyRows(rows),right:emptyRows(rows).map(function(){return 0;}),placards:[]};
 }
 export function caseName(i){return state.cases[i].name||'Bookcase '+(i+1);}
 /* Pour books, in order, into the given cases (left to right, top to bottom). Returns the ones that did not fit. */
@@ -34,7 +50,7 @@ export function arrange(list){
   state.cases.forEach(function(c){if(c.locked)c.shelves.forEach(function(r){r.forEach(function(id){held[id]=1;});});});
   var ids=list.filter(function(b){return !held[b.id];}).map(function(b){return b.id;});
   var open=state.cases.filter(function(c){return !c.locked;});
-  function clear(){open.forEach(function(c){c.shelves=emptyRows(c.shelves.length);});}
+  function clear(){open.forEach(function(c){c.shelves=emptyRows(c.shelves.length);c.right=c.shelves.map(function(){return 0;});});}
   clear();
   var left=pour(ids,open,FILL);
   if(left.length){clear();left=pour(ids,open,1);}
@@ -109,11 +125,12 @@ export function restore(saved){
   source.forEach(function(sc){
     var c=newCase({name:sc.name,material:sc.material,finish:sc.finish,trim:sc.trim,width:sc.width,locked:sc.locked,rows:sc.shelves.length});
     sc.shelves.forEach(function(row,r){
-      var used=0;
-      row.forEach(function(old){
+      var used=0,k=0,from=row.length-(Number.isInteger(sc.right&&sc.right[r])&&sc.right[r]>0?Math.min(sc.right[r],row.length):0);
+      row.forEach(function(old,i){
         var id=keep(old);if(!id)return;
-        if(used+app.byId[id].w>c.width+.01)cart.push(id);else{c.shelves[r].push(id);used+=app.byId[id].w;}
+        if(used+app.byId[id].w>c.width+.01)cart.push(id);else{c.shelves[r].push(id);used+=app.byId[id].w;if(i>=from)k++;}
       });
+      c.right[r]=k;
     });
     (sc.placards||[]).forEach(function(p){
       if(!p||typeof p.text!=='string'||!p.text.trim())return;
@@ -135,7 +152,12 @@ export function locate(id){
   return null;
 }
 export function takeOut(id){
-  var at=locate(id);if(at)state.cases[at.c].shelves[at.r].splice(at.p,1);
+  var at=locate(id);
+  if(at){
+    var c=state.cases[at.c],n=rightOf(c,at.r);
+    if(at.p>=c.shelves[at.r].length-n)setRight(c,at.r,n-1);
+    c.shelves[at.r].splice(at.p,1);
+  }
   var k=state.cart.indexOf(id);if(k>-1)state.cart.splice(k,1);
 }
 export function hasRoom(c,r,id){return usedUnits(state.cases[c].shelves[r],id)+app.byId[id].w<=state.cases[c].width+.01;}
