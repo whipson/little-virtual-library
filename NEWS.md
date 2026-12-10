@@ -2,6 +2,12 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.28
+
+- Adding a book now closes the Add a book window and opens the new book, shown lifted and outlined in Unshelved with its details panel, as if you had clicked it. Any selected books are deselected, and the "Added … to Unshelved" message appears in the message line at the bottom
+- A book that is already in your library still keeps the window open, with the reason shown in it
+- No saved data changes
+
 ## v0.0.27
 
 - New **Spacing** slider in the book panel and in Style books: seven steps from tight to wide for the space between a book's title and author, the middle step being the usual layout. Saved with the layout; books you have not touched look exactly as before. Reset returns to the usual spacing

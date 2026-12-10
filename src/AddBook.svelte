@@ -2,9 +2,11 @@
   import {flushSync} from 'svelte';
   import {submitBook} from './adding.js';
   import {closeEditor} from './bookcases.js';
-  import {closeDetail} from './detail.js';
+  import {closeDetail, openDetail} from './detail.js';
   import {screen} from './screen.js';
   import {clearSelection} from './selection.js';
+  import {say} from './status.js';
+  import {app} from './store.svelte.js';
 
   const RATINGS=[5,4.5,4,3.5,3,2.5,2,1.5,1,.5];
   let shown=$state(false);
@@ -28,8 +30,11 @@
       return;
     }
     const result=submitBook(book);
-    status=result.message;
-    if(result.added){form.reset();title.focus();}
+    if(!result.added){status=result.message;return;}
+    /* done: close the window and show the new book as if it had been clicked */
+    form.reset();status='';close();
+    say(result.message);
+    clearSelection();app.anchor=result.id;openDetail(result.id);
   }
 </script>
 

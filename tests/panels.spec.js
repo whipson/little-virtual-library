@@ -79,10 +79,10 @@ test('a waiting book removal is forgotten after doing something else', async ({p
   await page.locator('#a-title').fill('Brief Stay');
   await page.locator('#a-author').fill('A. Guest');
   await page.locator('#addform button[type="submit"]').click();
-  await page.locator('#addclose').click();
+  await expect(page.locator('#adder')).toBeHidden();
   const added = page.locator('#cartbooks .book').first();
   const remove = page.locator('#detail [data-act="delete"]');
-  await added.click();
+  await expect(remove).toBeVisible();
   await remove.click();
   await expect(remove).toHaveText('Click again to remove');
   await page.locator('#detail [data-act="hard"]').click();

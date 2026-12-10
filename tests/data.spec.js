@@ -50,7 +50,7 @@ test('adding by hand, refusing a duplicate, surviving a re-import, removing', as
   await library(page);
   const mine = {title: 'Hand Made', author: 'Ivy Penn', pages: '321', pub: '-44', read: '2026-02-03'};
   await addBook(page, mine);
-  await expect(page.locator('#addstatus')).toHaveText('Added Hand Made to Unshelved.');
+  await expect(page.locator('#msg')).toHaveText('Added Hand Made to Unshelved.');
   expect(await stored(page, KEYS.added)).toEqual([{Title: 'Hand Made', Author: 'Ivy Penn', 'Publication Year': '-44', 'Page Count': '321', 'Date Read': '2026/02/03', 'Star Rating': ''}]);
   const id = 't:hand made|ivy penn';
   expect((await stored(page)).cart).toEqual([id]);

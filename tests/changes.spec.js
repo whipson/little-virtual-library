@@ -10,8 +10,7 @@ async function addBook(page, title) {
   await page.locator('#a-title').fill(title);
   await page.locator('#a-author').fill('Ivy Penn');
   await page.locator('#addform button[type="submit"]').click();
-  await expect(page.locator('#addstatus')).toContainText('Added');
-  await page.locator('#addclose').click();
+  await expect(page.locator('#adder')).toBeHidden();
 }
 
 test('arranging adds bookcases when there are too few, and they keep their books', async ({page}) => {

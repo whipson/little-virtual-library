@@ -11,10 +11,10 @@ export function removeAdded(id){
   closeDetail();removeBook(id);
   autoZoom();render();say('Removed '+b.title+'.');
 }
-/* What the form sends in: returns whether it was added, and what to tell the reader. */
+/* What the form sends in: returns whether it was added (and its id), and what to tell the reader. */
 export function submitBook(o){
   var added=addBook(o);
   if(!added)return {added:false,message:o.Title+' by '+o.Author+' is already in your library.'};
   autoZoom();render();$('cartbooks').scrollLeft=0;
-  return {added:true,message:added.kept?'Added '+o.Title+' to Unshelved.':'Added, but this browser could not save it.'};
+  return {added:true,id:added.id,message:added.kept?'Added '+o.Title+' to Unshelved.':'Added, but this browser could not save it.'};
 }

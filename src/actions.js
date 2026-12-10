@@ -65,7 +65,7 @@ export function restoreBackup(b,beforeSwap){
 
 /* ---------- books added by hand ---------- */
 function keepAdded(){try{localStorage.setItem(ADDED,JSON.stringify(app.added));return true;}catch(e){return false;}}
-/* Returns null for a duplicate; otherwise whether the browser could keep it. */
+/* Returns null for a duplicate; otherwise the new book's id and whether the browser could keep it. */
 export function addBook(o){
   if(app.books.some(function(b){return titleKey({Title:b.title,Author:b.author})===titleKey(o);}))return null;
   /* write dates the way the CSV does */
@@ -82,7 +82,7 @@ export function addBook(o){
   app.undoStack.forEach(function(u){if(u.cart)u.cart.unshift(id);});
   setCartClosed(false);
   save();
-  return {kept:kept};
+  return {kept:kept,id:id};
 }
 export function removeBook(id){
   var b=app.byId[id];
