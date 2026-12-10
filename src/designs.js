@@ -35,10 +35,19 @@ export var MODFONTS=[
  {name:"'Fraunces'",w:800,f:.58},{name:"'Unbounded'",w:700,f:.76},{name:"'Anton'",w:400,f:.46,up:1},
  {name:"'DM Sans'",w:800,f:.56},{name:"'Gloock'",w:400,f:.55},{name:"'Shrikhand'",w:400,f:.62}
 ];
+/* Bookish faces, added in v0.0.28 after the other two lists, so no book is dealt one: they are chosen by hand or shuffled to.
+   Dealing picks by position in FONTS and MODFONTS, which this does not change. f is an estimate until seen in the real face. */
+export var BOOKFONTS=[
+ {name:"'EB Garamond'",w:700,f:.46},{name:"'Libre Caslon Text'",w:700,f:.55},{name:"'Old Standard TT'",w:700,f:.55},
+ {name:"'Bodoni Moda'",w:700,f:.54},{name:"'Spectral'",w:700,f:.50},{name:"'Goudy Bookletter 1911'",w:400,f:.47},
+ {name:"'IM Fell English'",w:400,f:.46},{name:"'Forum'",w:400,f:.52},{name:"'UnifrakturCook'",w:700,f:.52},
+ {name:"'Cinzel Decorative'",w:700,f:.66,up:1}
+];
 export var MODLAYOUTS=['sun','blocks','pebbles','wave','fade','tiles','poster'];
 /* ---------- design parts ---------- */
 /* A book's design is six choices: a font and palette shared by spine and cover, then typesetting and motif for each side. */
-export var ALLFONTS=FONTS.concat(MODFONTS);
+export var ALLFONTS=FONTS.concat(MODFONTS,BOOKFONTS);
+export function fontGroup(i){return i<FONTS.length?'Classic':i<FONTS.length+MODFONTS.length?'Contemporary':'Bookish';}
 export function fontName(f){return f.name.replace(/'/g,'');}
 export var PALETTES=[];
 Object.keys(PALSETS).forEach(function(g){PALSETS[g].forEach(function(p,i){PALETTES.push({key:g+' '+(i+1),group:g,bg:p[0],fg:p[1],ac:p[2]});});});
@@ -79,7 +88,7 @@ var COVER_MOTIFS=[['plain','Plain']].concat(
 SPINE_MOTIFS=SPINE_MOTIFS.concat([['blackclassic','Black classic','Editions']],CLOTH.map(function(n,i){return ['cloth'+i,'Clothbound '+n.toLowerCase(),'Editions'];}),[['window','Windowed library','Editions']]);
 COVER_MOTIFS=COVER_MOTIFS.concat([['e0','Black classic','Editions']],CLOTH.map(function(n,i){return ['e'+(i+1),'Clothbound '+n.toLowerCase(),'Editions'];}),[['e5','Windowed library','Editions']]);
 export var PARTS={
-  font:{name:'Font',list:ALLFONTS.map(function(f,i){return [fontName(f),fontName(f),i<FONTS.length?'Classic':'Contemporary'];})},
+  font:{name:'Font',list:ALLFONTS.map(function(f,i){return [fontName(f),fontName(f),fontGroup(i)];})},
   pal:{name:'Palette',list:PALETTES.map(function(p){return [p.key,p.key,p.modern?'Contemporary':p.edition?'Editions':'Classic'];})},
   spineType:{name:'Typesetting',list:SPINE_TYPES},
   spineAuthor:{name:'Author name',list:SPINE_AUTHORS},

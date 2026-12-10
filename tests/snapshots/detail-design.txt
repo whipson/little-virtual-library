@@ -67,6 +67,28 @@ details.design
         "Gloock"
       button aria-pressed="false" {font-family: Shrikhand; font-weight: 400}
         "Shrikhand"
+      h4
+        "Bookish"
+      button aria-pressed="false" {font-family: "EB Garamond"; font-weight: 700}
+        "EB Garamond"
+      button aria-pressed="false" {font-family: "Libre Caslon Text"; font-weight: 700}
+        "Libre Caslon Text"
+      button aria-pressed="false" {font-family: "Old Standard TT"; font-weight: 700}
+        "Old Standard TT"
+      button aria-pressed="false" {font-family: "Bodoni Moda"; font-weight: 700}
+        "Bodoni Moda"
+      button aria-pressed="false" {font-family: Spectral; font-weight: 700}
+        "Spectral"
+      button aria-pressed="false" {font-family: "Goudy Bookletter 1911"; font-weight: 400}
+        "Goudy Bookletter 1911"
+      button aria-pressed="false" {font-family: "IM Fell English"; font-weight: 400}
+        "IM Fell English"
+      button aria-pressed="false" {font-family: Forum; font-weight: 400}
+        "Forum"
+      button aria-pressed="false" {font-family: UnifrakturCook; font-weight: 700}
+        "UnifrakturCook"
+      button aria-pressed="false" {font-family: "Cinzel Decorative"; font-weight: 700}
+        "Cinzel Decorative"
     label
       "Palette"
     button.pal aria-expanded="true" data-act="swatches"

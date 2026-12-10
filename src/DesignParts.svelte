@@ -1,7 +1,7 @@
 <!-- The design choices, for one book or several. An empty value means the books differ. -->
 <script>
   import {flushSync} from 'svelte';
-  import {ALLFONTS, BOLD, EDITIONS, FONTS, PALETTES, PARTS, fontName} from './designs.js';
+  import {ALLFONTS, BOLD, EDITIONS, PALETTES, PARTS, fontGroup, fontName} from './designs.js';
 
   /* values: the current choice of each part; chosen: the shared font and palette colours, if any */
   let {values, chosen, swatchesOpen=$bindable(), fontsOpen=$bindable(), onchoose, onshuffle, ontoggle=()=>{}}=$props();
@@ -57,7 +57,7 @@
     {#if fontsOpen}
       <div class="fontlist" role="group" aria-label="Fonts" bind:this={fontList}>
         {#each ALLFONTS as f,i}
-          {#if i===0}<h4>Classic</h4>{:else if i===FONTS.length}<h4>Contemporary</h4>{/if}
+          {#if i===0||fontGroup(i)!==fontGroup(i-1)}<h4>{fontGroup(i)}</h4>{/if}
           <button data-font={fontName(f)} aria-pressed={fontName(f)===values.font} style={face(f)} onclick={()=>onchoose('font',fontName(f))}>{fontName(f)}</button>
         {/each}
       </div>

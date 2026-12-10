@@ -332,7 +332,7 @@ div.hard.set-stacked.vol
   div.cover {background: rgb(253, 243, 208); color: rgb(34, 34, 34)}
     svg
       <line x1="-64" y1="300" x2="46" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="-48" y1="300" x2="62" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="-32" y1="300" x2="78" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="-16" y1="300" x2="94" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="0" y1="300" x2="110" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="16" y1="300" x2="126" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="32" y1="300" x2="142" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="48" y1="300" x2="158" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="64" y1="300" x2="174" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="80" y1="300" x2="190" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="96" y1="300" x2="206" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="112" y1="300" x2="222" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="128" y1="300" x2="238" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="144" y1="300" x2="254" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="160" y1="300" x2="270" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="176" y1="300" x2="286" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="192" y1="300" x2="302" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="208" y1="300" x2="318" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="224" y1="300" x2="334" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line><line x1="240" y1="300" x2="350" y2="170" stroke="#2e86ab" stroke-width="2" opacity=".6"></line>
-    div.ct {font-family: "Playfair Display"; font-weight: 700}
+    div.ct {font-family: "EB Garamond"; font-weight: 700}
       "Copper"
       br
       "Crossing"
@@ -346,7 +346,7 @@ div.set-caps.soft.vol
   div.cover {background: rgb(35, 61, 77); color: rgb(254, 127, 45)}
     svg
       <polygon points="0,300 20,230.7 40,300" fill="#fcca46" opacity="0.6"></polygon><polygon points="40,300 60,216.5 80,300" fill="#fcca46" opacity="0.6"></polygon><polygon points="80,300 100,203.7 120,300" fill="#fcca46" opacity="0.7"></polygon><polygon points="120,300 140,226.8 160,300" fill="#fcca46" opacity="0.8"></polygon><polygon points="160,300 180,215 200,300" fill="#fcca46" opacity="1"></polygon>
-    div.ct {font-family: "Bebas Neue"; font-weight: 400}
+    div.ct {font-family: "Libre Caslon Text"; font-weight: 700}
       "WINTER CROSSING"
     div.ca
       span {background: rgb(35, 61, 77)}
@@ -358,7 +358,7 @@ div.set-label.soft.vol
   div.cover {background: rgb(233, 236, 239); color: rgb(27, 38, 59)}
     svg
       <line x1="100" y1="262" x2="5.7" y2="251.8" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="11.2" y2="231.9" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="21.8" y2="213.7" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="37" y2="198.4" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="55.9" y2="186.7" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="77.3" y2="179.5" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="100" y2="177" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="122.7" y2="179.5" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="144.1" y2="186.7" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="163" y2="198.4" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="178.2" y2="213.7" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="188.8" y2="231.9" stroke="#c1121f" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="194.3" y2="251.8" stroke="#c1121f" stroke-width="3" opacity=".75"></line><circle cx="100" cy="262" r="26" fill="#c1121f"></circle>
-    div.ct {background: rgb(233, 236, 239); border-color: rgb(193, 18, 31); font-family: "Cormorant Garamond"; font-weight: 700}
+    div.ct {background: rgb(233, 236, 239); border-color: rgb(193, 18, 31); font-family: "Old Standard TT"; font-weight: 700}
       "Harbour Crossing"
     div.ca
       span {background: rgb(233, 236, 239)}
@@ -370,8 +370,8 @@ div.hard.set-band.vol
   div.cover {background: rgb(232, 201, 181); color: rgb(59, 42, 37)}
     svg
       <circle cx="30" cy="185" r="5.2" fill="#7a3b2e"></circle><circle cx="50" cy="185" r="3.4" fill="#7a3b2e"></circle><circle cx="70" cy="185" r="3.7" fill="#7a3b2e"></circle><circle cx="90" cy="185" r="3.4" fill="#7a3b2e"></circle><circle cx="110" cy="185" r="3.4" fill="#7a3b2e"></circle><circle cx="130" cy="185" r="6.7" fill="#7a3b2e"></circle><circle cx="150" cy="185" r="2.3" fill="#7a3b2e"></circle><circle cx="170" cy="185" r="6.4" fill="#7a3b2e"></circle><circle cx="30" cy="203" r="2.5" fill="#7a3b2e"></circle><circle cx="50" cy="203" r="6" fill="#7a3b2e"></circle><circle cx="70" cy="203" r="2.3" fill="#7a3b2e"></circle><circle cx="90" cy="203" r="3.2" fill="#7a3b2e"></circle><circle cx="110" cy="203" r="6.4" fill="#7a3b2e"></circle><circle cx="130" cy="203" r="5.8" fill="#7a3b2e"></circle><circle cx="150" cy="203" r="4.3" fill="#7a3b2e"></circle><circle cx="170" cy="203" r="4.9" fill="#7a3b2e"></circle><circle cx="30" cy="221" r="5.8" fill="#7a3b2e"></circle><circle cx="50" cy="221" r="6.1" fill="#7a3b2e"></circle><circle cx="70" cy="221" r="4.9" fill="#7a3b2e"></circle><circle cx="90" cy="221" r="3.1" fill="#7a3b2e"></circle><circle cx="110" cy="221" r="2.1" fill="#7a3b2e"></circle><circle cx="130" cy="221" r="2.5" fill="#7a3b2e"></circle><circle cx="150" cy="221" r="2.3" fill="#7a3b2e"></circle><circle cx="170" cy="221" r="4.2" fill="#7a3b2e"></circle><circle cx="30" cy="239" r="6.6" fill="#7a3b2e"></circle><circle cx="50" cy="239" r="3" fill="#7a3b2e"></circle><circle cx="70" cy="239" r="6.9" fill="#7a3b2e"></circle><circle cx="90" cy="239" r="5.6" fill="#7a3b2e"></circle><circle cx="110" cy="239" r="3.6" fill="#7a3b2e"></circle><circle cx="130" cy="239" r="6.9" fill="#7a3b2e"></circle><circle cx="150" cy="239" r="5.7" fill="#7a3b2e"></circle><circle cx="170" cy="239" r="2.4" fill="#7a3b2e"></circle><circle cx="30" cy="257" r="3.8" fill="#7a3b2e"></circle><circle cx="50" cy="257" r="3.6" fill="#7a3b2e"></circle><circle cx="70" cy="257" r="3" fill="#7a3b2e"></circle><circle cx="90" cy="257" r="3.1" fill="#7a3b2e"></circle><circle cx="110" cy="257" r="6.2" fill="#7a3b2e"></circle><circle cx="130" cy="257" r="5.4" fill="#7a3b2e"></circle><circle cx="150" cy="257" r="5.8" fill="#7a3b2e"></circle><circle cx="170" cy="257" r="4.2" fill="#7a3b2e"></circle>
-    div.ct {background: rgb(59, 42, 37); color: rgb(232, 201, 181); font-family: Oswald; font-weight: 500}
-      "VIOLET CROSSING"
+    div.ct {background: rgb(59, 42, 37); color: rgb(232, 201, 181); font-family: "Bodoni Moda"; font-weight: 700}
+      "Violet Crossing"
     div.ca
       span {background: rgb(232, 201, 181)}
         "S. Castell"
@@ -382,7 +382,7 @@ div.set-vertical.soft.vol
   div.cover {background: rgb(217, 210, 184); color: rgb(47, 59, 42)}
     svg
       <path d="M0 182 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#a65e2e" stroke-width="3" opacity="1"></path><path d="M0 200 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#a65e2e" stroke-width="3" opacity="0.9"></path><path d="M0 218 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#a65e2e" stroke-width="3" opacity="0.8"></path><path d="M0 236 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#a65e2e" stroke-width="3" opacity="0.6"></path><path d="M0 254 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#a65e2e" stroke-width="3" opacity="0.5"></path><path d="M0 272 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#a65e2e" stroke-width="3" opacity="0.5"></path>
-    div.ct {font-family: "Abril Fatface"; font-weight: 400}
+    div.ct {font-family: Spectral; font-weight: 700}
       "Granite Crossing"
     div.ca
       span {background: rgb(217, 210, 184)}
@@ -394,7 +394,7 @@ div.set-centred.soft.vol
   div.cover {background: rgb(199, 211, 208); color: rgb(39, 57, 58)}
     svg
       <rect x="12" y="12" width="176" height="276" fill="none" stroke="#b4543a" stroke-width="3"></rect><rect x="19" y="19" width="162" height="262" fill="none" stroke="#b4543a" stroke-width="1"></rect><polygon points="100,185 118,215 100,245 82,215" fill="#b4543a"></polygon>
-    div.ct {font-family: "Libre Baskerville"; font-weight: 700}
+    div.ct {font-family: "Goudy Bookletter 1911"; font-weight: 400}
       "Ember Crossing"
     div.ca
       span {background: rgb(199, 211, 208)}
@@ -406,7 +406,7 @@ div.hard.set-left.vol
   div.cover {background: rgb(240, 217, 140); color: rgb(58, 44, 26)}
     svg
       <path d="M38 248 V209 a62 62 0 0 1 124 0 V248" fill="none" stroke="#9a3b26" stroke-width="5" opacity="1"></path><path d="M53 248 V212 a47 47 0 0 1 94 0 V248" fill="none" stroke="#9a3b26" stroke-width="5" opacity="0.8"></path><path d="M68 248 V215 a32 32 0 0 1 64 0 V248" fill="none" stroke="#9a3b26" stroke-width="5" opacity="0.6"></path><path d="M83 248 V218 a17 17 0 0 1 34 0 V248" fill="none" stroke="#9a3b26" stroke-width="5" opacity="0.5"></path>
-    div.ct {font-family: "DM Serif Display"; font-weight: 400}
+    div.ct {font-family: "IM Fell English"; font-weight: 400}
       "Willow Crossing"
     div.ca
       span {background: rgb(240, 217, 140)}
@@ -418,7 +418,7 @@ div.set-author.soft.vol
   div.cover {background: rgb(185, 194, 217); color: rgb(34, 48, 74)}
     svg
       <rect x="40" y="180" width="18" height="18" fill="#c55a3b" opacity="0.6"></rect><rect x="80" y="180" width="18" height="18" fill="#c55a3b" opacity="0.9"></rect><rect x="100" y="180" width="18" height="18" fill="#c55a3b" opacity="0.9"></rect><rect x="120" y="180" width="18" height="18" fill="#c55a3b" opacity="0.8"></rect><rect x="140" y="180" width="18" height="18" fill="#c55a3b" opacity="0.7"></rect><rect x="40" y="200" width="18" height="18" fill="#c55a3b" opacity="0.7"></rect><rect x="60" y="200" width="18" height="18" fill="#c55a3b" opacity="0.6"></rect><rect x="80" y="200" width="18" height="18" fill="#c55a3b" opacity="0.8"></rect><rect x="120" y="200" width="18" height="18" fill="#c55a3b" opacity="0.5"></rect><rect x="140" y="200" width="18" height="18" fill="#c55a3b" opacity="0.5"></rect><rect x="80" y="220" width="18" height="18" fill="#c55a3b" opacity="0.9"></rect><rect x="100" y="220" width="18" height="18" fill="#c55a3b" opacity="0.9"></rect><rect x="120" y="220" width="18" height="18" fill="#c55a3b" opacity="0.9"></rect><rect x="60" y="240" width="18" height="18" fill="#c55a3b" opacity="1"></rect><rect x="100" y="240" width="18" height="18" fill="#c55a3b" opacity="0.8"></rect><rect x="120" y="240" width="18" height="18" fill="#c55a3b" opacity="0.5"></rect><rect x="140" y="240" width="18" height="18" fill="#c55a3b" opacity="0.7"></rect>
-    div.ct {font-family: "Special Elite"; font-weight: 400}
+    div.ct {font-family: Forum; font-weight: 400}
       "Cobalt Crossing"
     div.ca
       span {background: rgb(185, 194, 217)}
@@ -430,7 +430,7 @@ div.set-stacked.soft.vol
   div.cover {background: rgb(15, 92, 74); color: rgb(243, 234, 210)}
     svg
       <path d="M168.9 166.2 Q168.9 169.1 171.8 169.1 Q168.9 169.1 168.9 172 Q168.9 169.1 166 169.1 Q168.9 169.1 168.9 166.2Z" fill="#d8ab4c"></path><path d="M70.4 181.2 Q70.4 186.7 75.9 186.7 Q70.4 186.7 70.4 192.3 Q70.4 186.7 64.8 186.7 Q70.4 186.7 70.4 181.2Z" fill="#d8ab4c"></path><path d="M146 241.7 Q146 244.7 149 244.7 Q146 244.7 146 247.7 Q146 244.7 143 244.7 Q146 244.7 146 241.7Z" fill="#d8ab4c"></path><path d="M107 258.9 Q107 262.5 110.6 262.5 Q107 262.5 107 266.1 Q107 262.5 103.4 262.5 Q107 262.5 107 258.9Z" fill="#d8ab4c"></path><path d="M166.5 213.9 Q166.5 222.8 175.3 222.8 Q166.5 222.8 166.5 231.6 Q166.5 222.8 157.7 222.8 Q166.5 222.8 166.5 213.9Z" fill="#d8ab4c"></path><path d="M135.1 165.7 Q135.1 169.1 138.5 169.1 Q135.1 169.1 135.1 172.5 Q135.1 169.1 131.8 169.1 Q135.1 169.1 135.1 165.7Z" fill="#d8ab4c"></path><path d="M175 252.2 Q175 253.9 176.7 253.9 Q175 253.9 175 255.7 Q175 253.9 173.3 253.9 Q175 253.9 175 252.2Z" fill="#d8ab4c"></path><path d="M162.9 223.3 Q162.9 227.1 166.7 227.1 Q162.9 227.1 162.9 230.8 Q162.9 227.1 159.2 227.1 Q162.9 227.1 162.9 223.3Z" fill="#d8ab4c"></path><path d="M93.2 167.5 Q93.2 170.9 96.7 170.9 Q93.2 170.9 93.2 174.4 Q93.2 170.9 89.8 170.9 Q93.2 170.9 93.2 167.5Z" fill="#d8ab4c"></path><path d="M66.5 196.5 Q66.5 200.1 70.1 200.1 Q66.5 200.1 66.5 203.7 Q66.5 200.1 62.9 200.1 Q66.5 200.1 66.5 196.5Z" fill="#d8ab4c"></path><path d="M49.1 213.8 Q49.1 216.4 51.7 216.4 Q49.1 216.4 49.1 219 Q49.1 216.4 46.5 216.4 Q49.1 216.4 49.1 213.8Z" fill="#d8ab4c"></path><path d="M20.4 172.4 Q20.4 176.5 24.5 176.5 Q20.4 176.5 20.4 180.7 Q20.4 176.5 16.3 176.5 Q20.4 176.5 20.4 172.4Z" fill="#d8ab4c"></path><path d="M171.3 256 Q171.3 259.5 174.8 259.5 Q171.3 259.5 171.3 263 Q171.3 259.5 167.8 259.5 Q171.3 259.5 171.3 256Z" fill="#d8ab4c"></path><path d="M128.7 225.4 Q128.7 227.2 130.5 227.2 Q128.7 227.2 128.7 229 Q128.7 227.2 126.8 227.2 Q128.7 227.2 128.7 225.4Z" fill="#d8ab4c"></path><path d="M112.5 253.4 Q112.5 256.3 115.5 256.3 Q112.5 256.3 112.5 259.3 Q112.5 256.3 109.6 256.3 Q112.5 256.3 112.5 253.4Z" fill="#d8ab4c"></path><path d="M50.1 233.9 Q50.1 237.7 53.9 237.7 Q50.1 237.7 50.1 241.5 Q50.1 237.7 46.3 237.7 Q50.1 237.7 50.1 233.9Z" fill="#d8ab4c"></path><path d="M50.1 223 Q50.1 225.7 52.8 225.7 Q50.1 225.7 50.1 228.4 Q50.1 225.7 47.4 225.7 Q50.1 225.7 50.1 223Z" fill="#d8ab4c"></path><path d="M24.9 259.4 Q24.9 263.1 28.7 263.1 Q24.9 263.1 24.9 266.8 Q24.9 263.1 21.2 263.1 Q24.9 263.1 24.9 259.4Z" fill="#d8ab4c"></path><path d="M95.3 165.7 Q95.3 168.8 98.4 168.8 Q95.3 168.8 95.3 171.9 Q95.3 168.8 92.2 168.8 Q95.3 168.8 95.3 165.7Z" fill="#d8ab4c"></path><path d="M129.1 226.2 Q129.1 229.7 132.6 229.7 Q129.1 229.7 129.1 233.1 Q129.1 229.7 125.7 229.7 Q129.1 229.7 129.1 226.2Z" fill="#d8ab4c"></path><path d="M77.3 166.4 Q77.3 169.6 80.6 169.6 Q77.3 169.6 77.3 172.9 Q77.3 169.6 74.1 169.6 Q77.3 169.6 77.3 166.4Z" fill="#d8ab4c"></path><path d="M128.8 225.3 Q128.8 228.9 132.4 228.9 Q128.8 228.9 128.8 232.4 Q128.8 228.9 125.2 228.9 Q128.8 228.9 128.8 225.3Z" fill="#d8ab4c"></path><path d="M39.8 209.3 Q39.8 212.6 43.2 212.6 Q39.8 212.6 39.8 216 Q39.8 212.6 36.4 212.6 Q39.8 212.6 39.8 209.3Z" fill="#d8ab4c"></path><path d="M138.2 185.4 Q138.2 189.5 142.3 189.5 Q138.2 189.5 138.2 193.6 Q138.2 189.5 134.1 189.5 Q138.2 189.5 138.2 185.4Z" fill="#d8ab4c"></path><path d="M59.1 183.4 Q59.1 186.6 62.3 186.6 Q59.1 186.6 59.1 189.8 Q59.1 186.6 55.9 186.6 Q59.1 186.6 59.1 183.4Z" fill="#d8ab4c"></path><path d="M73.1 257.3 Q73.1 260.9 76.8 260.9 Q73.1 260.9 73.1 264.5 Q73.1 260.9 69.5 260.9 Q73.1 260.9 73.1 257.3Z" fill="#d8ab4c"></path><path d="M76 250.2 Q76 252.1 77.9 252.1 Q76 252.1 76 254 Q76 252.1 74.1 252.1 Q76 252.1 76 250.2Z" fill="#d8ab4c"></path><path d="M107.4 197.2 Q107.4 198.9 109 198.9 Q107.4 198.9 107.4 200.5 Q107.4 198.9 105.8 198.9 Q107.4 198.9 107.4 197.2Z" fill="#d8ab4c"></path>
-    div.ct {font-family: "Space Mono"; font-weight: 700}
+    div.ct {font-family: UnifrakturCook; font-weight: 700}
       "Juniper"
       br
       "Crossing"
@@ -444,7 +444,7 @@ div.hard.set-caps.vol
   div.cover {background: rgb(39, 52, 139); color: rgb(241, 238, 222)}
     svg
       <path d="M0 215 A20 20 0 0 1 40 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M6 215 A14 14 0 0 1 34 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M12 215 A8 8 0 0 1 28 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M40 215 A20 20 0 0 1 80 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M46 215 A14 14 0 0 1 74 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M52 215 A8 8 0 0 1 68 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M80 215 A20 20 0 0 1 120 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M86 215 A14 14 0 0 1 114 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M92 215 A8 8 0 0 1 108 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M120 215 A20 20 0 0 1 160 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M126 215 A14 14 0 0 1 154 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M132 215 A8 8 0 0 1 148 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M160 215 A20 20 0 0 1 200 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M166 215 A14 14 0 0 1 194 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M172 215 A8 8 0 0 1 188 215" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M20 243 A20 20 0 0 1 60 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M26 243 A14 14 0 0 1 54 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M32 243 A8 8 0 0 1 48 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M60 243 A20 20 0 0 1 100 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M66 243 A14 14 0 0 1 94 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M72 243 A8 8 0 0 1 88 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M100 243 A20 20 0 0 1 140 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M106 243 A14 14 0 0 1 134 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M112 243 A8 8 0 0 1 128 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M140 243 A20 20 0 0 1 180 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M146 243 A14 14 0 0 1 174 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M152 243 A8 8 0 0 1 168 243" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M0 271 A20 20 0 0 1 40 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M6 271 A14 14 0 0 1 34 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M12 271 A8 8 0 0 1 28 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M40 271 A20 20 0 0 1 80 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M46 271 A14 14 0 0 1 74 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M52 271 A8 8 0 0 1 68 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M80 271 A20 20 0 0 1 120 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M86 271 A14 14 0 0 1 114 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M92 271 A8 8 0 0 1 108 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M120 271 A20 20 0 0 1 160 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M126 271 A14 14 0 0 1 154 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M132 271 A8 8 0 0 1 148 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M160 271 A20 20 0 0 1 200 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M166 271 A14 14 0 0 1 194 271" fill="none" stroke="#e3b23c" stroke-width="2"></path><path d="M172 271 A8 8 0 0 1 188 271" fill="none" stroke="#e3b23c" stroke-width="2"></path>
-    div.ct {font-family: "Alfa Slab One"; font-weight: 400}
+    div.ct {font-family: "Cinzel Decorative"; font-weight: 700}
       "MARSH GARDEN"
     div.ca
       span {background: rgb(39, 52, 139)}
@@ -456,8 +456,8 @@ div.set-label.soft.vol
   div.cover {background: rgb(109, 31, 92); color: rgb(247, 230, 238)}
     svg
       <path d="M40 165 L50 175 L40 185 L30 175Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M60 165 L70 175 L60 185 L50 175Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M80 165 L90 175 L80 185 L70 175Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M100 165 L110 175 L100 185 L90 175Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M120 165 L130 175 L120 185 L110 175Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M140 165 L150 175 L140 185 L130 175Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M160 165 L170 175 L160 185 L150 175Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M40 185 L50 195 L40 205 L30 195Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M60 185 L70 195 L60 205 L50 195Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M80 185 L90 195 L80 205 L70 195Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M100 185 L110 195 L100 205 L90 195Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M120 185 L130 195 L120 205 L110 195Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M140 185 L150 195 L140 205 L130 195Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M160 185 L170 195 L160 205 L150 195Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M40 205 L50 215 L40 225 L30 215Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M60 205 L70 215 L60 225 L50 215Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M80 205 L90 215 L80 225 L70 215Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M100 205 L110 215 L100 225 L90 215Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M120 205 L130 215 L120 225 L110 215Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M140 205 L150 215 L140 225 L130 215Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M160 205 L170 215 L160 225 L150 215Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M40 225 L50 235 L40 245 L30 235Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M60 225 L70 235 L60 245 L50 235Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M80 225 L90 235 L80 245 L70 235Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M100 225 L110 235 L100 245 L90 235Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M120 225 L130 235 L120 245 L110 235Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M140 225 L150 235 L140 245 L130 235Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M160 225 L170 235 L160 245 L150 235Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M40 245 L50 255 L40 265 L30 255Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M60 245 L70 255 L60 265 L50 255Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M80 245 L90 255 L80 265 L70 255Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M100 245 L110 255 L100 265 L90 255Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M120 245 L130 255 L120 265 L110 255Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M140 245 L150 255 L140 265 L130 255Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path><path d="M160 245 L170 255 L160 265 L150 255Z" fill="none" stroke="#e0a458" stroke-width="1.5"></path>
-    div.ct {background: rgb(109, 31, 92); border-color: rgb(224, 164, 88); font-family: "Josefin Sans"; font-weight: 600}
-      "COPPER GARDEN"
+    div.ct {background: rgb(109, 31, 92); border-color: rgb(224, 164, 88); font-family: "Playfair Display"; font-weight: 700}
+      "Copper Garden"
     div.ca
       span {background: rgb(109, 31, 92)}
         "P. Jarvis"
@@ -468,7 +468,7 @@ div.set-band.soft.vol
   div.cover {background: rgb(143, 20, 56); color: rgb(248, 233, 224)}
     svg
       <ellipse cx="87.1" cy="262.6" rx="5" ry="13" fill="#e9b872" transform="rotate(-103.7 87.1 262.6)"></ellipse><ellipse cx="71.9" cy="257" rx="5" ry="13" fill="#e9b872" transform="rotate(-85.3 71.9 257)"></ellipse><ellipse cx="59.6" cy="247.7" rx="5" ry="13" fill="#e9b872" transform="rotate(-67 59.6 247.7)"></ellipse><ellipse cx="51.3" cy="235.5" rx="5" ry="13" fill="#e9b872" transform="rotate(-48.7 51.3 235.5)"></ellipse><ellipse cx="48" cy="221.8" rx="5" ry="13" fill="#e9b872" transform="rotate(-30.3 48 221.8)"></ellipse><ellipse cx="50" cy="207.9" rx="5" ry="13" fill="#e9b872" transform="rotate(-12 50 207.9)"></ellipse><ellipse cx="57.1" cy="195.2" rx="5" ry="13" fill="#e9b872" transform="rotate(6.3 57.1 195.2)"></ellipse><ellipse cx="68.5" cy="185" rx="5" ry="13" fill="#e9b872" transform="rotate(24.7 68.5 185)"></ellipse><ellipse cx="112.9" cy="262.6" rx="5" ry="13" fill="#e9b872" transform="rotate(103.7 112.9 262.6)"></ellipse><ellipse cx="128.1" cy="257" rx="5" ry="13" fill="#e9b872" transform="rotate(85.3 128.1 257)"></ellipse><ellipse cx="140.4" cy="247.7" rx="5" ry="13" fill="#e9b872" transform="rotate(67 140.4 247.7)"></ellipse><ellipse cx="148.7" cy="235.5" rx="5" ry="13" fill="#e9b872" transform="rotate(48.7 148.7 235.5)"></ellipse><ellipse cx="152" cy="221.8" rx="5" ry="13" fill="#e9b872" transform="rotate(30.3 152 221.8)"></ellipse><ellipse cx="150" cy="207.9" rx="5" ry="13" fill="#e9b872" transform="rotate(12 150 207.9)"></ellipse><ellipse cx="142.9" cy="195.2" rx="5" ry="13" fill="#e9b872" transform="rotate(-6.3 142.9 195.2)"></ellipse><ellipse cx="131.5" cy="185" rx="5" ry="13" fill="#e9b872" transform="rotate(-24.7 131.5 185)"></ellipse><circle cx="100" cy="220" r="7" fill="#e9b872"></circle>
-    div.ct {background: rgb(248, 233, 224); color: rgb(143, 20, 56); font-family: Cinzel; font-weight: 700}
+    div.ct {background: rgb(248, 233, 224); color: rgb(143, 20, 56); font-family: "Bebas Neue"; font-weight: 400}
       "WINTER GARDEN"
     div.ca
       span {background: rgb(143, 20, 56)}
@@ -480,7 +480,7 @@ div.hard.set-vertical.vol
   div.cover {background: rgb(4, 90, 120); color: rgb(238, 250, 248)}
     svg
       <path d="M-10 215 C30 150 95 165 110 215 S190 250 175 320 L-10 320Z" fill="#f28f3b"></path><path d="M120 175 C160 135 225 160 215 215 S160 265 130 240 S95 200 120 175Z" fill="#877756"></path>
-    div.ct {font-family: "Archivo Black"; font-weight: 400}
+    div.ct {font-family: "Cormorant Garamond"; font-weight: 700}
       "Harbour Garden"
     div.ca
       span {background: rgb(4, 90, 120)}
@@ -492,8 +492,8 @@ div.set-centred.soft.vol
   div.cover {background: rgb(215, 38, 61); color: rgb(255, 246, 233)}
     svg
       <radialGradient id="orb0"><stop offset="35%" stop-color="#ffd23f"></stop><stop offset="100%" stop-color="#ffd23f" stop-opacity="0"></stop></radialGradient><circle cx="55" cy="215" r="95" fill="url(#orb0)"></circle><radialGradient id="orb1"><stop offset="35%" stop-color="#ed853e"></stop><stop offset="100%" stop-color="#ed853e" stop-opacity="0"></stop></radialGradient><circle cx="160" cy="250" r="100" fill="url(#orb1)"></circle>
-    div.ct {font-family: Lora; font-weight: 600}
-      "Violet Garden"
+    div.ct {font-family: Oswald; font-weight: 500}
+      "VIOLET GARDEN"
     div.ca
       span {background: rgb(215, 38, 61)}
         "T. Brandt"
@@ -504,7 +504,7 @@ div.set-left.soft.vol
   div.cover {background: rgb(244, 180, 0); color: rgb(35, 24, 10)}
     svg
       <circle cx="109.1" cy="285" r="120" fill="#c1272d"></circle><circle cx="110.2" cy="300" r="70" fill="#d86619"></circle>
-    div.ct {font-family: Italiana; font-weight: 400}
+    div.ct {font-family: "Abril Fatface"; font-weight: 400}
       "Granite Garden"
     div.ca
       span {background: rgb(244, 180, 0)}
@@ -516,7 +516,7 @@ div.hard.set-author.vol
   div.cover {background: rgb(21, 101, 192); color: rgb(245, 249, 255)}
     svg
       <path d="M0 150 h50 A50 50 0 0 1 0 200Z" fill="#969d76"></path><path d="M50 200 h50 A50 50 0 0 0 50 150Z" fill="#969d76"></path><path d="M100 200 h50 A50 50 0 0 0 100 150Z" fill="#ffca3a"></path><path d="M150 150 h50 A50 50 0 0 1 150 200Z" fill="#969d76"></path><path d="M0 200 h50 A50 50 0 0 1 0 250Z" fill="#969d76"></path><path d="M100 200 h-50 A50 50 0 0 0 100 250Z" fill="#969d76"></path><path d="M100 200 h50 A50 50 0 0 1 100 250Z" fill="#ffca3a"></path><path d="M150 250 h50 A50 50 0 0 0 150 200Z" fill="#969d76"></path><path d="M50 300 h-50 A50 50 0 0 1 50 250Z" fill="#969d76"></path><path d="M50 250 h50 A50 50 0 0 1 50 300Z" fill="#969d76"></path><path d="M150 300 h-50 A50 50 0 0 1 150 250Z" fill="#ffca3a"></path><path d="M200 300 h-50 A50 50 0 0 1 200 250Z" fill="#969d76"></path>
-    div.ct {font-family: Marcellus; font-weight: 400}
+    div.ct {font-family: "Libre Baskerville"; font-weight: 700}
       "Ember Garden"
     div.ca
       span {background: rgb(21, 101, 192)}
@@ -528,7 +528,7 @@ div.set-stacked.soft.vol
   div.cover {background: rgb(46, 139, 87); color: rgb(251, 255, 244)}
     svg
       <path d="M0 185 C50 150 100 225 200 170 V300 H0Z" fill="#ffdd57"></path><path d="M0 232 C70 205 120 285 200 225 V300 H0Z" fill="#a1b857"></path>
-    div.ct {font-family: Righteous; font-weight: 400}
+    div.ct {font-family: "DM Serif Display"; font-weight: 400}
       "Willow"
       br
       "Garden"
@@ -542,7 +542,7 @@ div.set-caps.soft.vol
   div.cover {background: rgb(255, 122, 89); color: rgb(42, 20, 16)}
     svg
       <rect x="0" y="165" width="118" height="135" fill="#fff1d6"></rect><rect x="118" y="210" width="82" height="90" fill="#ffbb9e"></rect><circle cx="150" cy="178" r="30" fill="#ffbb9e"></circle>
-    div.ct {font-family: "Rozha One"; font-weight: 400}
+    div.ct {font-family: "Special Elite"; font-weight: 400}
       "COBALT GARDEN"
     div.ca
       span {background: rgb(255, 122, 89)}
@@ -554,7 +554,7 @@ div.hard.set-label.vol
   div.cover {background: rgb(123, 79, 201); color: rgb(251, 247, 255)}
     svg
       <rect x="0" y="185" width="200" height="10" fill="#ffd166"></rect><rect x="0" y="201" width="200" height="13" fill="#c49793"></rect><rect x="0" y="220" width="200" height="17" fill="#ffd166"></rect><rect x="0" y="244" width="200" height="22" fill="#c49793"></rect><rect x="0" y="274" width="200" height="26" fill="#ffd166"></rect>
-    div.ct {background: rgb(123, 79, 201); border-color: rgb(255, 209, 102); font-family: "Bricolage Grotesque"; font-weight: 800}
+    div.ct {background: rgb(123, 79, 201); border-color: rgb(255, 209, 102); font-family: "Space Mono"; font-weight: 700}
       "Juniper Garden"
     div.ca
       span {background: rgb(123, 79, 201)}
@@ -566,7 +566,7 @@ div.set-band.soft.vol
   div.cover {background: rgb(244, 198, 207); color: rgb(67, 32, 42)}
     svg
       <rect x="0" y="200" width="25" height="25" fill="#a8455c"></rect><rect x="50" y="200" width="25" height="25" fill="#a8455c"></rect><rect x="100" y="200" width="25" height="25" fill="#a8455c"></rect><rect x="150" y="200" width="25" height="25" fill="#a8455c"></rect><rect x="25" y="225" width="25" height="25" fill="#a8455c"></rect><rect x="75" y="225" width="25" height="25" fill="#a8455c"></rect><rect x="125" y="225" width="25" height="25" fill="#a8455c"></rect><rect x="175" y="225" width="25" height="25" fill="#a8455c"></rect><rect x="0" y="250" width="25" height="25" fill="#ca7f90"></rect><rect x="50" y="250" width="25" height="25" fill="#ca7f90"></rect><rect x="100" y="250" width="25" height="25" fill="#ca7f90"></rect><rect x="150" y="250" width="25" height="25" fill="#ca7f90"></rect><rect x="25" y="275" width="25" height="25" fill="#ca7f90"></rect><rect x="75" y="275" width="25" height="25" fill="#ca7f90"></rect><rect x="125" y="275" width="25" height="25" fill="#ca7f90"></rect><rect x="175" y="275" width="25" height="25" fill="#ca7f90"></rect>
-    div.ct {background: rgb(67, 32, 42); color: rgb(244, 198, 207); font-family: Syne; font-weight: 800}
+    div.ct {background: rgb(67, 32, 42); color: rgb(244, 198, 207); font-family: "Alfa Slab One"; font-weight: 400}
       "Marsh Signal"
     div.ca
       span {background: rgb(244, 198, 207)}
@@ -578,8 +578,8 @@ div.set-vertical.soft.vol
   div.cover {background: rgb(191, 227, 208); color: rgb(29, 59, 48)}
     svg
       <ellipse cx="100" cy="188" rx="17" ry="40" fill="#3d8168" transform="rotate(0 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#78ad97" transform="rotate(45 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#3d8168" transform="rotate(90 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#78ad97" transform="rotate(135 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#3d8168" transform="rotate(180 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#78ad97" transform="rotate(225 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#3d8168" transform="rotate(270 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#78ad97" transform="rotate(315 100 228)"></ellipse><circle cx="100" cy="228" r="17" fill="#1d3b30"></circle>
-    div.ct {font-family: "Space Grotesk"; font-weight: 700}
-      "Copper Signal"
+    div.ct {font-family: "Josefin Sans"; font-weight: 600}
+      "COPPER SIGNAL"
     div.ca
       span {background: rgb(191, 227, 208)}
         "R. Ibsley"
@@ -590,8 +590,8 @@ div.hard.set-centred.vol
   div.cover {background: rgb(207, 224, 245); color: rgb(30, 45, 74)}
     svg
       
-    div.ct {font-family: Fraunces; font-weight: 800}
-      "Winter Signal"
+    div.ct {font-family: Cinzel; font-weight: 700}
+      "WINTER SIGNAL"
     div.ca
       span {background: rgb(207, 224, 245)}
         "S. Jarvis"
@@ -602,7 +602,7 @@ div.set-left.soft.vol
   div.cover {background: rgb(227, 212, 241); color: rgb(51, 34, 74)}
     svg
       <circle cx="100" cy="195" r="22" fill="none" stroke="#7d5ba6" stroke-width="3" opacity="1"></circle><circle cx="100" cy="195" r="39" fill="none" stroke="#7d5ba6" stroke-width="1" opacity="0.9"></circle><circle cx="100" cy="195" r="56" fill="none" stroke="#7d5ba6" stroke-width="3" opacity="0.8"></circle><circle cx="100" cy="195" r="73" fill="none" stroke="#7d5ba6" stroke-width="1" opacity="0.6"></circle><circle cx="100" cy="195" r="90" fill="none" stroke="#7d5ba6" stroke-width="3" opacity="0.5"></circle><circle cx="100" cy="195" r="107" fill="none" stroke="#7d5ba6" stroke-width="1" opacity="0.5"></circle>
-    div.ct {font-family: Unbounded; font-weight: 700}
+    div.ct {font-family: "Archivo Black"; font-weight: 400}
       "Harbour Signal"
     div.ca
       span {background: rgb(227, 212, 241)}
@@ -614,8 +614,8 @@ div.set-author.soft.vol
   div.cover {background: rgb(251, 231, 178); color: rgb(71, 53, 15)}
     svg
       <rect x="0" y="172" width="154.7" height="9" fill="#c0812b" opacity="0.6"></rect><rect x="123.6" y="188" width="76.4" height="9" fill="#c0812b" opacity="0.7"></rect><rect x="0" y="204" width="117.2" height="9" fill="#c0812b" opacity="0.6"></rect><rect x="116.6" y="220" width="83.4" height="9" fill="#c0812b" opacity="0.9"></rect><rect x="0" y="236" width="62.6" height="9" fill="#c0812b" opacity="0.7"></rect><rect x="85.8" y="252" width="114.2" height="9" fill="#c0812b" opacity="1"></rect><rect x="0" y="268" width="85.8" height="9" fill="#c0812b" opacity="0.6"></rect>
-    div.ct {font-family: Anton; font-weight: 400}
-      "VIOLET SIGNAL"
+    div.ct {font-family: Lora; font-weight: 600}
+      "Violet Signal"
     div.ca
       span {background: rgb(251, 231, 178)}
         "W. Abara"
@@ -626,7 +626,7 @@ div.hard.set-stacked.vol
   div.cover {background: rgb(164, 84, 47); color: rgb(251, 238, 221)}
     svg
       <line x1="-64" y1="300" x2="46" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="-48" y1="300" x2="62" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="-32" y1="300" x2="78" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="-16" y1="300" x2="94" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="0" y1="300" x2="110" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="16" y1="300" x2="126" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="32" y1="300" x2="142" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="48" y1="300" x2="158" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="64" y1="300" x2="174" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="80" y1="300" x2="190" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="96" y1="300" x2="206" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="112" y1="300" x2="222" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="128" y1="300" x2="238" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="144" y1="300" x2="254" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="160" y1="300" x2="270" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="176" y1="300" x2="286" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="192" y1="300" x2="302" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="208" y1="300" x2="318" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="224" y1="300" x2="334" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line><line x1="240" y1="300" x2="350" y2="170" stroke="#f0c987" stroke-width="2" opacity=".6"></line>
-    div.ct {font-family: "DM Sans"; font-weight: 800}
+    div.ct {font-family: Italiana; font-weight: 400}
       "Granite"
       br
       "Signal"
@@ -640,7 +640,7 @@ div.set-caps.soft.vol
   div.cover {background: rgb(107, 122, 69); color: rgb(247, 242, 220)}
     svg
       <polygon points="0,300 20,225.2 40,300" fill="#e0a84e" opacity="0.5"></polygon><polygon points="40,300 60,253.1 80,300" fill="#e0a84e" opacity="0.6"></polygon><polygon points="80,300 100,258.1 120,300" fill="#e0a84e" opacity="0.9"></polygon><polygon points="120,300 140,228.9 160,300" fill="#e0a84e" opacity="0.7"></polygon><polygon points="160,300 180,249.6 200,300" fill="#e0a84e" opacity="0.6"></polygon>
-    div.ct {font-family: Gloock; font-weight: 400}
+    div.ct {font-family: Marcellus; font-weight: 400}
       "EMBER SIGNAL"
     div.ca
       span {background: rgb(107, 122, 69)}
@@ -652,7 +652,7 @@ div.set-label.soft.vol
   div.cover {background: rgb(200, 146, 63); color: rgb(35, 24, 11)}
     svg
       <line x1="100" y1="262" x2="5.7" y2="251.8" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="11.2" y2="231.9" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="21.8" y2="213.7" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="37" y2="198.4" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="55.9" y2="186.7" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="77.3" y2="179.5" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="100" y2="177" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="122.7" y2="179.5" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="144.1" y2="186.7" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="163" y2="198.4" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="178.2" y2="213.7" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="188.8" y2="231.9" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="194.3" y2="251.8" stroke="#5d2e1a" stroke-width="3" opacity=".75"></line><circle cx="100" cy="262" r="26" fill="#5d2e1a"></circle>
-    div.ct {background: rgb(200, 146, 63); border-color: rgb(93, 46, 26); font-family: Shrikhand; font-weight: 400}
+    div.ct {background: rgb(200, 146, 63); border-color: rgb(93, 46, 26); font-family: Righteous; font-weight: 400}
       "Willow Signal"
     div.ca
       span {background: rgb(200, 146, 63)}
@@ -664,7 +664,7 @@ div.hard.set-band.vol
   div.cover {background: rgb(127, 106, 85); color: rgb(248, 239, 226)}
     svg
       <circle cx="30" cy="185" r="6.1" fill="#e5b181"></circle><circle cx="50" cy="185" r="5.4" fill="#e5b181"></circle><circle cx="70" cy="185" r="5.6" fill="#e5b181"></circle><circle cx="90" cy="185" r="2.1" fill="#e5b181"></circle><circle cx="110" cy="185" r="3.3" fill="#e5b181"></circle><circle cx="130" cy="185" r="4.4" fill="#e5b181"></circle><circle cx="150" cy="185" r="6.6" fill="#e5b181"></circle><circle cx="170" cy="185" r="6.2" fill="#e5b181"></circle><circle cx="30" cy="203" r="3.9" fill="#e5b181"></circle><circle cx="50" cy="203" r="6.7" fill="#e5b181"></circle><circle cx="70" cy="203" r="3.5" fill="#e5b181"></circle><circle cx="90" cy="203" r="4.8" fill="#e5b181"></circle><circle cx="110" cy="203" r="5.7" fill="#e5b181"></circle><circle cx="130" cy="203" r="6.9" fill="#e5b181"></circle><circle cx="150" cy="203" r="4.5" fill="#e5b181"></circle><circle cx="170" cy="203" r="5.7" fill="#e5b181"></circle><circle cx="30" cy="221" r="4.2" fill="#e5b181"></circle><circle cx="50" cy="221" r="6.1" fill="#e5b181"></circle><circle cx="70" cy="221" r="3.7" fill="#e5b181"></circle><circle cx="90" cy="221" r="2.7" fill="#e5b181"></circle><circle cx="110" cy="221" r="5.9" fill="#e5b181"></circle><circle cx="130" cy="221" r="3.3" fill="#e5b181"></circle><circle cx="150" cy="221" r="5.2" fill="#e5b181"></circle><circle cx="170" cy="221" r="3.9" fill="#e5b181"></circle><circle cx="30" cy="239" r="2" fill="#e5b181"></circle><circle cx="50" cy="239" r="6.8" fill="#e5b181"></circle><circle cx="70" cy="239" r="2.1" fill="#e5b181"></circle><circle cx="90" cy="239" r="5.3" fill="#e5b181"></circle><circle cx="110" cy="239" r="4.5" fill="#e5b181"></circle><circle cx="130" cy="239" r="2.6" fill="#e5b181"></circle><circle cx="150" cy="239" r="3.2" fill="#e5b181"></circle><circle cx="170" cy="239" r="5.4" fill="#e5b181"></circle><circle cx="30" cy="257" r="6.3" fill="#e5b181"></circle><circle cx="50" cy="257" r="2.2" fill="#e5b181"></circle><circle cx="70" cy="257" r="6" fill="#e5b181"></circle><circle cx="90" cy="257" r="4.4" fill="#e5b181"></circle><circle cx="110" cy="257" r="4.4" fill="#e5b181"></circle><circle cx="130" cy="257" r="5.3" fill="#e5b181"></circle><circle cx="150" cy="257" r="6.6" fill="#e5b181"></circle><circle cx="170" cy="257" r="6.8" fill="#e5b181"></circle>
-    div.ct {background: rgb(248, 239, 226); color: rgb(127, 106, 85); font-family: "Playfair Display"; font-weight: 700}
+    div.ct {background: rgb(248, 239, 226); color: rgb(127, 106, 85); font-family: "Rozha One"; font-weight: 400}
       "Cobalt Signal"
     div.ca
       span {background: rgb(127, 106, 85)}
@@ -676,8 +676,8 @@ div.set-vertical.soft.vol
   div.cover {background: rgb(63, 91, 90); color: rgb(238, 241, 230)}
     svg
       <path d="M0 182 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#d68c5b" stroke-width="3" opacity="1"></path><path d="M0 200 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#d68c5b" stroke-width="3" opacity="0.9"></path><path d="M0 218 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#d68c5b" stroke-width="3" opacity="0.8"></path><path d="M0 236 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#d68c5b" stroke-width="3" opacity="0.6"></path><path d="M0 254 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#d68c5b" stroke-width="3" opacity="0.5"></path><path d="M0 272 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#d68c5b" stroke-width="3" opacity="0.5"></path>
-    div.ct {font-family: "Bebas Neue"; font-weight: 400}
-      "JUNIPER SIGNAL"
+    div.ct {font-family: "Bricolage Grotesque"; font-weight: 800}
+      "Juniper Signal"
     div.ca
       span {background: rgb(63, 91, 90)}
         "P. Foss"
@@ -688,7 +688,7 @@ div.set-centred.soft.vol
   div.cover {background: rgb(247, 245, 240); color: rgb(22, 22, 22)}
     svg
       <rect x="12" y="12" width="176" height="276" fill="none" stroke="#b0302a" stroke-width="3"></rect><rect x="19" y="19" width="162" height="262" fill="none" stroke="#b0302a" stroke-width="1"></rect><polygon points="100,185 118,215 100,245 82,215" fill="#b0302a"></polygon>
-    div.ct {font-family: "Cormorant Garamond"; font-weight: 700}
+    div.ct {font-family: Syne; font-weight: 800}
       "Marsh Letters 50"
     div.ca
       span {background: rgb(247, 245, 240)}
@@ -700,8 +700,8 @@ div.hard.set-left.vol
   div.cover {background: rgb(16, 16, 16); color: rgb(245, 242, 234)}
     svg
       <path d="M38 248 V209 a62 62 0 0 1 124 0 V248" fill="none" stroke="#c9a227" stroke-width="5" opacity="1"></path><path d="M53 248 V212 a47 47 0 0 1 94 0 V248" fill="none" stroke="#c9a227" stroke-width="5" opacity="0.8"></path><path d="M68 248 V215 a32 32 0 0 1 64 0 V248" fill="none" stroke="#c9a227" stroke-width="5" opacity="0.6"></path><path d="M83 248 V218 a17 17 0 0 1 34 0 V248" fill="none" stroke="#c9a227" stroke-width="5" opacity="0.5"></path>
-    div.ct {font-family: Oswald; font-weight: 500}
-      "COPPER LETTERS 51"
+    div.ct {font-family: "Space Grotesk"; font-weight: 700}
+      "Copper Letters 51"
     div.ca
       span {background: rgb(16, 16, 16)}
         "S. Hartley"
@@ -712,7 +712,7 @@ div.set-author.soft.vol
   div.cover {background: rgb(141, 148, 154); color: rgb(20, 24, 27)}
     svg
       <rect x="40" y="180" width="18" height="18" fill="#f4f1ea" opacity="0.8"></rect><rect x="60" y="180" width="18" height="18" fill="#f4f1ea" opacity="0.7"></rect><rect x="80" y="180" width="18" height="18" fill="#f4f1ea" opacity="0.7"></rect><rect x="120" y="180" width="18" height="18" fill="#f4f1ea" opacity="0.7"></rect><rect x="40" y="200" width="18" height="18" fill="#f4f1ea" opacity="0.4"></rect><rect x="60" y="200" width="18" height="18" fill="#f4f1ea" opacity="0.5"></rect><rect x="100" y="200" width="18" height="18" fill="#f4f1ea" opacity="0.8"></rect><rect x="140" y="200" width="18" height="18" fill="#f4f1ea" opacity="0.5"></rect><rect x="40" y="220" width="18" height="18" fill="#f4f1ea" opacity="0.9"></rect><rect x="100" y="220" width="18" height="18" fill="#f4f1ea" opacity="0.6"></rect><rect x="120" y="220" width="18" height="18" fill="#f4f1ea" opacity="0.6"></rect><rect x="140" y="220" width="18" height="18" fill="#f4f1ea" opacity="0.9"></rect><rect x="40" y="240" width="18" height="18" fill="#f4f1ea" opacity="0.6"></rect><rect x="60" y="240" width="18" height="18" fill="#f4f1ea" opacity="0.6"></rect><rect x="80" y="240" width="18" height="18" fill="#f4f1ea" opacity="0.7"></rect><rect x="100" y="240" width="18" height="18" fill="#f4f1ea" opacity="0.9"></rect>
-    div.ct {font-family: "Abril Fatface"; font-weight: 400}
+    div.ct {font-family: Fraunces; font-weight: 800}
       "Winter Letters 52"
     div.ca
       span {background: rgb(141, 148, 154)}
@@ -724,7 +724,7 @@ div.set-stacked.soft.vol
   div.cover {background: rgb(61, 65, 69); color: rgb(236, 234, 228)}
     svg
       <path d="M134 230 Q134 238.8 142.8 238.8 Q134 238.8 134 247.6 Q134 238.8 125.1 238.8 Q134 238.8 134 230Z" fill="#8fc1b5"></path><path d="M88.9 178.7 Q88.9 186.2 96.4 186.2 Q88.9 186.2 88.9 193.7 Q88.9 186.2 81.4 186.2 Q88.9 186.2 88.9 178.7Z" fill="#8fc1b5"></path><path d="M76.6 257.6 Q76.6 262.2 81.3 262.2 Q76.6 262.2 76.6 266.9 Q76.6 262.2 71.9 262.2 Q76.6 262.2 76.6 257.6Z" fill="#8fc1b5"></path><path d="M83 188.6 Q83 196.2 90.6 196.2 Q83 196.2 83 203.8 Q83 196.2 75.4 196.2 Q83 196.2 83 188.6Z" fill="#8fc1b5"></path><path d="M95.9 226.8 Q95.9 233 102.2 233 Q95.9 233 95.9 239.3 Q95.9 233 89.6 233 Q95.9 233 95.9 226.8Z" fill="#8fc1b5"></path><path d="M22.1 228 Q22.1 229.5 23.6 229.5 Q22.1 229.5 22.1 231.1 Q22.1 229.5 20.5 229.5 Q22.1 229.5 22.1 228Z" fill="#8fc1b5"></path><path d="M114.8 212.8 Q114.8 216 117.9 216 Q114.8 216 114.8 219.1 Q114.8 216 111.7 216 Q114.8 216 114.8 212.8Z" fill="#8fc1b5"></path><path d="M151.3 205.5 Q151.3 208.6 154.3 208.6 Q151.3 208.6 151.3 211.6 Q151.3 208.6 148.2 208.6 Q151.3 208.6 151.3 205.5Z" fill="#8fc1b5"></path><path d="M87.7 187 Q87.7 190.2 90.9 190.2 Q87.7 190.2 87.7 193.4 Q87.7 190.2 84.6 190.2 Q87.7 190.2 87.7 187Z" fill="#8fc1b5"></path><path d="M116.1 184 Q116.1 186.5 118.5 186.5 Q116.1 186.5 116.1 188.9 Q116.1 186.5 113.7 186.5 Q116.1 186.5 116.1 184Z" fill="#8fc1b5"></path><path d="M115.3 221.4 Q115.3 225.7 119.6 225.7 Q115.3 225.7 115.3 230 Q115.3 225.7 111 225.7 Q115.3 225.7 115.3 221.4Z" fill="#8fc1b5"></path><path d="M70.3 204.5 Q70.3 208.3 74 208.3 Q70.3 208.3 70.3 212.1 Q70.3 208.3 66.5 208.3 Q70.3 208.3 70.3 204.5Z" fill="#8fc1b5"></path><path d="M83.6 179.1 Q83.6 181.9 86.4 181.9 Q83.6 181.9 83.6 184.7 Q83.6 181.9 80.8 181.9 Q83.6 181.9 83.6 179.1Z" fill="#8fc1b5"></path><path d="M116.2 165.6 Q116.2 168 118.5 168 Q116.2 168 116.2 170.3 Q116.2 168 113.8 168 Q116.2 168 116.2 165.6Z" fill="#8fc1b5"></path><path d="M100.6 261.1 Q100.6 262.7 102.3 262.7 Q100.6 262.7 100.6 264.4 Q100.6 262.7 99 262.7 Q100.6 262.7 100.6 261.1Z" fill="#8fc1b5"></path><path d="M30.5 247.9 Q30.5 250.3 32.8 250.3 Q30.5 250.3 30.5 252.6 Q30.5 250.3 28.2 250.3 Q30.5 250.3 30.5 247.9Z" fill="#8fc1b5"></path><path d="M56 231.3 Q56 234.2 58.9 234.2 Q56 234.2 56 237 Q56 234.2 53.2 234.2 Q56 234.2 56 231.3Z" fill="#8fc1b5"></path><path d="M139.9 175.4 Q139.9 179 143.5 179 Q139.9 179 139.9 182.6 Q139.9 179 136.3 179 Q139.9 179 139.9 175.4Z" fill="#8fc1b5"></path><path d="M36.7 249.9 Q36.7 254.4 41.1 254.4 Q36.7 254.4 36.7 258.8 Q36.7 254.4 32.2 254.4 Q36.7 254.4 36.7 249.9Z" fill="#8fc1b5"></path><path d="M117.1 184.4 Q117.1 186.1 118.7 186.1 Q117.1 186.1 117.1 187.7 Q117.1 186.1 115.4 186.1 Q117.1 186.1 117.1 184.4Z" fill="#8fc1b5"></path><path d="M125 176.4 Q125 180.3 128.9 180.3 Q125 180.3 125 184.3 Q125 180.3 121.1 180.3 Q125 180.3 125 176.4Z" fill="#8fc1b5"></path><path d="M57.9 165.7 Q57.9 168.4 60.5 168.4 Q57.9 168.4 57.9 171 Q57.9 168.4 55.3 168.4 Q57.9 168.4 57.9 165.7Z" fill="#8fc1b5"></path><path d="M47.3 253.7 Q47.3 255.7 49.2 255.7 Q47.3 255.7 47.3 257.6 Q47.3 255.7 45.4 255.7 Q47.3 255.7 47.3 253.7Z" fill="#8fc1b5"></path><path d="M34.9 218.6 Q34.9 221.6 37.9 221.6 Q34.9 221.6 34.9 224.6 Q34.9 221.6 31.8 221.6 Q34.9 221.6 34.9 218.6Z" fill="#8fc1b5"></path><path d="M99.6 251.5 Q99.6 255.9 104 255.9 Q99.6 255.9 99.6 260.3 Q99.6 255.9 95.1 255.9 Q99.6 255.9 99.6 251.5Z" fill="#8fc1b5"></path><path d="M118.1 257.5 Q118.1 260.4 121 260.4 Q118.1 260.4 118.1 263.3 Q118.1 260.4 115.2 260.4 Q118.1 260.4 118.1 257.5Z" fill="#8fc1b5"></path><path d="M72 232.8 Q72 235.6 74.8 235.6 Q72 235.6 72 238.4 Q72 235.6 69.2 235.6 Q72 235.6 72 232.8Z" fill="#8fc1b5"></path><path d="M161.4 198.7 Q161.4 203.2 165.9 203.2 Q161.4 203.2 161.4 207.7 Q161.4 203.2 156.9 203.2 Q161.4 203.2 161.4 198.7Z" fill="#8fc1b5"></path>
-    div.ct {font-family: "Libre Baskerville"; font-weight: 700}
+    div.ct {font-family: Unbounded; font-weight: 700}
       "Harbour"
       br
       "Letters"
@@ -740,7 +740,7 @@ div.hard.set-caps.vol
   div.cover {background: rgb(216, 211, 200); color: rgb(38, 35, 30)}
     svg
       <path d="M0 215 A20 20 0 0 1 40 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M6 215 A14 14 0 0 1 34 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M12 215 A8 8 0 0 1 28 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M40 215 A20 20 0 0 1 80 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M46 215 A14 14 0 0 1 74 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M52 215 A8 8 0 0 1 68 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M80 215 A20 20 0 0 1 120 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M86 215 A14 14 0 0 1 114 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M92 215 A8 8 0 0 1 108 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M120 215 A20 20 0 0 1 160 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M126 215 A14 14 0 0 1 154 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M132 215 A8 8 0 0 1 148 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M160 215 A20 20 0 0 1 200 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M166 215 A14 14 0 0 1 194 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M172 215 A8 8 0 0 1 188 215" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M20 243 A20 20 0 0 1 60 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M26 243 A14 14 0 0 1 54 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M32 243 A8 8 0 0 1 48 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M60 243 A20 20 0 0 1 100 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M66 243 A14 14 0 0 1 94 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M72 243 A8 8 0 0 1 88 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M100 243 A20 20 0 0 1 140 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M106 243 A14 14 0 0 1 134 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M112 243 A8 8 0 0 1 128 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M140 243 A20 20 0 0 1 180 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M146 243 A14 14 0 0 1 174 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M152 243 A8 8 0 0 1 168 243" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M0 271 A20 20 0 0 1 40 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M6 271 A14 14 0 0 1 34 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M12 271 A8 8 0 0 1 28 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M40 271 A20 20 0 0 1 80 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M46 271 A14 14 0 0 1 74 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M52 271 A8 8 0 0 1 68 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M80 271 A20 20 0 0 1 120 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M86 271 A14 14 0 0 1 114 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M92 271 A8 8 0 0 1 108 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M120 271 A20 20 0 0 1 160 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M126 271 A14 14 0 0 1 154 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M132 271 A8 8 0 0 1 148 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M160 271 A20 20 0 0 1 200 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M166 271 A14 14 0 0 1 194 271" fill="none" stroke="#365f7d" stroke-width="2"></path><path d="M172 271 A8 8 0 0 1 188 271" fill="none" stroke="#365f7d" stroke-width="2"></path>
-    div.ct {font-family: "DM Serif Display"; font-weight: 400}
+    div.ct {font-family: Anton; font-weight: 400}
       "VIOLET LETTERS 54"
     div.ca
       span {background: rgb(216, 211, 200)}
@@ -752,7 +752,7 @@ div.set-label.soft.vol
   div.cover {background: rgb(255, 90, 54); color: rgb(28, 15, 10)}
     svg
       <path d="M40 165 L50 175 L40 185 L30 175Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M60 165 L70 175 L60 185 L50 175Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M80 165 L90 175 L80 185 L70 175Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M100 165 L110 175 L100 185 L90 175Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M120 165 L130 175 L120 185 L110 175Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M140 165 L150 175 L140 185 L130 175Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M160 165 L170 175 L160 185 L150 175Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M40 185 L50 195 L40 205 L30 195Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M60 185 L70 195 L60 205 L50 195Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M80 185 L90 195 L80 205 L70 195Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M100 185 L110 195 L100 205 L90 195Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M120 185 L130 195 L120 205 L110 195Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M140 185 L150 195 L140 205 L130 195Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M160 185 L170 195 L160 205 L150 195Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M40 205 L50 215 L40 225 L30 215Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M60 205 L70 215 L60 225 L50 215Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M80 205 L90 215 L80 225 L70 215Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M100 205 L110 215 L100 225 L90 215Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M120 205 L130 215 L120 225 L110 215Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M140 205 L150 215 L140 225 L130 215Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M160 205 L170 215 L160 225 L150 215Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M40 225 L50 235 L40 245 L30 235Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M60 225 L70 235 L60 245 L50 235Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M80 225 L90 235 L80 245 L70 235Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M100 225 L110 235 L100 245 L90 235Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M120 225 L130 235 L120 245 L110 235Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M140 225 L150 235 L140 245 L130 235Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M160 225 L170 235 L160 245 L150 235Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M40 245 L50 255 L40 265 L30 255Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M60 245 L70 255 L60 265 L50 255Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M80 245 L90 255 L80 265 L70 255Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M100 245 L110 255 L100 265 L90 255Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M120 245 L130 255 L120 265 L110 255Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M140 245 L150 255 L140 265 L130 255Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path><path d="M160 245 L170 255 L160 265 L150 255Z" fill="none" stroke="#ffc6d9" stroke-width="1.5"></path>
-    div.ct {background: rgb(255, 90, 54); border-color: rgb(255, 198, 217); font-family: "Special Elite"; font-weight: 400}
+    div.ct {background: rgb(255, 90, 54); border-color: rgb(255, 198, 217); font-family: "DM Sans"; font-weight: 800}
       "Granite Letters 55"
     div.ca
       span {background: rgb(255, 90, 54)}
@@ -764,7 +764,7 @@ div.set-band.soft.vol
   div.cover {background: rgb(36, 56, 214); color: rgb(255, 244, 230)}
     svg
       <ellipse cx="87.1" cy="262.6" rx="5" ry="13" fill="#ff8a5c" transform="rotate(-103.7 87.1 262.6)"></ellipse><ellipse cx="71.9" cy="257" rx="5" ry="13" fill="#ff8a5c" transform="rotate(-85.3 71.9 257)"></ellipse><ellipse cx="59.6" cy="247.7" rx="5" ry="13" fill="#ff8a5c" transform="rotate(-67 59.6 247.7)"></ellipse><ellipse cx="51.3" cy="235.5" rx="5" ry="13" fill="#ff8a5c" transform="rotate(-48.7 51.3 235.5)"></ellipse><ellipse cx="48" cy="221.8" rx="5" ry="13" fill="#ff8a5c" transform="rotate(-30.3 48 221.8)"></ellipse><ellipse cx="50" cy="207.9" rx="5" ry="13" fill="#ff8a5c" transform="rotate(-12 50 207.9)"></ellipse><ellipse cx="57.1" cy="195.2" rx="5" ry="13" fill="#ff8a5c" transform="rotate(6.3 57.1 195.2)"></ellipse><ellipse cx="68.5" cy="185" rx="5" ry="13" fill="#ff8a5c" transform="rotate(24.7 68.5 185)"></ellipse><ellipse cx="112.9" cy="262.6" rx="5" ry="13" fill="#ff8a5c" transform="rotate(103.7 112.9 262.6)"></ellipse><ellipse cx="128.1" cy="257" rx="5" ry="13" fill="#ff8a5c" transform="rotate(85.3 128.1 257)"></ellipse><ellipse cx="140.4" cy="247.7" rx="5" ry="13" fill="#ff8a5c" transform="rotate(67 140.4 247.7)"></ellipse><ellipse cx="148.7" cy="235.5" rx="5" ry="13" fill="#ff8a5c" transform="rotate(48.7 148.7 235.5)"></ellipse><ellipse cx="152" cy="221.8" rx="5" ry="13" fill="#ff8a5c" transform="rotate(30.3 152 221.8)"></ellipse><ellipse cx="150" cy="207.9" rx="5" ry="13" fill="#ff8a5c" transform="rotate(12 150 207.9)"></ellipse><ellipse cx="142.9" cy="195.2" rx="5" ry="13" fill="#ff8a5c" transform="rotate(-6.3 142.9 195.2)"></ellipse><ellipse cx="131.5" cy="185" rx="5" ry="13" fill="#ff8a5c" transform="rotate(-24.7 131.5 185)"></ellipse><circle cx="100" cy="220" r="7" fill="#ff8a5c"></circle>
-    div.ct {background: rgb(255, 244, 230); color: rgb(36, 56, 214); font-family: "Space Mono"; font-weight: 700}
+    div.ct {background: rgb(255, 244, 230); color: rgb(36, 56, 214); font-family: Gloock; font-weight: 400}
       "Ember Letters 56"
     div.ca
       span {background: rgb(36, 56, 214)}
@@ -776,7 +776,7 @@ div.hard.set-vertical.vol
   div.cover {background: rgb(201, 242, 77); color: rgb(20, 33, 15)}
     svg
       <path d="M-10 215 C30 150 95 165 110 215 S190 250 175 320 L-10 320Z" fill="#ff5fa2"></path><path d="M120 175 C160 135 225 160 215 215 S160 265 130 240 S95 200 120 175Z" fill="#1f6f54"></path>
-    div.ct {font-family: "Alfa Slab One"; font-weight: 400}
+    div.ct {font-family: Shrikhand; font-weight: 400}
       "Willow Letters 57"
     div.ca
       span {background: rgb(201, 242, 77)}
@@ -788,8 +788,8 @@ div.set-centred.soft.vol
   div.cover {background: rgb(255, 198, 217); color: rgb(58, 13, 34)}
     svg
       <radialGradient id="orb0"><stop offset="35%" stop-color="#ff4b2b"></stop><stop offset="100%" stop-color="#ff4b2b" stop-opacity="0"></stop></radialGradient><circle cx="55" cy="215" r="95" fill="url(#orb0)"></circle><radialGradient id="orb1"><stop offset="35%" stop-color="#7a3cff"></stop><stop offset="100%" stop-color="#7a3cff" stop-opacity="0"></stop></radialGradient><circle cx="160" cy="250" r="100" fill="url(#orb1)"></circle>
-    div.ct {font-family: "Josefin Sans"; font-weight: 600}
-      "COBALT LETTERS 58"
+    div.ct {font-family: "EB Garamond"; font-weight: 700}
+      "Cobalt Letters 58"
     div.ca
       span {background: rgb(255, 198, 217)}
         "P. Dunmore"
@@ -800,8 +800,8 @@ div.set-left.soft.vol
   div.cover {background: rgb(18, 55, 42); color: rgb(246, 240, 220)}
     svg
       <circle cx="80.3" cy="285" r="120" fill="#ff9f68"></circle><circle cx="132.1" cy="300" r="70" fill="#9fe0c0"></circle>
-    div.ct {font-family: Cinzel; font-weight: 700}
-      "JUNIPER LETTERS 59"
+    div.ct {font-family: "Libre Caslon Text"; font-weight: 700}
+      "Juniper Letters 59"
     div.ca
       span {background: rgb(18, 55, 42)}
         "R. Ellery"
@@ -812,7 +812,7 @@ div.hard.set-author.vol
   div.cover {background: rgb(243, 236, 223); color: rgb(23, 23, 23)}
     svg
       <path d="M0 200 h50 A50 50 0 0 0 0 150Z" fill="#ff5a36"></path><path d="M100 200 h-50 A50 50 0 0 1 100 150Z" fill="#2f6bff"></path><path d="M100 200 h50 A50 50 0 0 0 100 150Z" fill="#2f6bff"></path><path d="M200 150 h-50 A50 50 0 0 0 200 200Z" fill="#ff5a36"></path><path d="M50 200 h-50 A50 50 0 0 0 50 250Z" fill="#ff5a36"></path><path d="M50 250 h50 A50 50 0 0 0 50 200Z" fill="#ff5a36"></path><path d="M100 250 h50 A50 50 0 0 0 100 200Z" fill="#ff5a36"></path><path d="M150 200 h50 A50 50 0 0 1 150 250Z" fill="#2f6bff"></path><path d="M50 250 h-50 A50 50 0 0 0 50 300Z" fill="#ff5a36"></path><path d="M50 300 h50 A50 50 0 0 0 50 250Z" fill="#ff5a36"></path><path d="M100 250 h50 A50 50 0 0 1 100 300Z" fill="#ff5a36"></path><path d="M150 250 h50 A50 50 0 0 1 150 300Z" fill="#ff5a36"></path>
-    div.ct {font-family: "Archivo Black"; font-weight: 400}
+    div.ct {font-family: "Old Standard TT"; font-weight: 700}
       "Marsh Almanac 60"
     div.ca
       span {background: rgb(243, 236, 223)}
@@ -824,7 +824,7 @@ div.set-stacked.soft.vol
   div.cover {background: rgb(122, 60, 255); color: rgb(253, 247, 255)}
     svg
       <path d="M0 185 C50 150 100 225 200 170 V300 H0Z" fill="#ffb000"></path><path d="M0 232 C70 205 120 285 200 225 V300 H0Z" fill="#ff6fb5"></path>
-    div.ct {font-family: Lora; font-weight: 600}
+    div.ct {font-family: "Bodoni Moda"; font-weight: 700}
       "Copper"
       br
       "Almanac"
@@ -840,7 +840,7 @@ div.set-caps.soft.vol
   div.cover {background: rgb(255, 176, 0); color: rgb(35, 21, 0)}
     svg
       <rect x="0" y="165" width="118" height="135" fill="#e8365d"></rect><rect x="118" y="210" width="82" height="90" fill="#0f7c8c"></rect><circle cx="150" cy="178" r="30" fill="#0f7c8c"></circle>
-    div.ct {font-family: Italiana; font-weight: 400}
+    div.ct {font-family: Spectral; font-weight: 700}
       "WINTER ALMANAC 62"
     div.ca
       span {background: rgb(255, 176, 0)}
@@ -852,7 +852,7 @@ div.hard.set-label.vol
   div.cover {background: rgb(15, 124, 140); color: rgb(242, 255, 251)}
     svg
       <rect x="0" y="185" width="200" height="10" fill="#ffd166"></rect><rect x="0" y="201" width="200" height="13" fill="#ff7a66"></rect><rect x="0" y="220" width="200" height="17" fill="#ffd166"></rect><rect x="0" y="244" width="200" height="22" fill="#ff7a66"></rect><rect x="0" y="274" width="200" height="26" fill="#ffd166"></rect>
-    div.ct {background: rgb(15, 124, 140); border-color: rgb(255, 209, 102); font-family: Marcellus; font-weight: 400}
+    div.ct {background: rgb(15, 124, 140); border-color: rgb(255, 209, 102); font-family: "Goudy Bookletter 1911"; font-weight: 400}
       "Harbour Almanac 63"
     div.ca
       span {background: rgb(15, 124, 140)}
@@ -864,7 +864,7 @@ div.set-band.soft.vol
   div.cover {background: rgb(22, 22, 22); color: rgb(245, 241, 232)}
     svg
       <rect x="0" y="200" width="25" height="25" fill="#c9f24d"></rect><rect x="50" y="200" width="25" height="25" fill="#c9f24d"></rect><rect x="100" y="200" width="25" height="25" fill="#c9f24d"></rect><rect x="150" y="200" width="25" height="25" fill="#c9f24d"></rect><rect x="25" y="225" width="25" height="25" fill="#c9f24d"></rect><rect x="75" y="225" width="25" height="25" fill="#c9f24d"></rect><rect x="125" y="225" width="25" height="25" fill="#c9f24d"></rect><rect x="175" y="225" width="25" height="25" fill="#c9f24d"></rect><rect x="0" y="250" width="25" height="25" fill="#ff5fa2"></rect><rect x="50" y="250" width="25" height="25" fill="#ff5fa2"></rect><rect x="100" y="250" width="25" height="25" fill="#ff5fa2"></rect><rect x="150" y="250" width="25" height="25" fill="#ff5fa2"></rect><rect x="25" y="275" width="25" height="25" fill="#ff5fa2"></rect><rect x="75" y="275" width="25" height="25" fill="#ff5fa2"></rect><rect x="125" y="275" width="25" height="25" fill="#ff5fa2"></rect><rect x="175" y="275" width="25" height="25" fill="#ff5fa2"></rect>
-    div.ct {background: rgb(245, 241, 232); color: rgb(22, 22, 22); font-family: Righteous; font-weight: 400}
+    div.ct {background: rgb(245, 241, 232); color: rgb(22, 22, 22); font-family: "IM Fell English"; font-weight: 400}
       "Violet Almanac 64"
     div.ca
       span {background: rgb(22, 22, 22)}
@@ -876,7 +876,7 @@ div.set-vertical.soft.vol
   div.cover {background: rgb(185, 216, 255); color: rgb(13, 27, 61)}
     svg
       <ellipse cx="100" cy="188" rx="17" ry="40" fill="#ff6b4a" transform="rotate(0 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#3d5afe" transform="rotate(45 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#ff6b4a" transform="rotate(90 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#3d5afe" transform="rotate(135 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#ff6b4a" transform="rotate(180 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#3d5afe" transform="rotate(225 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#ff6b4a" transform="rotate(270 100 228)"></ellipse><ellipse cx="100" cy="188" rx="17" ry="40" fill="#3d5afe" transform="rotate(315 100 228)"></ellipse><circle cx="100" cy="228" r="17" fill="#0d1b3d"></circle>
-    div.ct {font-family: "Rozha One"; font-weight: 400}
+    div.ct {font-family: Forum; font-weight: 400}
       "Granite Almanac 65"
     div.ca
       span {background: rgb(185, 216, 255)}
@@ -888,7 +888,7 @@ div.hard.set-centred.vol
   div.cover {background: rgb(140, 28, 63); color: rgb(255, 233, 220)}
     svg
       
-    div.ct {font-family: "Bricolage Grotesque"; font-weight: 800}
+    div.ct {font-family: UnifrakturCook; font-weight: 700}
       "Ember Almanac 66"
     div.ca
       span {background: rgb(140, 28, 63)}
@@ -900,8 +900,8 @@ div.set-left.soft.vol
   div.cover {background: rgb(224, 0, 0); color: rgb(255, 246, 236)}
     svg
       <circle cx="100" cy="195" r="22" fill="none" stroke="#ffd000" stroke-width="3" opacity="1"></circle><circle cx="100" cy="195" r="39" fill="none" stroke="#ffd000" stroke-width="1" opacity="0.9"></circle><circle cx="100" cy="195" r="56" fill="none" stroke="#ffd000" stroke-width="3" opacity="0.8"></circle><circle cx="100" cy="195" r="73" fill="none" stroke="#ffd000" stroke-width="1" opacity="0.6"></circle><circle cx="100" cy="195" r="90" fill="none" stroke="#ffd000" stroke-width="3" opacity="0.5"></circle><circle cx="100" cy="195" r="107" fill="none" stroke="#ffd000" stroke-width="1" opacity="0.5"></circle>
-    div.ct {font-family: Syne; font-weight: 800}
-      "Willow Almanac 67"
+    div.ct {font-family: "Cinzel Decorative"; font-weight: 700}
+      "WILLOW ALMANAC 67"
     div.ca
       span {background: rgb(224, 0, 0)}
         "P. Brandt"
@@ -912,7 +912,7 @@ div.set-author.soft.vol
   div.cover {background: rgb(176, 0, 20); color: rgb(255, 241, 230)}
     svg
       <rect x="0" y="172" width="102.2" height="9" fill="#ff9d8a" opacity="0.9"></rect><rect x="102.7" y="188" width="97.3" height="9" fill="#ff9d8a" opacity="0.7"></rect><rect x="0" y="204" width="42.9" height="9" fill="#ff9d8a" opacity="0.5"></rect><rect x="97.9" y="220" width="102.1" height="9" fill="#ff9d8a" opacity="0.8"></rect><rect x="0" y="236" width="74.5" height="9" fill="#ff9d8a" opacity="0.5"></rect><rect x="54.6" y="252" width="145.4" height="9" fill="#ff9d8a" opacity="0.7"></rect><rect x="0" y="268" width="74.7" height="9" fill="#ff9d8a" opacity="0.5"></rect>
-    div.ct {font-family: "Space Grotesk"; font-weight: 700}
+    div.ct {font-family: "Playfair Display"; font-weight: 700}
       "Cobalt Almanac 68"
     div.ca
       span {background: rgb(176, 0, 20)}
@@ -924,10 +924,10 @@ div.hard.set-stacked.vol
   div.cover {background: rgb(255, 26, 10); color: rgb(23, 2, 0)}
     svg
       <line x1="-64" y1="300" x2="46" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="-48" y1="300" x2="62" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="-32" y1="300" x2="78" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="-16" y1="300" x2="94" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="0" y1="300" x2="110" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="16" y1="300" x2="126" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="32" y1="300" x2="142" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="48" y1="300" x2="158" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="64" y1="300" x2="174" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="80" y1="300" x2="190" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="96" y1="300" x2="206" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="112" y1="300" x2="222" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="128" y1="300" x2="238" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="144" y1="300" x2="254" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="160" y1="300" x2="270" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="176" y1="300" x2="286" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="192" y1="300" x2="302" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="208" y1="300" x2="318" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="224" y1="300" x2="334" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line><line x1="240" y1="300" x2="350" y2="170" stroke="#ffffff" stroke-width="2" opacity=".6"></line>
-    div.ct {font-family: Fraunces; font-weight: 800}
-      "Juniper"
+    div.ct {font-family: "Bebas Neue"; font-weight: 400}
+      "JUNIPER"
       br
-      "Almanac"
+      "ALMANAC"
       br
       "69"
     div.ca
@@ -940,7 +940,7 @@ div.set-caps.soft.vol
   div.cover {background: rgb(138, 0, 16); color: rgb(255, 233, 194)}
     svg
       <polygon points="0,300 20,204.6 40,300" fill="#ffb300" opacity="0.5"></polygon><polygon points="40,300 60,241.3 80,300" fill="#ffb300" opacity="0.8"></polygon><polygon points="80,300 100,245.4 120,300" fill="#ffb300" opacity="0.6"></polygon><polygon points="120,300 140,212.8 160,300" fill="#ffb300" opacity="0.9"></polygon><polygon points="160,300 180,214.5 200,300" fill="#ffb300" opacity="0.9"></polygon>
-    div.ct {font-family: Unbounded; font-weight: 700}
+    div.ct {font-family: "Cormorant Garamond"; font-weight: 700}
       "MARSH CROSSING 70"
     div.ca
       span {background: rgb(138, 0, 16)}
@@ -952,7 +952,7 @@ div.set-label.soft.vol
   div.cover {background: rgb(255, 212, 0); color: rgb(23, 18, 0)}
     svg
       <line x1="100" y1="262" x2="5.7" y2="251.8" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="11.2" y2="231.9" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="21.8" y2="213.7" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="37" y2="198.4" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="55.9" y2="186.7" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="77.3" y2="179.5" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="100" y2="177" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="122.7" y2="179.5" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="144.1" y2="186.7" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="163" y2="198.4" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="178.2" y2="213.7" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="188.8" y2="231.9" stroke="#d10000" stroke-width="3" opacity=".75"></line><line x1="100" y1="262" x2="194.3" y2="251.8" stroke="#d10000" stroke-width="3" opacity=".75"></line><circle cx="100" cy="262" r="26" fill="#d10000"></circle>
-    div.ct {background: rgb(255, 212, 0); border-color: rgb(209, 0, 0); font-family: Anton; font-weight: 400}
+    div.ct {background: rgb(255, 212, 0); border-color: rgb(209, 0, 0); font-family: Oswald; font-weight: 500}
       "COPPER CROSSING 71"
     div.ca
       span {background: rgb(255, 212, 0)}
@@ -964,7 +964,7 @@ div.hard.set-band.vol
   div.cover {background: rgb(255, 230, 0); color: rgb(10, 26, 102)}
     svg
       <circle cx="30" cy="185" r="2.5" fill="#0050e0"></circle><circle cx="50" cy="185" r="5.1" fill="#0050e0"></circle><circle cx="70" cy="185" r="6" fill="#0050e0"></circle><circle cx="90" cy="185" r="5.5" fill="#0050e0"></circle><circle cx="110" cy="185" r="7" fill="#0050e0"></circle><circle cx="130" cy="185" r="2.8" fill="#0050e0"></circle><circle cx="150" cy="185" r="3.6" fill="#0050e0"></circle><circle cx="170" cy="185" r="3" fill="#0050e0"></circle><circle cx="30" cy="203" r="2.8" fill="#0050e0"></circle><circle cx="50" cy="203" r="3" fill="#0050e0"></circle><circle cx="70" cy="203" r="4.1" fill="#0050e0"></circle><circle cx="90" cy="203" r="6.8" fill="#0050e0"></circle><circle cx="110" cy="203" r="5" fill="#0050e0"></circle><circle cx="130" cy="203" r="4.9" fill="#0050e0"></circle><circle cx="150" cy="203" r="4.3" fill="#0050e0"></circle><circle cx="170" cy="203" r="7" fill="#0050e0"></circle><circle cx="30" cy="221" r="4.3" fill="#0050e0"></circle><circle cx="50" cy="221" r="2.9" fill="#0050e0"></circle><circle cx="70" cy="221" r="5.5" fill="#0050e0"></circle><circle cx="90" cy="221" r="2.6" fill="#0050e0"></circle><circle cx="110" cy="221" r="6.7" fill="#0050e0"></circle><circle cx="130" cy="221" r="5.3" fill="#0050e0"></circle><circle cx="150" cy="221" r="5.2" fill="#0050e0"></circle><circle cx="170" cy="221" r="5.6" fill="#0050e0"></circle><circle cx="30" cy="239" r="2.5" fill="#0050e0"></circle><circle cx="50" cy="239" r="5.5" fill="#0050e0"></circle><circle cx="70" cy="239" r="6.3" fill="#0050e0"></circle><circle cx="90" cy="239" r="3.1" fill="#0050e0"></circle><circle cx="110" cy="239" r="6.6" fill="#0050e0"></circle><circle cx="130" cy="239" r="5.6" fill="#0050e0"></circle><circle cx="150" cy="239" r="5" fill="#0050e0"></circle><circle cx="170" cy="239" r="6.5" fill="#0050e0"></circle><circle cx="30" cy="257" r="3.1" fill="#0050e0"></circle><circle cx="50" cy="257" r="2.7" fill="#0050e0"></circle><circle cx="70" cy="257" r="2.4" fill="#0050e0"></circle><circle cx="90" cy="257" r="4" fill="#0050e0"></circle><circle cx="110" cy="257" r="5.7" fill="#0050e0"></circle><circle cx="130" cy="257" r="6.6" fill="#0050e0"></circle><circle cx="150" cy="257" r="4.3" fill="#0050e0"></circle><circle cx="170" cy="257" r="5.5" fill="#0050e0"></circle>
-    div.ct {background: rgb(10, 26, 102); color: rgb(255, 230, 0); font-family: "DM Sans"; font-weight: 800}
+    div.ct {background: rgb(10, 26, 102); color: rgb(255, 230, 0); font-family: "Abril Fatface"; font-weight: 400}
       "Winter Crossing 72"
     div.ca
       span {background: rgb(255, 230, 0)}
@@ -976,7 +976,7 @@ div.set-vertical.soft.vol
   div.cover {background: rgb(255, 184, 0); color: rgb(29, 15, 0)}
     svg
       <path d="M0 182 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff6c8" stroke-width="3" opacity="1"></path><path d="M0 200 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff6c8" stroke-width="3" opacity="0.9"></path><path d="M0 218 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff6c8" stroke-width="3" opacity="0.8"></path><path d="M0 236 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff6c8" stroke-width="3" opacity="0.6"></path><path d="M0 254 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff6c8" stroke-width="3" opacity="0.5"></path><path d="M0 272 q25 -14 50 0 t50 0 t50 0 t50 0" fill="none" stroke="#fff6c8" stroke-width="3" opacity="0.5"></path>
-    div.ct {font-family: Gloock; font-weight: 400}
+    div.ct {font-family: "Libre Baskerville"; font-weight: 700}
       "Harbour Crossing 73"
     div.ca
       span {background: rgb(255, 184, 0)}
@@ -988,7 +988,7 @@ div.set-centred.soft.vol
   div.cover {background: rgb(255, 240, 74); color: rgb(16, 36, 15)}
     svg
       <rect x="12" y="12" width="176" height="276" fill="none" stroke="#007a33" stroke-width="3"></rect><rect x="19" y="19" width="162" height="262" fill="none" stroke="#007a33" stroke-width="1"></rect><polygon points="100,185 118,215 100,245 82,215" fill="#007a33"></polygon>
-    div.ct {font-family: Shrikhand; font-weight: 400}
+    div.ct {font-family: "DM Serif Display"; font-weight: 400}
       "Violet Crossing 74"
     div.ca
       span {background: rgb(255, 240, 74)}
@@ -1000,7 +1000,7 @@ div.hard.set-left.vol
   div.cover {background: rgb(0, 56, 224); color: rgb(255, 255, 255)}
     svg
       <path d="M38 248 V209 a62 62 0 0 1 124 0 V248" fill="none" stroke="#ffd400" stroke-width="5" opacity="1"></path><path d="M53 248 V212 a47 47 0 0 1 94 0 V248" fill="none" stroke="#ffd400" stroke-width="5" opacity="0.8"></path><path d="M68 248 V215 a32 32 0 0 1 64 0 V248" fill="none" stroke="#ffd400" stroke-width="5" opacity="0.6"></path><path d="M83 248 V218 a17 17 0 0 1 34 0 V248" fill="none" stroke="#ffd400" stroke-width="5" opacity="0.5"></path>
-    div.ct {font-family: "Playfair Display"; font-weight: 700}
+    div.ct {font-family: "Special Elite"; font-weight: 400}
       "Granite Crossing 75"
     div.ca
       span {background: rgb(0, 56, 224)}
@@ -1012,8 +1012,8 @@ div.set-author.soft.vol
   div.cover {background: rgb(0, 26, 140); color: rgb(238, 244, 255)}
     svg
       <rect x="40" y="180" width="18" height="18" fill="#00b4ff" opacity="0.9"></rect><rect x="60" y="180" width="18" height="18" fill="#00b4ff" opacity="0.7"></rect><rect x="100" y="180" width="18" height="18" fill="#00b4ff" opacity="0.5"></rect><rect x="120" y="180" width="18" height="18" fill="#00b4ff" opacity="0.4"></rect><rect x="40" y="200" width="18" height="18" fill="#00b4ff" opacity="0.6"></rect><rect x="60" y="200" width="18" height="18" fill="#00b4ff" opacity="0.7"></rect><rect x="80" y="200" width="18" height="18" fill="#00b4ff" opacity="0.5"></rect><rect x="100" y="200" width="18" height="18" fill="#00b4ff" opacity="0.7"></rect><rect x="120" y="200" width="18" height="18" fill="#00b4ff" opacity="0.5"></rect><rect x="140" y="200" width="18" height="18" fill="#00b4ff" opacity="0.8"></rect><rect x="40" y="220" width="18" height="18" fill="#00b4ff" opacity="0.7"></rect><rect x="60" y="220" width="18" height="18" fill="#00b4ff" opacity="0.5"></rect><rect x="80" y="220" width="18" height="18" fill="#00b4ff" opacity="0.7"></rect><rect x="100" y="220" width="18" height="18" fill="#00b4ff" opacity="0.5"></rect><rect x="120" y="220" width="18" height="18" fill="#00b4ff" opacity="0.9"></rect><rect x="40" y="240" width="18" height="18" fill="#00b4ff" opacity="0.7"></rect><rect x="60" y="240" width="18" height="18" fill="#00b4ff" opacity="0.4"></rect><rect x="80" y="240" width="18" height="18" fill="#00b4ff" opacity="0.4"></rect><rect x="100" y="240" width="18" height="18" fill="#00b4ff" opacity="0.9"></rect><rect x="120" y="240" width="18" height="18" fill="#00b4ff" opacity="0.8"></rect><rect x="140" y="240" width="18" height="18" fill="#00b4ff" opacity="1"></rect>
-    div.ct {font-family: "Bebas Neue"; font-weight: 400}
-      "EMBER CROSSING 76"
+    div.ct {font-family: "Space Mono"; font-weight: 700}
+      "Ember Crossing 76"
     div.ca
       span {background: rgb(0, 26, 140)}
         "P. Keane"
@@ -1024,7 +1024,7 @@ div.set-stacked.soft.vol
   div.cover {background: rgb(0, 119, 240); color: rgb(255, 255, 255)}
     svg
       <path d="M41 206.6 Q41 212.4 46.7 212.4 Q41 212.4 41 218.1 Q41 212.4 35.3 212.4 Q41 212.4 41 206.6Z" fill="#001452"></path><path d="M174 219.5 Q174 228.3 182.8 228.3 Q174 228.3 174 237.1 Q174 228.3 165.2 228.3 Q174 228.3 174 219.5Z" fill="#001452"></path><path d="M92.3 208.5 Q92.3 214.6 98.3 214.6 Q92.3 214.6 92.3 220.6 Q92.3 214.6 86.3 214.6 Q92.3 214.6 92.3 208.5Z" fill="#001452"></path><path d="M89.7 179.6 Q89.7 185.2 95.3 185.2 Q89.7 185.2 89.7 190.9 Q89.7 185.2 84 185.2 Q89.7 185.2 89.7 179.6Z" fill="#001452"></path><path d="M161.5 214.8 Q161.5 217.7 164.5 217.7 Q161.5 217.7 161.5 220.7 Q161.5 217.7 158.6 217.7 Q161.5 217.7 161.5 214.8Z" fill="#001452"></path><path d="M176.8 191.1 Q176.8 195 180.7 195 Q176.8 195 176.8 198.8 Q176.8 195 172.9 195 Q176.8 195 176.8 191.1Z" fill="#001452"></path><path d="M74.8 258.3 Q74.8 261.6 78.1 261.6 Q74.8 261.6 74.8 264.9 Q74.8 261.6 71.5 261.6 Q74.8 261.6 74.8 258.3Z" fill="#001452"></path><path d="M71.7 164.3 Q71.7 166.5 73.8 166.5 Q71.7 166.5 71.7 168.6 Q71.7 166.5 69.5 166.5 Q71.7 166.5 71.7 164.3Z" fill="#001452"></path><path d="M70.6 205 Q70.6 208.3 73.9 208.3 Q70.6 208.3 70.6 211.6 Q70.6 208.3 67.3 208.3 Q70.6 208.3 70.6 205Z" fill="#001452"></path><path d="M68.9 246.3 Q68.9 248.7 71.3 248.7 Q68.9 248.7 68.9 251.1 Q68.9 248.7 66.5 248.7 Q68.9 248.7 68.9 246.3Z" fill="#001452"></path><path d="M85.6 175.6 Q85.6 179.3 89.3 179.3 Q85.6 179.3 85.6 183 Q85.6 179.3 81.9 179.3 Q85.6 179.3 85.6 175.6Z" fill="#001452"></path><path d="M30.7 259.9 Q30.7 263.5 34.3 263.5 Q30.7 263.5 30.7 267.2 Q30.7 263.5 27 263.5 Q30.7 263.5 30.7 259.9Z" fill="#001452"></path><path d="M40 231.2 Q40 235.4 44.2 235.4 Q40 235.4 40 239.5 Q40 235.4 35.8 235.4 Q40 235.4 40 231.2Z" fill="#001452"></path><path d="M130.6 184.8 Q130.6 188.2 134.1 188.2 Q130.6 188.2 130.6 191.7 Q130.6 188.2 127.2 188.2 Q130.6 188.2 130.6 184.8Z" fill="#001452"></path><path d="M159.8 245.3 Q159.8 247.8 162.3 247.8 Q159.8 247.8 159.8 250.2 Q159.8 247.8 157.3 247.8 Q159.8 247.8 159.8 245.3Z" fill="#001452"></path><path d="M48.7 209 Q48.7 212.7 52.3 212.7 Q48.7 212.7 48.7 216.4 Q48.7 212.7 45 212.7 Q48.7 212.7 48.7 209Z" fill="#001452"></path><path d="M70.7 185.3 Q70.7 187.6 73 187.6 Q70.7 187.6 70.7 189.9 Q70.7 187.6 68.4 187.6 Q70.7 187.6 70.7 185.3Z" fill="#001452"></path><path d="M97.3 176.9 Q97.3 179.6 99.9 179.6 Q97.3 179.6 97.3 182.2 Q97.3 179.6 94.6 179.6 Q97.3 179.6 97.3 176.9Z" fill="#001452"></path><path d="M149.6 235.1 Q149.6 236.6 151.2 236.6 Q149.6 236.6 149.6 238.1 Q149.6 236.6 148.1 236.6 Q149.6 236.6 149.6 235.1Z" fill="#001452"></path><path d="M94.3 165.4 Q94.3 167.5 96.5 167.5 Q94.3 167.5 94.3 169.7 Q94.3 167.5 92.2 167.5 Q94.3 167.5 94.3 165.4Z" fill="#001452"></path><path d="M114.1 169.6 Q114.1 172 116.4 172 Q114.1 172 114.1 174.3 Q114.1 172 111.8 172 Q114.1 172 114.1 169.6Z" fill="#001452"></path><path d="M108.6 238.9 Q108.6 242.8 112.5 242.8 Q108.6 242.8 108.6 246.7 Q108.6 242.8 104.7 242.8 Q108.6 242.8 108.6 238.9Z" fill="#001452"></path><path d="M35.8 228.4 Q35.8 231.4 38.7 231.4 Q35.8 231.4 35.8 234.3 Q35.8 231.4 32.8 231.4 Q35.8 231.4 35.8 228.4Z" fill="#001452"></path><path d="M112 229.7 Q112 231.5 113.8 231.5 Q112 231.5 112 233.4 Q112 231.5 110.2 231.5 Q112 231.5 112 229.7Z" fill="#001452"></path><path d="M144.7 210.6 Q144.7 214.7 148.7 214.7 Q144.7 214.7 144.7 218.7 Q144.7 214.7 140.6 214.7 Q144.7 214.7 144.7 210.6Z" fill="#001452"></path><path d="M104.2 260.6 Q104.2 263.6 107.2 263.6 Q104.2 263.6 104.2 266.6 Q104.2 263.6 101.2 263.6 Q104.2 263.6 104.2 260.6Z" fill="#001452"></path><path d="M136.2 239 Q136.2 241.2 138.5 241.2 Q136.2 241.2 136.2 243.4 Q136.2 241.2 134 241.2 Q136.2 241.2 136.2 239Z" fill="#001452"></path><path d="M92.6 242.4 Q92.6 246.5 96.8 246.5 Q92.6 246.5 92.6 250.6 Q92.6 246.5 88.5 246.5 Q92.6 246.5 92.6 242.4Z" fill="#001452"></path>
-    div.ct {font-family: "Cormorant Garamond"; font-weight: 700}
+    div.ct {font-family: "Alfa Slab One"; font-weight: 400}
       "Willow"
       br
       "Crossing"
@@ -1040,7 +1040,7 @@ div.hard.set-caps.vol
   div.cover {background: rgb(0, 176, 255); color: rgb(0, 18, 51)}
     svg
       <path d="M0 215 A20 20 0 0 1 40 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M6 215 A14 14 0 0 1 34 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M12 215 A8 8 0 0 1 28 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M40 215 A20 20 0 0 1 80 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M46 215 A14 14 0 0 1 74 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M52 215 A8 8 0 0 1 68 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M80 215 A20 20 0 0 1 120 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M86 215 A14 14 0 0 1 114 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M92 215 A8 8 0 0 1 108 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M120 215 A20 20 0 0 1 160 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M126 215 A14 14 0 0 1 154 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M132 215 A8 8 0 0 1 148 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M160 215 A20 20 0 0 1 200 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M166 215 A14 14 0 0 1 194 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M172 215 A8 8 0 0 1 188 215" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M20 243 A20 20 0 0 1 60 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M26 243 A14 14 0 0 1 54 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M32 243 A8 8 0 0 1 48 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M60 243 A20 20 0 0 1 100 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M66 243 A14 14 0 0 1 94 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M72 243 A8 8 0 0 1 88 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M100 243 A20 20 0 0 1 140 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M106 243 A14 14 0 0 1 134 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M112 243 A8 8 0 0 1 128 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M140 243 A20 20 0 0 1 180 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M146 243 A14 14 0 0 1 174 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M152 243 A8 8 0 0 1 168 243" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M0 271 A20 20 0 0 1 40 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M6 271 A14 14 0 0 1 34 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M12 271 A8 8 0 0 1 28 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M40 271 A20 20 0 0 1 80 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M46 271 A14 14 0 0 1 74 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M52 271 A8 8 0 0 1 68 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M80 271 A20 20 0 0 1 120 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M86 271 A14 14 0 0 1 114 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M92 271 A8 8 0 0 1 108 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M120 271 A20 20 0 0 1 160 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M126 271 A14 14 0 0 1 154 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M132 271 A8 8 0 0 1 148 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M160 271 A20 20 0 0 1 200 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M166 271 A14 14 0 0 1 194 271" fill="none" stroke="#fff200" stroke-width="2"></path><path d="M172 271 A8 8 0 0 1 188 271" fill="none" stroke="#fff200" stroke-width="2"></path>
-    div.ct {font-family: Oswald; font-weight: 500}
+    div.ct {font-family: "Josefin Sans"; font-weight: 600}
       "COBALT CROSSING 78"
     div.ca
       span {background: rgb(0, 176, 255)}
@@ -1052,8 +1052,8 @@ div.set-label.soft.vol
   div.cover {background: rgb(0, 138, 36); color: rgb(255, 255, 255)}
     svg
       <path d="M40 165 L50 175 L40 185 L30 175Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M60 165 L70 175 L60 185 L50 175Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M80 165 L90 175 L80 185 L70 175Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M100 165 L110 175 L100 185 L90 175Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M120 165 L130 175 L120 185 L110 175Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M140 165 L150 175 L140 185 L130 175Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M160 165 L170 175 L160 185 L150 175Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M40 185 L50 195 L40 205 L30 195Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M60 185 L70 195 L60 205 L50 195Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M80 185 L90 195 L80 205 L70 195Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M100 185 L110 195 L100 205 L90 195Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M120 185 L130 195 L120 205 L110 195Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M140 185 L150 195 L140 205 L130 195Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M160 185 L170 195 L160 205 L150 195Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M40 205 L50 215 L40 225 L30 215Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M60 205 L70 215 L60 225 L50 215Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M80 205 L90 215 L80 225 L70 215Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M100 205 L110 215 L100 225 L90 215Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M120 205 L130 215 L120 225 L110 215Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M140 205 L150 215 L140 225 L130 215Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M160 205 L170 215 L160 225 L150 215Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M40 225 L50 235 L40 245 L30 235Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M60 225 L70 235 L60 245 L50 235Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M80 225 L90 235 L80 245 L70 235Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M100 225 L110 235 L100 245 L90 235Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M120 225 L130 235 L120 245 L110 235Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M140 225 L150 235 L140 245 L130 235Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M160 225 L170 235 L160 245 L150 235Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M40 245 L50 255 L40 265 L30 255Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M60 245 L70 255 L60 265 L50 255Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M80 245 L90 255 L80 265 L70 255Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M100 245 L110 255 L100 265 L90 255Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M120 245 L130 255 L120 265 L110 255Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M140 245 L150 255 L140 265 L130 255Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path><path d="M160 245 L170 255 L160 265 L150 255Z" fill="none" stroke="#ffe100" stroke-width="1.5"></path>
-    div.ct {background: rgb(0, 138, 36); border-color: rgb(255, 225, 0); font-family: "Abril Fatface"; font-weight: 400}
-      "Juniper Crossing 79"
+    div.ct {background: rgb(0, 138, 36); border-color: rgb(255, 225, 0); font-family: Cinzel; font-weight: 700}
+      "JUNIPER CROSSING 79"
     div.ca
       span {background: rgb(0, 138, 36)}
         "T. Castell"
@@ -1064,7 +1064,7 @@ div.set-band.soft.vol
   div.cover {background: rgb(0, 90, 28); color: rgb(240, 255, 240)}
     svg
       <ellipse cx="87.1" cy="262.6" rx="5" ry="13" fill="#5cf04a" transform="rotate(-103.7 87.1 262.6)"></ellipse><ellipse cx="71.9" cy="257" rx="5" ry="13" fill="#5cf04a" transform="rotate(-85.3 71.9 257)"></ellipse><ellipse cx="59.6" cy="247.7" rx="5" ry="13" fill="#5cf04a" transform="rotate(-67 59.6 247.7)"></ellipse><ellipse cx="51.3" cy="235.5" rx="5" ry="13" fill="#5cf04a" transform="rotate(-48.7 51.3 235.5)"></ellipse><ellipse cx="48" cy="221.8" rx="5" ry="13" fill="#5cf04a" transform="rotate(-30.3 48 221.8)"></ellipse><ellipse cx="50" cy="207.9" rx="5" ry="13" fill="#5cf04a" transform="rotate(-12 50 207.9)"></ellipse><ellipse cx="57.1" cy="195.2" rx="5" ry="13" fill="#5cf04a" transform="rotate(6.3 57.1 195.2)"></ellipse><ellipse cx="68.5" cy="185" rx="5" ry="13" fill="#5cf04a" transform="rotate(24.7 68.5 185)"></ellipse><ellipse cx="112.9" cy="262.6" rx="5" ry="13" fill="#5cf04a" transform="rotate(103.7 112.9 262.6)"></ellipse><ellipse cx="128.1" cy="257" rx="5" ry="13" fill="#5cf04a" transform="rotate(85.3 128.1 257)"></ellipse><ellipse cx="140.4" cy="247.7" rx="5" ry="13" fill="#5cf04a" transform="rotate(67 140.4 247.7)"></ellipse><ellipse cx="148.7" cy="235.5" rx="5" ry="13" fill="#5cf04a" transform="rotate(48.7 148.7 235.5)"></ellipse><ellipse cx="152" cy="221.8" rx="5" ry="13" fill="#5cf04a" transform="rotate(30.3 152 221.8)"></ellipse><ellipse cx="150" cy="207.9" rx="5" ry="13" fill="#5cf04a" transform="rotate(12 150 207.9)"></ellipse><ellipse cx="142.9" cy="195.2" rx="5" ry="13" fill="#5cf04a" transform="rotate(-6.3 142.9 195.2)"></ellipse><ellipse cx="131.5" cy="185" rx="5" ry="13" fill="#5cf04a" transform="rotate(-24.7 131.5 185)"></ellipse><circle cx="100" cy="220" r="7" fill="#5cf04a"></circle>
-    div.ct {background: rgb(240, 255, 240); color: rgb(0, 90, 28); font-family: "Libre Baskerville"; font-weight: 700}
+    div.ct {background: rgb(240, 255, 240); color: rgb(0, 90, 28); font-family: "Archivo Black"; font-weight: 400}
       "Marsh Garden 80"
     div.ca
       span {background: rgb(0, 90, 28)}
@@ -1076,7 +1076,7 @@ div.hard.set-vertical.vol
   div.cover {background: rgb(47, 192, 0); color: rgb(4, 26, 0)}
     svg
       <path d="M-10 215 C30 150 95 165 110 215 S190 250 175 320 L-10 320Z" fill="#ffffff"></path><path d="M120 175 C160 135 225 160 215 215 S160 265 130 240 S95 200 120 175Z" fill="#a1e38c"></path>
-    div.ct {font-family: "DM Serif Display"; font-weight: 400}
+    div.ct {font-family: Lora; font-weight: 600}
       "Copper Garden 81"
     div.ca
       span {background: rgb(47, 192, 0)}
@@ -1088,7 +1088,7 @@ div.set-centred.soft.vol
   div.cover {background: rgb(0, 122, 92); color: rgb(239, 255, 248)}
     svg
       <radialGradient id="orb0"><stop offset="35%" stop-color="#ffb000"></stop><stop offset="100%" stop-color="#ffb000" stop-opacity="0"></stop></radialGradient><circle cx="55" cy="215" r="95" fill="url(#orb0)"></circle><radialGradient id="orb1"><stop offset="35%" stop-color="#8c9829"></stop><stop offset="100%" stop-color="#8c9829" stop-opacity="0"></stop></radialGradient><circle cx="160" cy="250" r="100" fill="url(#orb1)"></circle>
-    div.ct {font-family: "Special Elite"; font-weight: 400}
+    div.ct {font-family: Italiana; font-weight: 400}
       "Winter Garden 82"
     div.ca
       span {background: rgb(0, 122, 92)}

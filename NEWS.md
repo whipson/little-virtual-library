@@ -11,6 +11,8 @@ What changed in each release of Virtual Library, newest first. The README covers
 - Dropping a book among the snapped books joins them; dropping it anywhere else on the shelf stands it with the left-hand books. Left and Right move a book within its own group only. Shelf up or down keeps a snapped book snapped
 - **Arrange shelves by…** puts every book back at the left; locked bookcases keep theirs
 - Saved libraries, backups and synced copies load unchanged (no snapped books) and carry a new per-shelf count from now on. An older copy of the app (such as a stale cached page) would show the books at the left again when it re-saves
+- Ten more **bookish fonts**, in a new **Bookish** group at the end of the Font list: EB Garamond, Libre Caslon Text, Old Standard TT, Bodoni Moda, Spectral, Goudy Bookletter 1911, IM Fell English, Forum, UnifrakturCook (blackletter) and Cinzel Decorative (capitals). Books are never dealt them, so no book changes: choose one by hand, or shuffle can land on one. They load from Google Fonts like the rest, in their own request so a problem with them cannot affect the others
+- Not seen in the real faces yet: how much room each takes is an estimate, so the first look may show a title a little too large or small until the fitting settles. Tell me which ones to adjust, drop or swap
 
 ## v0.0.27
 

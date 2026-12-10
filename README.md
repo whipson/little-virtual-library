@@ -32,7 +32,7 @@ Choose **Add book** to enter one by hand, or **Import CSV** from the ☰ menu. R
 Click a book to pull it out, then open **Design**. Each choice can also be shuffled with its ⟳ button.
 
 - **Format**: hardcover or softcover. **Height**: a slider that stops on tick marks so books can be matched. **Spacing**: seven steps from tight to wide for the gap between title and author (on spines, and on the windowed and author-first covers). **Text size**: seven steps (60% to 150%, the middle one being the usual size) for all the lettering on that book's spine and cover; text still never grows past the space it has.
-- **Font** and **Palette** are shared by the spine and the cover. Palettes include strong reds, yellows, blues and greens, black with white, white with black, and cloth colours.
+- **Font** and **Palette** are shared by the spine and the cover. Fonts are grouped Classic, Contemporary and Bookish; books are dealt the first two, and the Bookish ones (Garamond, Caslon, Bodoni and others) are for choosing by hand. Palettes include strong reds, yellows, blues and greens, black with white, white with black, and cloth colours.
 - **Spine**: typesetting (sideways, spaced capitals or stacked), author name (full name, initial and surname, surname only, initials or none), author position (below or above the title) and motif.
 - **Cover**: typesetting and motif.
 - **Editions** motifs, for black-jacketed classics and cloth-bound editions, are listed under their own heading in the motif pickers. Pair a **Black classic** motif with the black palette, or a **Clothbound** pattern with a cloth colour.
