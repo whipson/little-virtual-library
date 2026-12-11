@@ -253,6 +253,15 @@ dd{margin:0}
 
 .touch-only{display:none}
 /* touch screens: no hover lift left behind by a tap, no long-press callout, no zoom-on-focus */
+/* while a book is held: no blurred drop-shadow filter on each bookcase, no hover lift or transitions, and (mouse only) no hit-testing of the wall.
+   The compositor otherwise redoes every filtered bookcase under the held book on every frame. The case shadow becomes a plain box-shadow on the body. */
+body.drag .case{filter:none}
+body.drag .case .body{box-shadow:0 12px 22px rgba(20,8,2,.45)}
+body.drag .book{transition:none}
+body.drag .book:not(.pulled):not(.selected):hover{transform:none}
+body.drag .slot .add{transition:none}
+body.drag-mouse .wall{pointer-events:none}
+
 @media (pointer:coarse){
   .touch-only{display:list-item}
   .mouse-only{display:none}

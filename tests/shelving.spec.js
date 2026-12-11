@@ -239,3 +239,29 @@ test('a half-typed placard survives a window resize', async ({page}) => {
   await expect(page.locator('.slot input')).toHaveValue('Half');
   await expect(page.locator('.slot input')).toBeFocused();
 });
+
+test('a held book puts the page in drag mode, which ends with the drag', async ({page}) => {
+  const first = await setup(page);
+  const cls = () => page.evaluate(() => document.body.className);
+  expect(await cls()).not.toContain('drag');
+  await drag(page, book(page, first[0]), await point(shelf(page, 0, 2), .9), {release: false});
+  expect(await cls()).toContain('drag');
+  /* the blurred case shadow and the hover lift are off while a book is held, and the wall is not hit-tested */
+  expect(await page.locator('.case').first().evaluate(el => getComputedStyle(el).filter)).toBe('none');
+  expect(await page.locator('#wall').evaluate(el => getComputedStyle(el).pointerEvents)).toBe('none');
+  expect(await book(page, first[1]).evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s');
+  await page.mouse.up();
+  await expect(page.locator('.gap, .ghost')).toHaveCount(0);
+  expect(await cls()).not.toContain('drag');
+  expect(await page.locator('.case').first().evaluate(el => getComputedStyle(el).filter)).toContain('drop-shadow');
+  expect(await page.locator('#wall').evaluate(el => getComputedStyle(el).pointerEvents)).not.toBe('none');
+});
+
+test('Esc during a drag also leaves drag mode', async ({page}) => {
+  const first = await setup(page);
+  await drag(page, book(page, first[0]), await point(shelf(page, 0, 2), .9), {release: false});
+  await expect(page.locator('body.drag')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('body.drag')).toHaveCount(0);
+  await page.mouse.up();
+});

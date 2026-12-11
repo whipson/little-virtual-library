@@ -82,6 +82,7 @@ function startDrag(){
   d.gap=g;d.el.parentNode.insertBefore(g,d.el);
   var ghost=d.el.cloneNode(true);ghost.classList.remove('pulled');ghost.classList.add('ghost');ghost.style.width=rect.width+'px';ghost.style.height=rect.height+'px';
   document.body.appendChild(ghost);d.ghost=ghost;
+  document.body.classList.add('drag');if(!d.touch)document.body.classList.add('drag-mouse');
   if(d.ids.length>1){var tag=document.createElement('div');tag.className='badge';tag.textContent=d.ids.length;ghost.appendChild(tag);}
   ghost.classList.remove('selected');
   d.ids.forEach(function(id){app.dragging[id]=true;});
@@ -109,6 +110,7 @@ function tick(){
 }
 export function endDrag(commit){
   var d=app.drag;cancelAnimationFrame(raf);
+  document.body.classList.remove('drag','drag-mouse');
   if(d.started)hideGap();
   app.drag=null;
   if(d.timer)clearTimeout(d.timer);

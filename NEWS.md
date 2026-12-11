@@ -2,6 +2,12 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.29
+
+- Dragging a book should feel smoother. A Chrome performance recording showed the lag was graphics work, not the drag code: with a book held, the browser was re-blurring the drop shadow of every bookcase under it on every frame, and re-testing thousands of spines for the pointer
+- While a book is held, the page now switches off the blurred bookcase shadow (a plain shadow stands in for it), the hover lift and its animation, and mouse hit-testing of the wall. Everything returns when the book is dropped or Esc is pressed. Nothing changes when no book is being held
+- Touch drags keep hit-testing on (the held finger needs it); they get the shadow and hover changes only
+
 ## v0.0.28
 
 - Adding a book now closes the Add a book window and opens the new book, shown lifted and outlined in Unshelved with its details panel, as if you had clicked it. Any selected books are deselected, and the "Added … to Unshelved" message appears in the message line at the bottom
