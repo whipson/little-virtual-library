@@ -29,7 +29,14 @@
   {#if has('pediment')}<div class="pediment" aria-hidden="true"></div>{/if}
   {#if has('arch')}<div class="pediment arch" aria-hidden="true"></div>{/if}
   {#if has('crown')}<div class="crown" aria-hidden="true"></div>{/if}
-  <div class="plate-row"><button class="plate" data-c={c} title="Style this bookcase">{name+(bookcase.locked?' 🔒':'')}</button></div>
+  <div class="plate-row">
+    {#if bookcase.noPlate}
+      <!-- plate hidden: the bare rail still opens the settings, so the bookcase can be styled and the plate brought back -->
+      <button class="plate bare" data-c={c} title="Style this bookcase" aria-label={name+(bookcase.locked?' (locked)':'')+': bookcase settings'}></button>
+    {:else}
+      <button class="plate" data-c={c} title="Style this bookcase">{name+(bookcase.locked?' 🔒':'')}</button>
+    {/if}
+  </div>
   {#if has('dentil')}<div class="dentil" aria-hidden="true"></div>{/if}
   <div class="body">
     {#each ['l','r'] as side}

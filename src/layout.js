@@ -30,7 +30,10 @@ export function newCase(o){
   o=o||{};
   var n=1;while(state.cases.some(function(c){return c.id==='c'+n;}))n++;
   var st=styleOf(o),rows=o.rows||3;
-  return {id:'c'+n,name:o.name||'',material:st.material,finish:st.finish,trim:st.trim,width:o.width||600,locked:!!o.locked,shelves:emptyRows(rows),right:emptyRows(rows).map(function(){return 0;}),placards:[]};
+  var c={id:'c'+n,name:o.name||'',material:st.material,finish:st.finish,trim:st.trim,width:o.width||600,locked:!!o.locked,shelves:emptyRows(rows),right:emptyRows(rows).map(function(){return 0;}),placards:[]};
+  /* stored only when the name plate is hidden, so saved libraries and backups without it load as before */
+  if(o.noPlate===true)c.noPlate=true;
+  return c;
 }
 export function caseName(i){return state.cases[i].name||'Bookcase '+(i+1);}
 /* Pour books, in order, into the given cases (left to right, top to bottom). Returns the ones that did not fit. */
@@ -123,7 +126,7 @@ export function restore(saved){
     return row.map(function(old){var id=now(old);return id?{id:old,w:app.byId[id].w}:null;}).filter(Boolean);
   }));
   source.forEach(function(sc){
-    var c=newCase({name:sc.name,material:sc.material,finish:sc.finish,trim:sc.trim,width:sc.width,locked:sc.locked,rows:sc.shelves.length});
+    var c=newCase({name:sc.name,material:sc.material,finish:sc.finish,trim:sc.trim,width:sc.width,locked:sc.locked,noPlate:sc.noPlate,rows:sc.shelves.length});
     sc.shelves.forEach(function(row,r){
       var used=0,k=0,from=row.length-(Number.isInteger(sc.right&&sc.right[r])&&sc.right[r]>0?Math.min(sc.right[r],row.length):0);
       row.forEach(function(old,i){

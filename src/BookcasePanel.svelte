@@ -1,5 +1,5 @@
 <script>
-  import {moveCase, removeCase, renameCase, resizeCase, setFinish, setMaterial, setTrim, toggleLock} from './actions.js';
+  import {moveCase, removeCase, renameCase, resizeCase, setFinish, setMaterial, setPlate, setTrim, toggleLock} from './actions.js';
   import {closeEditor} from './bookcases.js';
   import {caseName} from './layout.js';
   import {FINISHES, MATERIALS, ORNAMENTS, ROWS, WIDTHS, surface, takesOrnament} from './materials.js';
@@ -19,6 +19,10 @@
   function rename(e){
     if(gone())return;
     if(renameCase(app.editing,e.currentTarget.value.trim()))render();
+  }
+  function plate(e){
+    if(gone())return;
+    if(setPlate(app.editing,e.currentTarget.checked))render();
   }
   function material(e){
     if(gone())return;
@@ -60,6 +64,7 @@
       <label for="cname">Name plate</label>
       <input type="text" id="cname" maxlength="40" value={bookcase.name} placeholder={'Bookcase '+(app.editing+1)}
         onchange={rename} onkeydown={e=>{if(e.key==='Enter')e.currentTarget.blur();}}>
+      <div class="checks one"><label><input type="checkbox" id="cplate" checked={!bookcase.noPlate} onchange={plate}>Show the name plate</label></div>
       <label for="cmaterial">Material</label>
       <select id="cmaterial" value={bookcase.material} onchange={material}>
         {#each Object.entries(MATERIALS) as [key,m]}<option value={key}>{m.name}</option>{/each}

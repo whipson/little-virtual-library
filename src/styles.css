@@ -33,6 +33,9 @@ button:disabled:hover{background:#35271f}
 .plate-row{display:flex;justify-content:center;align-items:center;height:calc(34px*var(--S));background:var(--grain-h),var(--frame);border-bottom:2px solid rgba(0,0,0,.3);border-radius:3px 3px 0 0}
 .plate{max-width:86%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 calc(17px*var(--S))/1.15 var(--display);color:#2a1d05;background:linear-gradient(#e6c790,#bd955a);border:1px solid #7d6130;border-radius:3px;padding:calc(1px*var(--S)) calc(12px*var(--S))}
 .plate:hover{background:linear-gradient(#ffeabb,#d8b36b)}
+/* name plate hidden: an empty, see-through button across the rail, faintly lit on hover or focus */
+.plate.bare{max-width:none;width:100%;height:100%;padding:0;background:none;border:0;border-radius:3px 3px 0 0;cursor:pointer}
+.plate.bare:hover,.plate.bare:focus-visible{background:rgba(255,235,190,.14)}
 .body{position:relative;background:var(--back);border:solid var(--frame);border-width:0 calc(12px*var(--S))}
 .side{position:absolute;top:0;bottom:0;width:calc(12px*var(--S));background:var(--grain-v),var(--frame);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 .side.l,.corbel.l{left:calc(-12px*var(--S))}
@@ -134,6 +137,7 @@ button:disabled:hover{background:#35271f}
 .swatches{display:flex;flex-wrap:wrap;gap:6px}
 .swatches button{width:34px;height:34px;padding:0;background:var(--frame);border:2px solid rgba(255,255,255,.18)}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px}
+.checks.one{grid-template-columns:1fr;margin-top:6px}
 #editor .checks label{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;color:var(--ink)}
 .note{margin:0;font-size:12px;color:var(--muted)}
 .swatches button:hover{background:var(--frame);filter:brightness(1.15)}

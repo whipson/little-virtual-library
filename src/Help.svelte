@@ -31,6 +31,7 @@
   <ul>
     <li class="mouse-only">Click a name plate to style its bookcase.</li>
     <li class="touch-only">Tap a name plate to style its bookcase.</li>
+    <li>To remove a bookcase’s name plate, untick Show the name plate in its settings. The bare top rail still opens the settings, so you can bring the plate back.</li>
     <li class="mouse-only">Click a shelf’s front edge to add a placard.</li>
     <li class="touch-only">Tap a shelf’s front edge to add a placard.</li>
     <li class="mouse-only">Arrow keys walk the room.</li>

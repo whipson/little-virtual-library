@@ -2,6 +2,11 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.30
+
+- A bookcase's name plate (the plate for the whole bookcase, not a shelf placard) can now be removed: untick Show the name plate in the bookcase's settings. The bookcase keeps its top rail, which still opens the settings when clicked or tapped (it lights faintly on hover), and ticking the box brings the plate back. The name is kept
+- Covered by Undo. Saved only when hidden, so libraries and backups from earlier versions load unchanged with every plate showing; an older copy of the app would show the plate again when it re-saves
+
 ## v0.0.29
 
 - Dragging a book should feel smoother. A Chrome performance recording showed the lag was graphics work, not the drag code: with a book held, the browser was re-blurring the drop shadow of every bookcase under it on every frame, and re-testing thousands of spines for the pointer

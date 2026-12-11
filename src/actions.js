@@ -350,6 +350,11 @@ export function resizeCase(i,width,rows){
   return {books:out.length,placards:had-c.placards.length};
 }
 export function setFinish(i,finish){snapshot();state.cases[i].finish=finish;save();}
+/* show or hide a bookcase's name plate (the plate for the whole bookcase, not a shelf placard) */
+export function setPlate(i,show){
+  var c=state.cases[i];if(show!==!!c.noPlate)return false;
+  snapshot();if(show)delete c.noPlate;else c.noPlate=true;save();return true;
+}
 export function toggleLock(i){snapshot();state.cases[i].locked=!state.cases[i].locked;save();}
 export function moveCase(from,to){
   var c=state.cases[from];

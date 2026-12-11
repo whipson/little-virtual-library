@@ -144,3 +144,43 @@ test('a name still being typed is kept when the settings close', async ({page}) 
   await page.locator('#editor [data-act="close"]').click();
   await expect(plate(page)).toContainText('Unfinished');
 });
+
+test('a bookcase name plate can be hidden, still opens the settings, and comes back', async ({page}) => {
+  await library(page, small);
+  await plate(page).click();
+  await page.locator('#cname').fill('Favourites');
+  await page.locator('#cname').press('Enter');
+  await expect(plate(page)).toHaveText('Favourites');
+  expect((await stored(page)).cases[0].noPlate).toBeUndefined();
+
+  await editor(page).locator('#cplate').uncheck();
+  await expect(plate(page)).toHaveText('');
+  await expect(plate(page)).toHaveClass(/bare/);
+  expect((await stored(page)).cases[0].noPlate).toBe(true);
+  expect((await stored(page)).cases[0].name).toBe('Favourites');
+
+  /* the bare rail still opens the settings */
+  await page.locator('#editor [data-act="close"]').click();
+  await expect(editor(page)).toBeHidden();
+  await plate(page).click();
+  await expect(editor(page)).toBeVisible();
+  await expect(editor(page).locator('#cplate')).not.toBeChecked();
+
+  /* shelf placards are untouched and the hidden plate survives a reload */
+  await page.reload();
+  await expect(plate(page)).toHaveClass(/bare/);
+
+  await plate(page).click();
+  await editor(page).locator('#cplate').check();
+  await expect(plate(page)).toHaveText('Favourites');
+  expect((await stored(page)).cases[0].noPlate).toBeUndefined();
+});
+
+test('hiding a name plate is covered by Undo', async ({page}) => {
+  await library(page, small);
+  await plate(page).click();
+  await editor(page).locator('#cplate').uncheck();
+  await expect(plate(page)).toHaveClass(/bare/);
+  await page.locator('#undo').click();
+  await expect(plate(page)).not.toHaveClass(/bare/);
+});

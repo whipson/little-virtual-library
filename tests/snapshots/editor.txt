@@ -6,6 +6,10 @@ aside id="editor" role="dialog" aria-label="Bookcase settings"
   label
     "Name plate"
   input id="cname" type="text" value=""
+  div.checks.one
+    label
+      input id="cplate" type="checkbox" checked value="on"
+      "Show the name plate"
   label
     "Material"
   select id="cmaterial" value="ash"
