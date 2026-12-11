@@ -36,8 +36,10 @@ test('fourteen black and white palettes: new ones can be chosen, and the first t
   expect(new Set(PALETTES.map(p => p.key)).size).toBe(PALETTES.length);
   /* the ground is black or white; every text and accent colour differs from it */
   for (const p of mono) {
-    expect(['#0e0e0e', '#0c0f0e', '#0a0c10', '#101010', '#f8f6f0']).toContain(p.bg);
-    expect(p.fg === p.bg && p.ac === p.bg).toBe(false);
+    expect(['#0e0e0e', '#f8f6f0']).toContain(p.bg);
+    /* two colours only: the ground and one other, used for the text and the accent alike */
+    expect(p.fg).toBe(p.ac);
+    expect(p.fg).not.toBe(p.bg);
   }
   await library(page, rows);
   await book(page, ids[0]).click();

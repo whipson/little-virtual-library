@@ -65,10 +65,10 @@ Object.keys(BOLDPALS).forEach(function(g){BOLDPALS[g].forEach(function(p,i){BOLD
 PALETTES=PALETTES.concat(BOLD);
 /* Editions palettes, also added last: black and white, and six cloth colours with a foil-like accent. */
 var EDPALS={
- /* black and white first, then (v0.0.31) black and white each with one colour, as the text or as the accent; none duplicates an earlier palette */
+ /* black and white first, then (v0.0.31) black and white each with one colour, which is both the text and the accent (as Black with white is), so the colour is the only second colour */
  'Monochrome':[['#0e0e0e','#f8f6f0','#f8f6f0'],['#f8f6f0','#0e0e0e','#0e0e0e'],
-  ['#0e0e0e','#e8232b','#f8f6f0'],['#0e0e0e','#d9ad3a','#f4ecd6'],['#0c0f0e','#f2f6f2','#1fb58a'],['#0a0c10','#f3f7ff','#3a7bff'],['#101010','#ff8a24','#fff3e6'],['#0e0e0e','#fff0f6','#ff4f9a'],
-  ['#f8f6f0','#d8232a','#0e0e0e'],['#f8f6f0','#1f4fd8','#0e0e0e'],['#f8f6f0','#0f7a4a','#0e0e0e'],['#f8f6f0','#0e0e0e','#f26a1b'],['#f8f6f0','#0e0e0e','#ff3d8b'],['#f8f6f0','#0e0e0e','#0f9aa0']],
+  ['#0e0e0e','#e8232b','#e8232b'],['#0e0e0e','#d9ad3a','#d9ad3a'],['#0e0e0e','#1fb58a','#1fb58a'],['#0e0e0e','#3a7bff','#3a7bff'],['#0e0e0e','#ff8a24','#ff8a24'],['#0e0e0e','#ff4f9a','#ff4f9a'],
+  ['#f8f6f0','#d8232a','#d8232a'],['#f8f6f0','#1f4fd8','#1f4fd8'],['#f8f6f0','#0f7a4a','#0f7a4a'],['#f8f6f0','#e8590c','#e8590c'],['#f8f6f0','#e0266f','#e0266f'],['#f8f6f0','#0b7f85','#0b7f85']],
  'Clothbound':[['#1f5f5b','#f3ead2','#e0c274'],['#6e1f2c','#f6ead6','#d9b46c'],['#1f2f5a','#f2ecdd','#c9a24d'],['#2e5236','#f1ead6','#d8b45a'],['#b9812c','#1d1608','#fff1cf'],['#6b3a5e','#f4e8ee','#e3bf7a']]
 };
 var MONONAMES=['Black with white','White with black','Black with red','Black with gold','Black with emerald','Black with cobalt','Black with orange','Black with pink','White with red','White with blue','White with green','White with orange','White with pink','White with teal'];
