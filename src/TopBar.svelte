@@ -13,7 +13,7 @@
   import {goBay, walk, zoomBy} from './walk.js';
 
   let open=$state(false);
-  let addButton, menuButton, menu, restoreButton, csvInput, backupInput;
+  let addButton, searchButton, menuButton, menu, restoreButton, csvInput, backupInput;
 
   export function menuIsOpen(){return open;}
   export function openMenu(){
@@ -31,6 +31,7 @@
   }
   export function focusMenuButton(){menuButton.focus();}
   export function focusAddButton(){addButton.focus();}
+  export function focusSearchButton(){searchButton.focus();}
 
   /* Choosing an action closes the menu. Restore stays open for its second click. */
   function chosen(e){
@@ -63,6 +64,13 @@
   <div class="group actions">
     <button id="addbook" bind:this={addButton} onclick={()=>screen.adder.open()}>Add book</button>
     <button id="undo" disabled={!app.undoStack.length} onclick={undoLast}>Undo</button>
+  </div>
+  <div class="group search">
+    <!-- on a phone held upright the word gives way to a magnifying glass, so the title keeps its room -->
+    <button id="searchbtn" bind:this={searchButton} aria-label="Search books" title="Search by title or author" disabled={!app.books.length} onclick={()=>screen.search.open()}>
+      <span class="word">Search</span>
+      <svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 10l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
   </div>
   <div class="group bays" id="bays">
     <span class="lbl">Walk</span>

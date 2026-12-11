@@ -27,6 +27,31 @@ test('new design parts and options are offered', async ({page}) => {
   expect(PALETTES.filter(p => p.group === 'Clothbound')).toHaveLength(6);
 });
 
+test('fourteen black and white palettes: new ones can be chosen, and the first two keep their places (v0.0.31)', async ({page}) => {
+  const mono = PALETTES.filter(p => p.group === 'Monochrome');
+  expect(mono.map(p => p.key).slice(0, 2)).toEqual(['Black with white', 'White with black']);
+  expect(mono.map(p => p.key)).toEqual([
+    'Black with white', 'White with black', 'Black with red', 'Black with gold', 'Black with emerald', 'Black with cobalt', 'Black with orange', 'Black with pink',
+    'White with red', 'White with blue', 'White with green', 'White with orange', 'White with pink', 'White with teal']);
+  expect(new Set(PALETTES.map(p => p.key)).size).toBe(PALETTES.length);
+  /* the ground is black or white; every text and accent colour differs from it */
+  for (const p of mono) {
+    expect(['#0e0e0e', '#0c0f0e', '#0a0c10', '#101010', '#f8f6f0']).toContain(p.bg);
+    expect(p.fg === p.bg && p.ac === p.bg).toBe(false);
+  }
+  await library(page, rows);
+  await book(page, ids[0]).click();
+  await page.locator('#detail summary').click();
+  await page.locator('#detail [data-act="swatches"]').click();
+  for (const p of mono) await expect(page.locator(`[data-pal="${p.key}"]`)).toBeVisible();
+  await page.locator('[data-pal="Black with cobalt"]').click();
+  await expect(page.locator('#detail [data-act="swatches"]')).toContainText('Black with cobalt');
+  expect((await stored(page)).designs[ids[0]].pal).toBe('Black with cobalt');
+  /* the swatches stay open for the next choice */
+  await page.locator('[data-pal="White with teal"]').click();
+  expect((await stored(page)).designs[ids[0]].pal).toBe('White with teal');
+});
+
 test('spine typesetting and author name are separate pickers, in that order (v0.0.25)', async ({page}) => {
   await library(page, rows);
   await book(page, ids[0]).click();

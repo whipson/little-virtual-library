@@ -2,6 +2,18 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.31
+
+- New **Search** button in the top bar (a magnifying glass on a phone held upright, in the second row beside Zoom). It opens a panel with a box and a scrolling list of results: type part of a title, part of an author's name, or words from both (`dickens expectations`). Every word typed has to appear in the title or the author; capitals, accents and punctuation are ignored, so `garcia marquez` finds García Márquez and `enders` finds Ender's Game. Results show the title, the author and where the book stands (bookcase and shelf, or Unshelved)
+- Twelve more **black and white palettes**, listed after Black with white and White with black among the swatches: Black with red, gold, emerald, cobalt, orange and pink; White with red, blue, green, orange, pink and teal. The colour is the text or the accent, so each reads differently from the existing palettes (cream text on black, for instance, is already Black with white). Like the other Editions palettes they are never dealt, so no book changes; choose one by hand, or the palette shuffle can land on one. Saved libraries are unaffected
+- Pressing **/** anywhere (not while typing in a box) opens Search with the cursor ready
+- Better matches come first: the words as typed, then words that start a word, then pieces of words (so `ann` lists Anna before Joanna); then by title. A list over 100 is cut there and says so; type more to narrow it
+- Choosing a result (or pressing Enter for the first) closes the panel, opens that book as if you had clicked it, and walks the room to it, keeping it clear of the details panel. If the unshelved section is folded away it opens. The arrow keys move through the results, and Esc or ✕ closes the panel. What you typed is still there when you open it again, so a wrong pick is one click from the same list
+- With the style brush on, choosing a result shows the book (it flashes) without opening its details, so you can tap it to give it the style
+- Opening the panel puts away any other panel and lets go of selected books, like the Add book form
+- On a phone held upright the details sheet covers the lower part of the screen, as it does when you tap a book, so a book on a low shelf can be behind it: close the sheet to see it standing out
+- Nothing is saved or synced for this; saved libraries, backups and synced copies are unchanged
+
 ## v0.0.30
 
 - A bookcase's name plate (the plate for the whole bookcase, not a shelf placard) can now be removed: untick Show the name plate in the bookcase's settings. The bookcase keeps its top rail, which still opens the settings when clicked or tapped (it lights faintly on hover), and ticking the box brings the plate back. The name is kept

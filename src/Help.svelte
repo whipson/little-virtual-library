@@ -34,6 +34,7 @@
     <li>To remove a bookcase’s name plate, untick Show the name plate in its settings. The bare top rail still opens the settings, so you can bring the plate back.</li>
     <li class="mouse-only">Click a shelf’s front edge to add a placard.</li>
     <li class="touch-only">Tap a shelf’s front edge to add a placard.</li>
+    <li>To find a book, choose Search (the magnifying glass on a phone held upright) and type part of its title, its author, or words from both. Choose a result and the room walks to that book and opens it.<span class="mouse-only"> Pressing / opens Search too.</span></li>
     <li class="mouse-only">Arrow keys walk the room.</li>
     <li class="touch-only">Swipe to walk the room.</li>
   </ul>

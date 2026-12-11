@@ -30,6 +30,8 @@ function press(e){
   if(tn==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
   if(e.key==='ArrowLeft')walk(-1);
   else if(e.key==='ArrowRight')walk(1);
+  /* the slash key opens Search (the key press itself is swallowed below, so it is not typed into the box) */
+  else if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&app.books.length)screen.search.open();
   else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('book')){if(app.brush)brushApply(e.target.dataset.id);else openDetail(e.target.dataset.id);}
   else return;
   e.preventDefault();

@@ -122,11 +122,11 @@ button:disabled:hover{background:#35271f}
 #brush .parts2 button[aria-pressed="true"]:hover{background:#ffd18d}
 .hint{flex:none;min-height:30px;padding:6px 16px;font-size:12px;color:var(--muted);background:var(--panel);border-top:1px solid rgba(255,255,255,.08)}
 
-#detail,#restyle,#editor,#adder{position:fixed;right:16px;bottom:44px;width:min(350px,calc(100vw - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 22px 56px rgba(0,0,0,.6);padding:16px;z-index:40;animation:rise .22s ease}
-#detail[hidden],#restyle[hidden],#editor[hidden],#adder[hidden]{display:none}
-#editor h2,#adder h2{font:400 24px/1.05 var(--display);margin:0 0 12px}
-#editor label,#adder label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
-#editor input[type=text],#adder input{width:100%;font:500 14px var(--ui);color:var(--ink);background:#35271f;border:1px solid rgba(255,226,186,.14);border-radius:8px;padding:7px 10px}
+#detail,#restyle,#editor,#adder,#search{position:fixed;right:16px;bottom:44px;width:min(350px,calc(100vw - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 22px 56px rgba(0,0,0,.6);padding:16px;z-index:40;animation:rise .22s ease}
+#detail[hidden],#restyle[hidden],#editor[hidden],#adder[hidden],#search[hidden]{display:none}
+#editor h2,#adder h2,#search h2{font:400 24px/1.05 var(--display);margin:0 0 12px}
+#editor label,#adder label,#search label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+#editor input[type=text],#adder input,#search input{width:100%;font:500 14px var(--ui);color:var(--ink);background:#35271f;border:1px solid rgba(255,226,186,.14);border-radius:8px;padding:7px 10px}
 #editor .row,#adder .row{display:flex;gap:10px}
 #editor .row>div,#adder .row>div{flex:1;min-width:0}
 /* a date field has a minimum width of its own in Safari, wider than half the panel: let it shrink to its column */
@@ -152,7 +152,19 @@ button:disabled:hover{background:#35271f}
 /* while styling, drop the wash over selected spines so their true colours show */
 body:has(#restyle:not([hidden])) .book.selected::after{box-shadow:inset 0 0 0 2px var(--lamp)}
 @keyframes rise{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
-#detail .x,#restyle .x,#editor .x,#adder .x{position:absolute;top:8px;right:8px;padding:3px 8px}
+#detail .x,#restyle .x,#editor .x,#adder .x,#search .x{position:absolute;top:8px;right:8px;padding:3px 8px}
+/* the Search button: a word, except on a phone held upright (a magnifying glass) */
+.search .icon{display:none;vertical-align:-2px}
+/* search: the results scroll inside the panel, so the box above them stays put */
+#search .count{margin:8px 0 6px;min-height:16px;font-size:12px;color:var(--muted)}
+#search .results{list-style:none;margin:0;padding:0;max-height:min(340px,45vh);overflow-y:auto;overscroll-behavior:contain;border-radius:8px;border:1px solid rgba(255,226,186,.14);background:#35271f}
+#search .results[hidden]{display:none}
+#search .results li+li{border-top:1px solid rgba(255,226,186,.08)}
+#search .hit{display:grid;gap:1px;width:100%;text-align:left;padding:8px 10px;border:0;border-radius:0;background:transparent;font:inherit;color:var(--ink);cursor:pointer}
+#search .hit:hover,#search .hit:focus-visible{background:rgba(255,207,122,.14)}
+#search .hit .t{font-weight:600;font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+#search .hit .a{font-size:13px;color:var(--ink);opacity:.85}
+#search .hit .w{font-size:11px;color:var(--muted)}
 .cover-wrap{display:flex;gap:14px}
 .vol{width:132px;height:198px;flex:none;position:relative}
 .cover{position:absolute;left:0;top:0;overflow:hidden}
@@ -270,7 +282,7 @@ body.drag-mouse .wall{pointer-events:none}
   .touch-only{display:list-item}
   .mouse-only{display:none}
   .book,.slot .placard{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-  input[type=text],input[type=number],input[type=date],input:not([type]),select,#editor input[type=text],#adder input{font-size:16px}
+  input[type=text],input[type=number],input[type=date],input:not([type]),select,#editor input[type=text],#adder input,#search input{font-size:16px}
   .slot .add::after{content:"";position:absolute;left:-8px;right:-8px;top:0;bottom:-12px}
   .slot .add{position:relative}
   .slot input{align-self:flex-start;min-height:28px;font-size:16px}
@@ -302,12 +314,15 @@ body.drag-mouse .wall{pointer-events:none}
   .cart{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
   .cart-bar{min-height:32px}
   .wall{gap:12px;padding-left:6px;padding-right:6px}
-  #detail .x,#restyle .x,#editor .x,#adder .x{position:sticky;float:right;top:0;margin:-8px -8px 0 8px;min-width:36px;min-height:36px;z-index:2}
+  #detail .x,#restyle .x,#editor .x,#adder .x,#search .x{position:sticky;float:right;top:0;margin:-8px -8px 0 8px;min-width:36px;min-height:36px;z-index:2}
 }
 @media (max-width:640px){
-  .bar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand actions menu" "bays bays zoom"}
+  .bar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand actions menu" "bays search zoom"}
   .brand{grid-area:brand}
   .actions{grid-area:actions}
+  .search{grid-area:search;justify-self:end}
+  .search .word{display:none}
+  .search .icon{display:inline}
   .menu-wrap{grid-area:menu}
   #bays{grid-area:bays}
   .zoom{grid-area:zoom}
@@ -317,10 +332,11 @@ body.drag-mouse .wall{pointer-events:none}
   .case{scroll-snap-align:center}
   body:has(.ghost) .scroller,.scroller.zoomed{scroll-snap-type:none}
   /* the panels are sheets rising from the bottom, leaving the top of the room in view */
-  #detail,#restyle,#editor,#adder{left:0;right:0;bottom:0;width:auto;max-height:65%;border-radius:16px 16px 0 0;border-width:1px 0 0;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  #detail,#restyle,#editor,#adder,#search{left:0;right:0;bottom:0;width:auto;max-height:65%;border-radius:16px 16px 0 0;border-width:1px 0 0;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
 }
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
-  .bar{grid-template-columns:auto auto minmax(0,1fr) auto auto;grid-template-areas:none}
+  .bar{grid-template-columns:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:none}
+  .search{grid-area:auto;justify-self:auto}
   .brand{white-space:nowrap;overflow:visible}
   /* the message line floats, so it takes no height from the shelves */
   .hint{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
@@ -328,7 +344,7 @@ body.drag-mouse .wall{pointer-events:none}
   body:has(#brush:not([hidden])) .hint{position:static}
   .hint:has(#msg:empty):not(:has(button)){display:none}
   #stylebtn,#snaplbtn,#snaprbtn{pointer-events:auto}
-  #detail,#restyle,#editor,#adder{left:auto;right:0;top:0;bottom:0;width:min(350px,55vw);max-height:none;z-index:75;border-radius:16px 0 0 16px;overscroll-behavior:contain;padding-right:max(16px,env(safe-area-inset-right))}
+  #detail,#restyle,#editor,#adder,#search{left:auto;right:0;top:0;bottom:0;width:min(350px,55vw);max-height:none;z-index:75;border-radius:16px 0 0 16px;overscroll-behavior:contain;padding-right:max(16px,env(safe-area-inset-right))}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}

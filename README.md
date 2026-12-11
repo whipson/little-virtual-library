@@ -26,13 +26,14 @@ Choose **Add book** to enter one by hand, or **Import CSV** from the ☰ menu. R
 - Click a name plate to style, resize, lock, move or remove that bookcase. **Add bookcase** is in the ☰ menu.
 - Click the front edge of a shelf to add a placard (left, centre or right); click one to rename or remove it, or drag it elsewhere.
 - Pinch (or the Zoom buttons) resizes the shelves.
+- **Search** (the magnifying glass on a phone held upright, or press `/`) finds a book by title, author or words from both, for example `dickens expectations`. Accents, capitals and punctuation do not matter, and part of a word is enough. Results scroll in the panel; choose one, or press Enter for the first, and the room walks to that book and opens it (a book in the unshelved section opens that section). While the style brush is on, a result shows the book without opening it, so you can tap it to give it the style.
 
 ## Styling books
 
 Click a book to pull it out, then open **Design**. Each choice can also be shuffled with its ⟳ button.
 
 - **Format**: hardcover or softcover. **Height**: a slider that stops on tick marks so books can be matched. **Spacing**: seven steps from tight to wide for the gap between title and author (on spines, and on the windowed and author-first covers). **Text size**: seven steps (60% to 150%, the middle one being the usual size) for all the lettering on that book's spine and cover; text still never grows past the space it has.
-- **Font** and **Palette** are shared by the spine and the cover. Fonts are grouped Classic, Contemporary and Bookish; books are dealt the first two, and the Bookish ones (Garamond, Caslon, Bodoni and others) are for choosing by hand. Palettes include strong reds, yellows, blues and greens, black with white, white with black, and cloth colours.
+- **Font** and **Palette** are shared by the spine and the cover. Fonts are grouped Classic, Contemporary and Bookish; books are dealt the first two, and the Bookish ones (Garamond, Caslon, Bodoni and others) are for choosing by hand. Palettes include strong reds, yellows, blues and greens, black with white, white with black (plus twelve more of each, with a colour as the text or accent), and cloth colours.
 - **Spine**: typesetting (sideways, spaced capitals or stacked), author name (full name, initial and surname, surname only, initials or none), author position (below or above the title) and motif.
 - **Cover**: typesetting and motif.
 - **Editions** motifs, for black-jacketed classics and cloth-bound editions, are listed under their own heading in the motif pickers. Pair a **Black classic** motif with the black palette, or a **Clothbound** pattern with a cloth colour.
