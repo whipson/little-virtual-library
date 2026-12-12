@@ -5,6 +5,7 @@
   import {addBookcase} from './bookcases.js';
   import {importFile} from './importing.js';
   import {caseName} from './layout.js';
+  import {OVERLAYS, OVERLAY_KEYS, setOverlay} from './overlay.svelte.js';
   import {screen} from './screen.js';
   import {say} from './status.js';
   /* renamed: a variable called `state` would clash with the $state rune */
@@ -44,6 +45,10 @@
     e.currentTarget.value='';
     if(!by)return;
     closeMenu();arrangeShelves(by);
+  }
+  function overlaid(e){
+    setOverlay(e.currentTarget.value);
+    closeMenu();
   }
   function restore(){
     if(app.pending){restorePending();return;}
@@ -101,6 +106,11 @@
         <option value="length">Length</option>
       </select>
       <button id="addcase" disabled={!app.books.length} onclick={addBookcase}>Add bookcase</button>
+      <span class="lbl">View</span>
+      <select id="overlayselect" aria-label="Gradient overlay" title="Colour every book along a gradient" disabled={!app.books.length} value={app.overlay||''} onchange={overlaid}>
+        <option value="">No gradient overlay</option>
+        {#each OVERLAY_KEYS as key}<option value={key}>Gradient by {OVERLAYS[key].name.toLowerCase()}</option>{/each}
+      </select>
       <span class="lbl">Library</span>
       <button id="import" onclick={()=>csvInput.click()}>Import CSV</button>
       <button id="backup" disabled={!app.books.length} title="Download your books and layout as one file" onclick={downloadBackup}>Back up</button>

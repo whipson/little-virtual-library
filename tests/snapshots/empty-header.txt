@@ -50,6 +50,19 @@ header.bar
       button id="addcase" disabled
         "Add bookcase"
       span.lbl
+        "View"
+      select id="overlayselect" title="Colour every book along a gradient" aria-label="Gradient overlay" disabled value=""
+        option
+          "No gradient overlay"
+        option
+          "Gradient by date read"
+        option
+          "Gradient by publication year"
+        option
+          "Gradient by page count"
+        option
+          "Gradient by rating"
+      span.lbl
         "Library"
       button id="import"
         "Import CSV"

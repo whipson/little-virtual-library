@@ -27,6 +27,10 @@ class App {
      Held in memory only; it is not part of the saved library */
   brush=$state(null);
   flash=$state(null);
+  /* the gradient overlay: which thing the colour follows (a key of OVERLAYS, or null for none) and whether the colours are swapped.
+     A way of looking at the library, so memory only, like the brush */
+  overlay=$state(null);
+  overlayFlip=$state(false);
   /* the status line, the bookcase nearest the middle, and a restore waiting to be confirmed */
   message=$state.raw({text:''});
   bay=$state(0);

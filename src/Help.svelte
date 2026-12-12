@@ -35,6 +35,7 @@
     <li class="mouse-only">Click a shelf’s front edge to add a placard.</li>
     <li class="touch-only">Tap a shelf’s front edge to add a placard.</li>
     <li>To find a book, choose Search (the magnifying glass on a phone held upright) and type part of its title, its author, or words from both. Choose a result and the room walks to that book and opens it.<span class="mouse-only"> Pressing / opens Search too.</span></li>
+    <li>To see your library as a gradient, open the &#9776; menu and choose a gradient under View: by date read, publication year, page count or rating. Every book is washed with a colour from dark purple (lowest) through teal and green to yellow (highest), and a key under the shelves names the values. Books with nothing to place are dimmed. Swap colours reverses it; Turn off puts the books back.</li>
     <li class="mouse-only">Arrow keys walk the room.</li>
     <li class="touch-only">Swipe to walk the room.</li>
   </ul>

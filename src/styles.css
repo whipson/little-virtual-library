@@ -88,6 +88,9 @@ button:disabled:hover{background:#35271f}
 .book.pulled{transform:translateY(calc(-10px*var(--S)));box-shadow:0 0 0 2px var(--lamp);z-index:3}
 .book::after{content:"";position:absolute;inset:0;pointer-events:none}
 .book.selected{transform:translateY(calc(-7px*var(--S)))}
+/* the gradient overlay: a colour wash under the hardcover or softcover shading and the selection glow */
+.book.tinted::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:var(--tint)}
+.book.tinted::after{z-index:2}
 .book.selected::after{box-shadow:inset 0 0 0 2px var(--lamp),inset 0 0 0 100px rgba(255,207,122,.25)}
 .book.dragging{display:none}
 /* the first book snapped to the right end of a shelf: all the spare room goes before it */
@@ -121,6 +124,23 @@ button:disabled:hover{background:#35271f}
 #brush .parts2 button[aria-pressed="true"]{background:var(--lamp);color:#2a1d05;border-color:var(--lamp)}
 #brush .parts2 button[aria-pressed="true"]:hover{background:#ffd18d}
 .hint{flex:none;min-height:30px;padding:6px 16px;font-size:12px;color:var(--muted);background:var(--panel);border-top:1px solid rgba(255,255,255,.08)}
+
+/* the gradient overlay's key: sits above the message line while an overlay is on */
+#overlay{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 16px;background:var(--panel);border-top:2px solid var(--ash-d);font-size:13px}
+#overlay[hidden]{display:none}
+#overlay .what{display:flex;flex-direction:column;line-height:1.2}
+#overlay .what .dir{font-size:11px;color:var(--muted)}
+#overlay .key{flex:1 1 280px;min-width:200px;max-width:460px;padding-bottom:16px;margin:0 22px 0 14px}
+#overlay .bar{height:12px;border-radius:6px;border:1px solid rgba(255,255,255,.22)}
+#overlay .ticks{position:relative;height:0}
+#overlay .tick{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:var(--muted)}
+#overlay .tick[data-at="0"]{transform:none}
+#overlay .tick[data-at="1"]{transform:translateX(-100%)}
+#overlay .none{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+#overlay .none i{width:7px;height:16px;border-radius:1px 1px 0 0;background:#2a211c;border:1px solid rgba(255,255,255,.3)}
+#overlay .acts{display:flex;gap:6px;margin-left:auto}
+#overlay .acts button[aria-pressed="true"]{background:var(--lamp);color:#2a1d05;border-color:var(--lamp)}
+#overlay .acts button[aria-pressed="true"]:hover{background:#ffd18d}
 
 #detail,#restyle,#editor,#adder,#search{position:fixed;right:16px;bottom:44px;width:min(350px,calc(100vw - 32px));max-height:calc(100% - 140px);overflow:auto;background:var(--panel);border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 22px 56px rgba(0,0,0,.6);padding:16px;z-index:40;animation:rise .22s ease}
 #detail[hidden],#restyle[hidden],#editor[hidden],#adder[hidden],#search[hidden]{display:none}
@@ -311,6 +331,10 @@ body.drag-mouse .wall{pointer-events:none}
   #brush .parts2{flex:1 1 0;min-width:0;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
   #brush .parts2 button{flex:none}
   .hint{padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  #overlay{padding:6px max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));gap:4px 12px}
+  #overlay button{min-height:36px;white-space:nowrap}
+  #overlay .key{flex:1 1 100%;max-width:none;margin:0 20px 0 0;order:3}
+  #overlay .tick.mid{display:none}
   .cart{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
   .cart-bar{min-height:32px}
   .wall{gap:12px;padding-left:6px;padding-right:6px}

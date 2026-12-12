@@ -2,6 +2,16 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.32
+
+- New **gradient overlay**. Open the ☰ menu and, under **View**, choose **Gradient by date read**, **by publication year**, **by page count** or **by rating**. Every book is washed with a colour from a gradient laid across that one thing: dark purple for the lowest, then blue, teal and green, to yellow for the highest (a colour-blind-friendly gradient). The spines underneath stay readable, and the hardcover and softcover shading and the selection glow still sit on top
+- Books are placed on the gradient by **rank**, not by raw value: the book in the middle of your library is the middle colour. Otherwise one 380 BCE book or one 1,000-page book would stretch the scale and turn the rest the same colour. The cost is that equal steps of colour are not equal steps of date or length, so the **key** under the shelves names the real values at the lowest, the quarter points and the highest (for example `Jan 2010`, `Jul 2013`, `May 2017`, `Mar 2021`, `Sep 2024`). On a phone held upright it shows the lowest, the middle and the highest
+- **Rating** is the exception to rank: it takes only ten half-star values, so many books tie and ranking would bunch them. It is spread evenly from the lowest star count given (the first colour) to the highest (the last), so books with the same rating match, and the key reads `1★ 2★ 3★ 4★ 5★` for a library rated 1 to 5. Unrated books (blank or 0) are dimmed
+- Books with nothing to place (no date read, no publication year, no page count, no rating) are dimmed instead of coloured, and the key says how many (`1 without`). Date read understands both the CSV's `2020/01/15` and the Add book form's `2020-01-15`
+- Hovering a book names its value in the tooltip, for example `(1040 pages)` or `(Read 15 Jan 2020)`
+- **Swap colours** reverses the gradient (the key still runs lowest to highest, left to right); **Turn off** removes the overlay. It works on shelved and unshelved books alike, follows books you add, and stays on a book when you restyle it
+- It is only a way of looking: nothing is saved or synced, the library, backups and synced copies are unchanged, and the app opens with the overlay off
+
 ## v0.0.31
 
 - New **Search** button in the top bar (a magnifying glass on a phone held upright, in the second row beside Zoom). It opens a panel with a box and a scrolling list of results: type part of a title, part of an author's name, or words from both (`dickens expectations`). Every word typed has to appear in the title or the author; capitals, accents and punctuation are ignored, so `garcia marquez` finds García Márquez and `enders` finds Ender's Game. Results show the title, the author and where the book stands (bookcase and shelf, or Unshelved)
