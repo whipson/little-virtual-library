@@ -68,13 +68,29 @@ var EDPALS={
  /* black and white first, then (v0.0.31) black and white each with one colour, which is both the text and the accent (as Black with white is), so the colour is the only second colour */
  'Monochrome':[['#0e0e0e','#f8f6f0','#f8f6f0'],['#f8f6f0','#0e0e0e','#0e0e0e'],
   ['#0e0e0e','#e8232b','#e8232b'],['#0e0e0e','#d9ad3a','#d9ad3a'],['#0e0e0e','#1fb58a','#1fb58a'],['#0e0e0e','#3a7bff','#3a7bff'],['#0e0e0e','#ff8a24','#ff8a24'],['#0e0e0e','#ff4f9a','#ff4f9a'],
-  ['#f8f6f0','#d8232a','#d8232a'],['#f8f6f0','#1f4fd8','#1f4fd8'],['#f8f6f0','#0f7a4a','#0f7a4a'],['#f8f6f0','#e8590c','#e8590c'],['#f8f6f0','#e0266f','#e0266f'],['#f8f6f0','#0b7f85','#0b7f85']],
+  ['#f8f6f0','#d8232a','#d8232a'],['#f8f6f0','#1f4fd8','#1f4fd8'],['#f8f6f0','#0f7a4a','#0f7a4a'],['#f8f6f0','#e8590c','#e8590c'],['#f8f6f0','#e0266f','#e0266f'],['#f8f6f0','#0b7f85','#0b7f85'],
+  /* v0.0.34: each of those reversed, the colour as the ground */
+  ['#e8232b','#0e0e0e','#0e0e0e'],['#d9ad3a','#0e0e0e','#0e0e0e'],['#1fb58a','#0e0e0e','#0e0e0e'],['#3a7bff','#0e0e0e','#0e0e0e'],['#ff8a24','#0e0e0e','#0e0e0e'],['#ff4f9a','#0e0e0e','#0e0e0e'],
+  ['#d8232a','#f8f6f0','#f8f6f0'],['#1f4fd8','#f8f6f0','#f8f6f0'],['#0f7a4a','#f8f6f0','#f8f6f0'],['#e8590c','#f8f6f0','#f8f6f0'],['#e0266f','#f8f6f0','#f8f6f0'],['#0b7f85','#f8f6f0','#f8f6f0']],
  'Clothbound':[['#1f5f5b','#f3ead2','#e0c274'],['#6e1f2c','#f6ead6','#d9b46c'],['#1f2f5a','#f2ecdd','#c9a24d'],['#2e5236','#f1ead6','#d8b45a'],['#b9812c','#1d1608','#fff1cf'],['#6b3a5e','#f4e8ee','#e3bf7a']]
 };
-var MONONAMES=['Black with white','White with black','Black with red','Black with gold','Black with emerald','Black with cobalt','Black with orange','Black with pink','White with red','White with blue','White with green','White with orange','White with pink','White with teal'];
+var MONONAMES=['Black with white','White with black','Black with red','Black with gold','Black with emerald','Black with cobalt','Black with orange','Black with pink','White with red','White with blue','White with green','White with orange','White with pink','White with teal',
+ 'Red with black','Gold with black','Emerald with black','Cobalt with black','Orange with black','Pink with black',
+ 'Red with white','Blue with white','Green with white','Orange with white','Pink with white','Teal with white'];
 export var EDITIONS=[];
 Object.keys(EDPALS).forEach(function(g){EDPALS[g].forEach(function(p,i){EDITIONS.push({key:g==='Monochrome'?MONONAMES[i]:g+' '+(i+1),group:g,edition:true,bg:p[0],fg:p[1],ac:p[2]});});});
 PALETTES=PALETTES.concat(EDITIONS);
+/* The palette picker's headings, in the order shown. Display only: books store the key, and dealing reads PALSETS. */
+var monoHead=function(k){return /^Black with/.test(k)?'Black with colour':/^White with/.test(k)?'White with colour':/with black$/.test(k)?'Colour with black':'Colour with white';};
+var headed=function(test){return PALETTES.filter(test);};
+export var PALETTE_GROUPS=['Black with colour','Colour with black','White with colour','Colour with white'].map(function(h){
+  return [h,headed(function(p){return p.group==='Monochrome'&&monoHead(p.key)===h;})];
+}).concat([
+  ['Clothbound',headed(function(p){return p.group==='Clothbound';})],
+  ['Bold',BOLD],
+  ['Classic',headed(function(p){return !p.modern&&!p.edition&&BOLD.indexOf(p)<0;})],
+  ['Contemporary',headed(function(p){return p.modern;})]
+]);
 /* [key, name, family] */
 /* Display order only: books store the key. Typesetting says how the title is set; the author's name is its own choice (SPINE_AUTHORS). */
 var SPINE_TYPES=[['side','Sideways'],['caps','Spaced capitals'],['stacked','Stacked']];

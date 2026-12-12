@@ -96,27 +96,51 @@ details.design
       "Contemporary 4"
     button title="Shuffle palette" aria-label="Shuffle palette"
       "⟳"
-    div.chips
+    div.chips role="group" aria-label="Palettes"
+      h4
+        "Black with colour"
       button title="Black with white" aria-label="Black with white" aria-pressed="false" {background: linear-gradient(90deg, rgb(14, 14, 14) 0px, rgb(14, 14, 14) 50%, rgb(248, 246, 240) 50%, rgb(248, 246, 240) 72%, rgb(248, 246, 240) 72%)}
-      button title="White with black" aria-label="White with black" aria-pressed="false" {background: linear-gradient(90deg, rgb(248, 246, 240) 0px, rgb(248, 246, 240) 50%, rgb(14, 14, 14) 50%, rgb(14, 14, 14) 72%, rgb(14, 14, 14) 72%)}
       button title="Black with red" aria-label="Black with red" aria-pressed="false" {background: linear-gradient(90deg, rgb(14, 14, 14) 0px, rgb(14, 14, 14) 50%, rgb(232, 35, 43) 50%, rgb(232, 35, 43) 72%, rgb(232, 35, 43) 72%)}
       button title="Black with gold" aria-label="Black with gold" aria-pressed="false" {background: linear-gradient(90deg, rgb(14, 14, 14) 0px, rgb(14, 14, 14) 50%, rgb(217, 173, 58) 50%, rgb(217, 173, 58) 72%, rgb(217, 173, 58) 72%)}
       button title="Black with emerald" aria-label="Black with emerald" aria-pressed="false" {background: linear-gradient(90deg, rgb(14, 14, 14) 0px, rgb(14, 14, 14) 50%, rgb(31, 181, 138) 50%, rgb(31, 181, 138) 72%, rgb(31, 181, 138) 72%)}
       button title="Black with cobalt" aria-label="Black with cobalt" aria-pressed="false" {background: linear-gradient(90deg, rgb(14, 14, 14) 0px, rgb(14, 14, 14) 50%, rgb(58, 123, 255) 50%, rgb(58, 123, 255) 72%, rgb(58, 123, 255) 72%)}
       button title="Black with orange" aria-label="Black with orange" aria-pressed="false" {background: linear-gradient(90deg, rgb(14, 14, 14) 0px, rgb(14, 14, 14) 50%, rgb(255, 138, 36) 50%, rgb(255, 138, 36) 72%, rgb(255, 138, 36) 72%)}
       button title="Black with pink" aria-label="Black with pink" aria-pressed="false" {background: linear-gradient(90deg, rgb(14, 14, 14) 0px, rgb(14, 14, 14) 50%, rgb(255, 79, 154) 50%, rgb(255, 79, 154) 72%, rgb(255, 79, 154) 72%)}
+      h4
+        "Colour with black"
+      button title="Red with black" aria-label="Red with black" aria-pressed="false" {background: linear-gradient(90deg, rgb(232, 35, 43) 0px, rgb(232, 35, 43) 50%, rgb(14, 14, 14) 50%, rgb(14, 14, 14) 72%, rgb(14, 14, 14) 72%)}
+      button title="Gold with black" aria-label="Gold with black" aria-pressed="false" {background: linear-gradient(90deg, rgb(217, 173, 58) 0px, rgb(217, 173, 58) 50%, rgb(14, 14, 14) 50%, rgb(14, 14, 14) 72%, rgb(14, 14, 14) 72%)}
+      button title="Emerald with black" aria-label="Emerald with black" aria-pressed="false" {background: linear-gradient(90deg, rgb(31, 181, 138) 0px, rgb(31, 181, 138) 50%, rgb(14, 14, 14) 50%, rgb(14, 14, 14) 72%, rgb(14, 14, 14) 72%)}
+      button title="Cobalt with black" aria-label="Cobalt with black" aria-pressed="false" {background: linear-gradient(90deg, rgb(58, 123, 255) 0px, rgb(58, 123, 255) 50%, rgb(14, 14, 14) 50%, rgb(14, 14, 14) 72%, rgb(14, 14, 14) 72%)}
+      button title="Orange with black" aria-label="Orange with black" aria-pressed="false" {background: linear-gradient(90deg, rgb(255, 138, 36) 0px, rgb(255, 138, 36) 50%, rgb(14, 14, 14) 50%, rgb(14, 14, 14) 72%, rgb(14, 14, 14) 72%)}
+      button title="Pink with black" aria-label="Pink with black" aria-pressed="false" {background: linear-gradient(90deg, rgb(255, 79, 154) 0px, rgb(255, 79, 154) 50%, rgb(14, 14, 14) 50%, rgb(14, 14, 14) 72%, rgb(14, 14, 14) 72%)}
+      h4
+        "White with colour"
+      button title="White with black" aria-label="White with black" aria-pressed="false" {background: linear-gradient(90deg, rgb(248, 246, 240) 0px, rgb(248, 246, 240) 50%, rgb(14, 14, 14) 50%, rgb(14, 14, 14) 72%, rgb(14, 14, 14) 72%)}
       button title="White with red" aria-label="White with red" aria-pressed="false" {background: linear-gradient(90deg, rgb(248, 246, 240) 0px, rgb(248, 246, 240) 50%, rgb(216, 35, 42) 50%, rgb(216, 35, 42) 72%, rgb(216, 35, 42) 72%)}
       button title="White with blue" aria-label="White with blue" aria-pressed="false" {background: linear-gradient(90deg, rgb(248, 246, 240) 0px, rgb(248, 246, 240) 50%, rgb(31, 79, 216) 50%, rgb(31, 79, 216) 72%, rgb(31, 79, 216) 72%)}
       button title="White with green" aria-label="White with green" aria-pressed="false" {background: linear-gradient(90deg, rgb(248, 246, 240) 0px, rgb(248, 246, 240) 50%, rgb(15, 122, 74) 50%, rgb(15, 122, 74) 72%, rgb(15, 122, 74) 72%)}
       button title="White with orange" aria-label="White with orange" aria-pressed="false" {background: linear-gradient(90deg, rgb(248, 246, 240) 0px, rgb(248, 246, 240) 50%, rgb(232, 89, 12) 50%, rgb(232, 89, 12) 72%, rgb(232, 89, 12) 72%)}
       button title="White with pink" aria-label="White with pink" aria-pressed="false" {background: linear-gradient(90deg, rgb(248, 246, 240) 0px, rgb(248, 246, 240) 50%, rgb(224, 38, 111) 50%, rgb(224, 38, 111) 72%, rgb(224, 38, 111) 72%)}
       button title="White with teal" aria-label="White with teal" aria-pressed="false" {background: linear-gradient(90deg, rgb(248, 246, 240) 0px, rgb(248, 246, 240) 50%, rgb(11, 127, 133) 50%, rgb(11, 127, 133) 72%, rgb(11, 127, 133) 72%)}
+      h4
+        "Colour with white"
+      button title="Red with white" aria-label="Red with white" aria-pressed="false" {background: linear-gradient(90deg, rgb(216, 35, 42) 0px, rgb(216, 35, 42) 50%, rgb(248, 246, 240) 50%, rgb(248, 246, 240) 72%, rgb(248, 246, 240) 72%)}
+      button title="Blue with white" aria-label="Blue with white" aria-pressed="false" {background: linear-gradient(90deg, rgb(31, 79, 216) 0px, rgb(31, 79, 216) 50%, rgb(248, 246, 240) 50%, rgb(248, 246, 240) 72%, rgb(248, 246, 240) 72%)}
+      button title="Green with white" aria-label="Green with white" aria-pressed="false" {background: linear-gradient(90deg, rgb(15, 122, 74) 0px, rgb(15, 122, 74) 50%, rgb(248, 246, 240) 50%, rgb(248, 246, 240) 72%, rgb(248, 246, 240) 72%)}
+      button title="Orange with white" aria-label="Orange with white" aria-pressed="false" {background: linear-gradient(90deg, rgb(232, 89, 12) 0px, rgb(232, 89, 12) 50%, rgb(248, 246, 240) 50%, rgb(248, 246, 240) 72%, rgb(248, 246, 240) 72%)}
+      button title="Pink with white" aria-label="Pink with white" aria-pressed="false" {background: linear-gradient(90deg, rgb(224, 38, 111) 0px, rgb(224, 38, 111) 50%, rgb(248, 246, 240) 50%, rgb(248, 246, 240) 72%, rgb(248, 246, 240) 72%)}
+      button title="Teal with white" aria-label="Teal with white" aria-pressed="false" {background: linear-gradient(90deg, rgb(11, 127, 133) 0px, rgb(11, 127, 133) 50%, rgb(248, 246, 240) 50%, rgb(248, 246, 240) 72%, rgb(248, 246, 240) 72%)}
+      h4
+        "Clothbound"
       button title="Clothbound 1" aria-label="Clothbound 1" aria-pressed="false" {background: linear-gradient(90deg, rgb(31, 95, 91) 0px, rgb(31, 95, 91) 50%, rgb(243, 234, 210) 50%, rgb(243, 234, 210) 72%, rgb(224, 194, 116) 72%)}
       button title="Clothbound 2" aria-label="Clothbound 2" aria-pressed="false" {background: linear-gradient(90deg, rgb(110, 31, 44) 0px, rgb(110, 31, 44) 50%, rgb(246, 234, 214) 50%, rgb(246, 234, 214) 72%, rgb(217, 180, 108) 72%)}
       button title="Clothbound 3" aria-label="Clothbound 3" aria-pressed="false" {background: linear-gradient(90deg, rgb(31, 47, 90) 0px, rgb(31, 47, 90) 50%, rgb(242, 236, 221) 50%, rgb(242, 236, 221) 72%, rgb(201, 162, 77) 72%)}
       button title="Clothbound 4" aria-label="Clothbound 4" aria-pressed="false" {background: linear-gradient(90deg, rgb(46, 82, 54) 0px, rgb(46, 82, 54) 50%, rgb(241, 234, 214) 50%, rgb(241, 234, 214) 72%, rgb(216, 180, 90) 72%)}
       button title="Clothbound 5" aria-label="Clothbound 5" aria-pressed="false" {background: linear-gradient(90deg, rgb(185, 129, 44) 0px, rgb(185, 129, 44) 50%, rgb(29, 22, 8) 50%, rgb(29, 22, 8) 72%, rgb(255, 241, 207) 72%)}
       button title="Clothbound 6" aria-label="Clothbound 6" aria-pressed="false" {background: linear-gradient(90deg, rgb(107, 58, 94) 0px, rgb(107, 58, 94) 50%, rgb(244, 232, 238) 50%, rgb(244, 232, 238) 72%, rgb(227, 191, 122) 72%)}
+      h4
+        "Bold"
       button title="Red 1" aria-label="Red 1" aria-pressed="false" {background: linear-gradient(90deg, rgb(224, 0, 0) 0px, rgb(224, 0, 0) 50%, rgb(255, 246, 236) 50%, rgb(255, 246, 236) 72%, rgb(255, 208, 0) 72%)}
       button title="Red 2" aria-label="Red 2" aria-pressed="false" {background: linear-gradient(90deg, rgb(176, 0, 20) 0px, rgb(176, 0, 20) 50%, rgb(255, 241, 230) 50%, rgb(255, 241, 230) 72%, rgb(255, 157, 138) 72%)}
       button title="Red 3" aria-label="Red 3" aria-pressed="false" {background: linear-gradient(90deg, rgb(255, 26, 10) 0px, rgb(255, 26, 10) 50%, rgb(23, 2, 0) 50%, rgb(23, 2, 0) 72%, rgb(255, 255, 255) 72%)}
@@ -133,6 +157,8 @@ details.design
       button title="Green 2" aria-label="Green 2" aria-pressed="false" {background: linear-gradient(90deg, rgb(0, 90, 28) 0px, rgb(0, 90, 28) 50%, rgb(240, 255, 240) 50%, rgb(240, 255, 240) 72%, rgb(92, 240, 74) 72%)}
       button title="Green 3" aria-label="Green 3" aria-pressed="false" {background: linear-gradient(90deg, rgb(47, 192, 0) 0px, rgb(47, 192, 0) 50%, rgb(4, 26, 0) 50%, rgb(4, 26, 0) 72%, rgb(255, 255, 255) 72%)}
       button title="Green 4" aria-label="Green 4" aria-pressed="false" {background: linear-gradient(90deg, rgb(0, 122, 92) 0px, rgb(0, 122, 92) 50%, rgb(239, 255, 248) 50%, rgb(239, 255, 248) 72%, rgb(255, 176, 0) 72%)}
+      h4
+        "Classic"
       button title="Literary 1" aria-label="Literary 1" aria-pressed="false" {background: linear-gradient(90deg, rgb(47, 62, 70) 0px, rgb(47, 62, 70) 50%, rgb(242, 232, 207) 50%, rgb(242, 232, 207) 72%, rgb(200, 168, 106) 72%)}
       button title="Literary 2" aria-label="Literary 2" aria-pressed="false" {background: linear-gradient(90deg, rgb(123, 45, 38) 0px, rgb(123, 45, 38) 50%, rgb(246, 231, 203) 50%, rgb(246, 231, 203) 72%, rgb(217, 178, 111) 72%)}
       button title="Literary 3" aria-label="Literary 3" aria-pressed="false" {background: linear-gradient(90deg, rgb(232, 220, 196) 0px, rgb(232, 220, 196) 50%, rgb(43, 43, 43) 50%, rgb(43, 43, 43) 72%, rgb(166, 61, 47) 72%)}
@@ -194,6 +220,8 @@ details.design
       button title="Neutral 3" aria-label="Neutral 3" aria-pressed="false" {background: linear-gradient(90deg, rgb(141, 148, 154) 0px, rgb(141, 148, 154) 50%, rgb(20, 24, 27) 50%, rgb(20, 24, 27) 72%, rgb(244, 241, 234) 72%)}
       button title="Neutral 4" aria-label="Neutral 4" aria-pressed="false" {background: linear-gradient(90deg, rgb(61, 65, 69) 0px, rgb(61, 65, 69) 50%, rgb(236, 234, 228) 50%, rgb(236, 234, 228) 72%, rgb(143, 193, 181) 72%)}
       button title="Neutral 5" aria-label="Neutral 5" aria-pressed="false" {background: linear-gradient(90deg, rgb(216, 211, 200) 0px, rgb(216, 211, 200) 50%, rgb(38, 35, 30) 50%, rgb(38, 35, 30) 72%, rgb(54, 95, 125) 72%)}
+      h4
+        "Contemporary"
       button title="Contemporary 1" aria-label="Contemporary 1" aria-pressed="false" {background: linear-gradient(90deg, rgb(255, 90, 54) 0px, rgb(255, 90, 54) 50%, rgb(28, 15, 10) 50%, rgb(28, 15, 10) 72%, rgb(255, 198, 217) 72%)}
       button title="Contemporary 2" aria-label="Contemporary 2" aria-pressed="false" {background: linear-gradient(90deg, rgb(36, 56, 214) 0px, rgb(36, 56, 214) 50%, rgb(255, 244, 230) 50%, rgb(255, 244, 230) 72%, rgb(255, 138, 92) 72%)}
       button title="Contemporary 3" aria-label="Contemporary 3" aria-pressed="false" {background: linear-gradient(90deg, rgb(201, 242, 77) 0px, rgb(201, 242, 77) 50%, rgb(20, 33, 15) 50%, rgb(20, 33, 15) 72%, rgb(255, 95, 162) 72%)}

@@ -1,12 +1,11 @@
 <!-- The design choices, for one book or several. An empty value means the books differ. -->
 <script>
   import {flushSync} from 'svelte';
-  import {ALLFONTS, BOLD, EDITIONS, PALETTES, PARTS, fontGroup, fontName} from './designs.js';
+  import {ALLFONTS, PALETTE_GROUPS, PARTS, fontGroup, fontName} from './designs.js';
 
   /* values: the current choice of each part; chosen: the shared font and palette colours, if any */
   let {values, chosen, swatchesOpen=$bindable(), fontsOpen=$bindable(), onchoose, onshuffle, ontoggle=()=>{}}=$props();
   let fontList=$state();
-  const SWATCHES=EDITIONS.concat(BOLD,PALETTES.filter(p=>BOLD.indexOf(p)<0&&EDITIONS.indexOf(p)<0));
 
   const chip=p=>'background:linear-gradient(90deg,'+p.bg+' 0 50%,'+p.fg+' 50% 72%,'+p.ac+' 72%)';
   const face=f=>'font-family:"'+fontName(f)+'";font-weight:'+f.w;
@@ -67,9 +66,12 @@
     <button data-act="swatches" class="pal" aria-expanded={swatchesOpen} onclick={()=>{ontoggle();swatchesOpen=!swatchesOpen;}}>{#if values.pal}<i style={chip(chosen)}></i>{/if}{values.pal||'Mixed'}</button>
     {@render shuffleButton('pal','palette')}
     {#if swatchesOpen}
-      <div class="chips">
-        {#each SWATCHES as p}
-          <button data-pal={p.key} title={p.key} aria-label={p.key} aria-pressed={p.key===values.pal} style={chip(p)} onclick={()=>onchoose('pal',p.key)}></button>
+      <div class="chips" role="group" aria-label="Palettes">
+        {#each PALETTE_GROUPS as [heading,palettes]}
+          <h4>{heading}</h4>
+          {#each palettes as p}
+            <button data-pal={p.key} title={p.key} aria-label={p.key} aria-pressed={p.key===values.pal} style={chip(p)} onclick={()=>onchoose('pal',p.key)}></button>
+          {/each}
         {/each}
       </div>
     {/if}

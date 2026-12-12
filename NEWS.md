@@ -2,6 +2,11 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.34
+
+- Twelve **reversed palettes**: every black or white palette with a colour now comes the other way round too (Red with black, Blue with white and so on), with the colour as the cover and spine
+- The palette picker is grouped under **headings**: Black with colour, Colour with black, White with colour, Colour with white, Clothbound, Bold, Classic and Contemporary. No book changes its colours
+
 ## v0.0.33
 
 - **Edit details**: open a book and choose Edit details to change its title, author, page count, publication year, date read or rating. The book stays where it is and keeps its design; a new page count changes its width, and if it no longer fits its shelf it moves to Unshelved. Edits are saved with the layout, so they are included in backups and sync and survive importing the CSV again (where you have changed a field, your value wins over the CSV's). The CSV itself is not changed. Editing is not covered by Undo, and an older copy of the app would drop the edits when it re-saves

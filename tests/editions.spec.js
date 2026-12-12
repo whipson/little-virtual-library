@@ -27,16 +27,25 @@ test('new design parts and options are offered', async ({page}) => {
   expect(PALETTES.filter(p => p.group === 'Clothbound')).toHaveLength(6);
 });
 
-test('fourteen black and white palettes: new ones can be chosen, and the first two keep their places (v0.0.31)', async ({page}) => {
+test('black and white palettes and their reverses: all can be chosen, and earlier ones keep their places (v0.0.34)', async ({page}) => {
   const mono = PALETTES.filter(p => p.group === 'Monochrome');
   expect(mono.map(p => p.key).slice(0, 2)).toEqual(['Black with white', 'White with black']);
   expect(mono.map(p => p.key)).toEqual([
     'Black with white', 'White with black', 'Black with red', 'Black with gold', 'Black with emerald', 'Black with cobalt', 'Black with orange', 'Black with pink',
-    'White with red', 'White with blue', 'White with green', 'White with orange', 'White with pink', 'White with teal']);
+    'White with red', 'White with blue', 'White with green', 'White with orange', 'White with pink', 'White with teal',
+    'Red with black', 'Gold with black', 'Emerald with black', 'Cobalt with black', 'Orange with black', 'Pink with black',
+    'Red with white', 'Blue with white', 'Green with white', 'Orange with white', 'Pink with white', 'Teal with white']);
+  /* each reverse swaps the two colours of its partner */
+  for (const p of mono.slice(2, 14)) {
+    const [ground, colour] = p.key.split(' with ');
+    const name = colour[0].toUpperCase() + colour.slice(1) + ' with ' + ground.toLowerCase();
+    const back = mono.find(q => q.key === name);
+    expect([back.bg, back.fg]).toEqual([p.fg, p.bg]);
+  }
   expect(new Set(PALETTES.map(p => p.key)).size).toBe(PALETTES.length);
-  /* the ground is black or white; every text and accent colour differs from it */
+  /* one of the two colours is always black or white */
   for (const p of mono) {
-    expect(['#0e0e0e', '#f8f6f0']).toContain(p.bg);
+    expect([p.bg, p.fg].some(c => ['#0e0e0e', '#f8f6f0'].includes(c))).toBe(true);
     /* two colours only: the ground and one other, used for the text and the accent alike */
     expect(p.fg).toBe(p.ac);
     expect(p.fg).not.toBe(p.bg);
@@ -45,6 +54,8 @@ test('fourteen black and white palettes: new ones can be chosen, and the first t
   await book(page, ids[0]).click();
   await page.locator('#detail summary').click();
   await page.locator('#detail [data-act="swatches"]').click();
+  await expect(page.locator('#detail .chips h4')).toHaveText(['Black with colour', 'Colour with black', 'White with colour', 'Colour with white', 'Clothbound', 'Bold', 'Classic', 'Contemporary']);
+  await expect(page.locator('#detail .chips button')).toHaveCount(PALETTES.length);
   for (const p of mono) await expect(page.locator(`[data-pal="${p.key}"]`)).toBeVisible();
   await page.locator('[data-pal="Black with cobalt"]').click();
   await expect(page.locator('#detail [data-act="swatches"]')).toContainText('Black with cobalt');
