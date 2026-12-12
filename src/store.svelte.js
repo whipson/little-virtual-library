@@ -64,7 +64,7 @@ class App {
 export var app=new App();
 
 /* the layout: where everything stands, and each book's choices */
-export var state=$state({cases:[],cart:[],variants:{},formats:{},heights:{},sizes:{},gaps:{},designs:{},edits:{}});
+export var state=$state({cases:[],cart:[],variants:{},formats:{},heights:{},sizes:{},gaps:{},textures:{},designs:{},edits:{}});
 
 /* a plain copy, with no reactive wrappers */
 export function plain(value){return $state.snapshot(value);}

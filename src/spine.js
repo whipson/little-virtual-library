@@ -1,3 +1,4 @@
+import {isTexture, textureFor} from './textures.js';
 import {GAP_DEFAULT, GAP_STEPS, TEXT_DEFAULT, TEXT_SIZES} from './constants.js';
 import {clothUrl} from './editions.js';
 import {look, readable, typeset} from './look.js';
@@ -18,6 +19,9 @@ function markCss(type,color,u){
 }
 /* softcover unless the book has been marked as a hardcover */
 export function formatOf(b){return state.formats[b.id]==='hard'?'hard':'soft';}
+export function textureOf(b){return textureFor(formatOf(b),state.textures[b.id]);}
+/* only a chosen surface gets a class: the usual one needs none */
+export function textureClass(b){return isTexture(textureOf(b))?'tex-'+textureOf(b):'';}
 /* the height chosen for a book, or its generated one */
 export function heightOf(b){return state.heights[b.id]||b.h;}
 /* the text size step chosen for a book (the middle one if none), and what it multiplies the type by */

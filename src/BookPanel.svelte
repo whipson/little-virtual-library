@@ -1,5 +1,5 @@
 <script>
-  import {canNudge, changeShelf, commitGap, commitHeight, commitSize, nudge, previewGap, previewHeight, previewSize, resetDesign, resetGap, resetHeight, resetSize, setDesign, setFormat, shelveAnywhere, snap} from './actions.js';
+  import {canNudge, changeShelf, commitGap, commitHeight, commitSize, nudge, previewGap, previewHeight, previewSize, resetDesign, resetGap, resetHeight, resetSize, setDesign, setFormat, setTexture, shelveAnywhere, snap} from './actions.js';
   import {removeAdded} from './adding.js';
   import {stars, year} from './books.js';
   import {MAX_H, MIN_H} from './constants.js';
@@ -15,9 +15,11 @@
   import HeightSlider from './HeightSlider.svelte';
   import TextSizeSlider from './TextSizeSlider.svelte';
   import GapSlider from './GapSlider.svelte';
-  import {coverTakesGap, formatOf, gapOf, heightOf, sizeOf, spineTakesGap} from './spine.js';
+  import {coverTakesGap, formatOf, gapOf, heightOf, sizeOf, spineTakesGap, textureOf} from './spine.js';
   /* renamed: a variable called `state` would clash with the $state rune */
   import {app, state as layout} from './store.svelte.js';
+
+  import {TEXTURES} from './textures.js';
 
   const FORMATS=[['hard','Hardcover'],['soft','Softcover']];
 
@@ -97,6 +99,12 @@
         {#each FORMATS as [key,name]}
           <button data-act={key} aria-pressed={formatOf(book)===key} onclick={()=>act(key)}>{name}</button>
         {/each}
+      </div>
+      <div class="format texture">
+        <label for="d-texture">Texture</label>
+        <select id="d-texture" value={textureOf(book)} onchange={e=>{app.confirmRemove=false;setTexture(book.id,e.currentTarget.value);render();}}>
+          {#each TEXTURES[formatOf(book)] as [key,name]}<option value={key}>{name}</option>{/each}
+        </select>
       </div>
       <HeightSlider value={heightOf(book)} canReset={!!layout.heights[book.id]} onslide={slide} oncommit={commitHeight} onreset={()=>act('autoh')}/>
       <TextSizeSlider value={sizeOf(book)} canReset={layout.sizes[book.id]!=null} onslide={i=>{previewSize(book.id,i);render();}} oncommit={commitSize} onreset={()=>act('autotext')}/>

@@ -1,6 +1,6 @@
 import {editionArt} from './editions.js';
 import {look} from './look.js';
-import {formatOf, gapStep, textScale} from './spine.js';
+import {formatOf, gapStep, textScale, textureClass} from './spine.js';
 import {state} from './store.svelte.js';
 import {esc, hash, rng} from './util.js';
 
@@ -67,7 +67,8 @@ export function coverHTML(b){
   var caStyle=[];if(sc!==1)caStyle.push('font-size:'+(win?7:type==='left'?9:8)*sc+'px');if(caBottom!=null)caStyle.push('bottom:'+caBottom+'%');
   var ink=win?';color:'+L.bg:type==='band'?';background:'+L.fg+';color:'+L.bg:type==='label'?';background:'+L.bg+';border-color:'+L.ac:'';
   var words=type==='stacked'?t.split(' ').map(esc).join('<br>'):esc(t);
+  var grain=textureClass(b)?'<i class="grain '+textureClass(b)+'"></i>':'';
   return '<div class="vol '+formatOf(b)+' set-'+type+(win?' window':fam==='e'&&pat>0?' cloth':'')+'"><div class="board" style="background:'+L.bg+'"></div><div class="leaves"></div><div class="cover" style="background:'+L.bg+';color:'+L.fg+'"><svg viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">'+art+'</svg>'+
     '<div class="ct"'+(maxAttr||(win?' data-max=".3"':''))+' style="font-family:'+f.name+';font-weight:'+f.w+';font-size:'+fs+'px'+ink+(ctTop!=null?';top:'+ctTop+'%':'')+'">'+words+'</div>'+
-    '<div class="ca"'+(caStyle.length?' style="'+caStyle.join(';')+'"':'')+'><span style="background:'+(win?L.fg+';color:'+L.bg:L.bg)+'">'+esc(b.author)+'</span></div></div></div>';
+    '<div class="ca"'+(caStyle.length?' style="'+caStyle.join(';')+'"':'')+'><span style="background:'+(win?L.fg+';color:'+L.bg:L.bg)+'">'+esc(b.author)+'</span></div>'+grain+'</div></div>';
 }

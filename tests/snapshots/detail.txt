@@ -46,6 +46,14 @@ aside id="detail" role="dialog" aria-label="Book details"
       "Hardcover"
     button aria-pressed="true" data-act="soft"
       "Softcover"
+  div.format.texture
+    label
+      "Texture"
+    select id="d-texture" value="matte"
+      option
+        "Matte"
+      option
+        "Glossy"
   div.height
     label
       "Height"

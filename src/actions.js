@@ -8,6 +8,7 @@ import {arrange, hasRoom, keepOnShelf, layoutData, loadSaved, locate, newCase, p
 import {styleOf} from './materials.js';
 import {SORTS, byAuthor} from './sorting.js';
 import {app, state} from './store.svelte.js';
+import {textureValue} from './textures.js';
 
 /* ---------- loading ---------- */
 /* At start-up: the books kept in this browser, then their layout. Returns a message if something failed. */
@@ -90,7 +91,7 @@ export function removeBook(id){
   app.added=app.added.filter(function(o){return titleKey(o)!==titleKey(b.rec);});
   delete state.edits[id];delete state.edits[b.key];
   keepAdded();takeOut(id);delete app.selected[id];if(app.anchor===id)app.anchor=null;
-  [state.variants,state.formats,state.heights,state.sizes,state.gaps,state.designs].forEach(function(m){delete m[id];});
+  [state.variants,state.formats,state.heights,state.sizes,state.gaps,state.textures,state.designs].forEach(function(m){delete m[id];});
   app.undoStack.forEach(function(u){
     function other(x){return x!==id;}
     if(u.choices){u.choices=u.choices.filter(function(x){return x.id!==id;});return;}
@@ -240,6 +241,7 @@ export function undo(){
 
 /* ---------- one book's choices (not covered by Undo) ---------- */
 export function setFormat(id,format){state.formats[id]=format;save();}
+export function setTexture(id,key){var v=textureValue(key);if(v)state.textures[id]=v;else delete state.textures[id];save();}
 /* while the slider moves; commitHeight saves where it stops */
 export function previewHeight(id,height){state.heights[id]=height;}
 export function commitHeight(){save();}
@@ -296,18 +298,24 @@ function keepChange(before){
   save();
 }
 export function setFormats(ids,format){keepChange(setEach(ids,'formats',null,format));}
+export function setTextures(ids,key){keepChange(setEach(ids,'textures',null,textureValue(key)));}
 export function setDesigns(ids,part,value){keepChange(setEach(ids,'designs',part,value));}
 export function resetDesigns(ids){
   var before=[];
   ids.forEach(function(id){Object.keys(state.designs[id]||{}).forEach(function(part){before=before.concat(setEach([id],'designs',part,null));});});
   keepChange(before);
 }
-/* Give every book in ids a copied style: {designs:{part:value}, format, height, size, gap}, where a missing
+/* Give every book in ids a copied style: {designs:{part:value}, format, texture, textureFormat, height, size, gap}, where a missing
    format, height or size is left alone. One Undo step. Returns how many books actually changed. */
 export function applyStyle(ids,style){
   var before=[];
   Object.keys(style.designs).forEach(function(part){before=before.concat(setEach(ids,'designs',part,style.designs[part]));});
   if(style.format)before=before.concat(setEach(ids,'formats',null,style.format));
+  /* a texture belongs to a format, so it only goes to books that are (now) that format */
+  if(style.texture){
+    var same=ids.filter(function(id){return (state.formats[id]==='hard'?'hard':'soft')===style.textureFormat;});
+    before=before.concat(setEach(same,'textures',null,textureValue(style.texture)));
+  }
   if(style.height!=null)before=before.concat(setEach(ids,'heights',null,style.height));
   if(style.size!=null)before=before.concat(setEach(ids,'sizes',null,sizeValue(style.size)));
   if(style.gap!=null)before=before.concat(setEach(ids,'gaps',null,gapValue(style.gap)));

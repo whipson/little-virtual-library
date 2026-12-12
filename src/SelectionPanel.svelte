@@ -1,6 +1,6 @@
 <!-- Styling every selected book at once. Each control changes only its own part; Undo covers it. -->
 <script>
-  import {commitGaps, commitHeights, commitSizes, previewGaps, previewHeights, previewSizes, resetDesigns, resetGaps, resetHeights, resetSizes, setDesigns, setFormats} from './actions.js';
+  import {commitGaps, commitHeights, commitSizes, previewGaps, previewHeights, previewSizes, resetDesigns, resetGaps, resetHeights, resetSizes, setDesigns, setFormats, setTextures} from './actions.js';
   import {giveStyle} from './brush.js';
   import DesignParts from './DesignParts.svelte';
   import {shuffled} from './designs.js';
@@ -10,9 +10,11 @@
   import {look, partValues} from './look.js';
   import {render} from './render.js';
   import {closeStyling, selection} from './selection.js';
-  import {coverTakesGap, formatOf, gapOf, heightOf, sizeOf, spineTakesGap} from './spine.js';
+  import {coverTakesGap, formatOf, gapOf, heightOf, sizeOf, spineTakesGap, textureOf} from './spine.js';
   /* renamed: a variable called `state` would clash with the $state rune */
   import {app, state as layout} from './store.svelte.js';
+
+  import {TEXTURES} from './textures.js';
 
   const FORMATS=[['hard','Hardcover'],['soft','Softcover']];
   let swatchesOpen=$state(false), fontsOpen=$state(false);
@@ -33,6 +35,7 @@
     return {font:values.font?first.font:null,bg:first.bg,fg:first.fg,ac:first.ac};
   });
   let format=$derived(shared(books.map(formatOf)));
+  let texture=$derived(shared(books.map(textureOf)));
   let height=$derived(shared(books.map(heightOf)));
   let textSize=$derived(shared(books.map(sizeOf)));
   let gap=$derived(shared(books.map(gapOf)));
@@ -57,6 +60,14 @@
       {#each FORMATS as [key,name]}
         <button data-act={key} aria-pressed={format===key} onclick={()=>{setFormats(ids,key);render();}}>{name}</button>
       {/each}
+    </div>
+    <div class="format texture">
+      <label for="s-texture">Texture</label>
+      <select id="s-texture" value={format?texture:''} disabled={!format} title={format?null:'Textures depend on the format: choose Hardcover or Softcover first'}
+        onchange={e=>{setTextures(ids,e.currentTarget.value);render();}}>
+        {#if !format||!texture}<option value="" disabled>Mixed</option>{/if}
+        {#if format}{#each TEXTURES[format] as [key,name]}<option value={key}>{name}</option>{/each}{/if}
+      </select>
     </div>
     <HeightSlider value={height||heightOf(books[0])} note={height?'':'Mixed'} canReset={books.some(b=>layout.heights[b.id])}
       onslide={h=>previewHeights(ids,h)} oncommit={()=>{commitHeights();render();}} onreset={()=>{resetHeights(ids);render();}}/>

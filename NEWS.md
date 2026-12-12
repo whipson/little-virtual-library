@@ -2,6 +2,10 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.35
+
+- **Texture**: a new choice under Format in a book's details and in Style N books. Hardcovers offer Smooth, Cloth, Linen and Leather; softcovers offer Matte and Glossy. Smooth and Matte are how books already looked, so no book changes until you choose. The texture shows on the spine and the cover and works with any palette. A book remembers its choice if you switch format and back. The style brush has a Texture chip, which gives the texture only to books of the matching format. Textures are saved with the layout, so they are in backups and sync; an older copy of the app would drop them when it re-saves
+
 ## v0.0.34
 
 - Twelve **reversed palettes**: every black or white palette with a colour now comes the other way round too (Red with black, Blue with white and so on), with the colour as the cover and spine
