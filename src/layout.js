@@ -2,6 +2,7 @@ import {DESIGNS_V, FILL, GAP_DEFAULT, GAP_STEPS, MAX_H, MIN_H, OLD_STORE, STORE,
 import {PARTS, isOption} from './designs.js';
 import {styleOf} from './materials.js';
 import {byAuthor} from './sorting.js';
+import {FIELDS, buildBooks, setBooks} from './books.js';
 import {app, hooks, plain, state} from './store.svelte.js';
 
 /* shelf placards: {r: shelf, slot: 0 left, 1 centre, 2 right, text} on a bookcase */
@@ -70,7 +71,10 @@ function copyPlaces(){return JSON.parse(JSON.stringify({cases:state.cases,cart:s
 export function snapshot(){app.undoStack.push(copyPlaces());if(app.undoStack.length>30)app.undoStack.shift();}
 export function layoutData(){
   var keys={};app.books.forEach(function(b){keys[b.id]=b.key;});
-  return plain({cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,sizes:state.sizes,gaps:state.gaps,designs:state.designs,designsV:DESIGNS_V,keys:keys});
+  var data={cases:state.cases,cart:state.cart,variants:state.variants,formats:state.formats,heights:state.heights,sizes:state.sizes,gaps:state.gaps,designs:state.designs,designsV:DESIGNS_V,keys:keys};
+  /* stored only when a book has been edited, so libraries without edits save as before */
+  if(Object.keys(state.edits).length)data.edits=state.edits;
+  return plain(data);
 }
 export function save(){if(!app.books.length)return;try{localStorage.setItem(STORE,JSON.stringify(layoutData()));}catch(e){hooks.saveFailed();return;}hooks.saved();}
 export function isLayout(d){return !!d&&(Array.isArray(d.cases)||Array.isArray(d.shelves));}
@@ -102,10 +106,23 @@ function upgradeDesign(d){
   else if(!t&&full){o.spineType='side';o.spineAuthor='full';}
   return o;
 }
+/* Saved edits: text values for the known fields only, and never an empty title or author. */
+function readEdits(saved){
+  var out={};
+  Object.keys(saved||{}).forEach(function(id){
+    var e={};
+    FIELDS.forEach(function(f){var v=saved[id]&&saved[id][f];if(typeof v==='string'&&(v||(f!=='Title'&&f!=='Author')))e[f]=v;});
+    if(Object.keys(e).length)out[id]=e;
+  });
+  return out;
+}
 /* Fit a saved layout to the current book list: keep what still exists, send the rest to the cart. */
 export function restore(saved){
   app.undoStack=[];
   state.cases=[];state.cart=[];state.variants={};state.formats={};state.heights={};state.sizes={};state.gaps={};state.designs={};
+  /* edits first: page counts set the widths the shelves are filled by */
+  state.edits=readEdits(saved&&saved.edits);
+  setBooks(buildBooks(app.csvRows));
   if(!saved){arrange(app.books.slice().sort(byAuthor));return;}
   var byKey={};app.books.forEach(function(b){byKey[b.key]=b.id;});
   function now(old){return app.byId[old]?old:byKey[(saved.keys||{})[old]];}

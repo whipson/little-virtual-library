@@ -64,6 +64,11 @@ button:disabled:hover{background:#35271f}
 .body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
   background:radial-gradient(ellipse 80% 55% at 50% 0,rgba(255,184,100,.16),rgba(255,184,100,0) 100%),linear-gradient(90deg,rgba(35,14,2,.22),rgba(35,14,2,0) 16%,rgba(35,14,2,0) 84%,rgba(35,14,2,.22)),linear-gradient(rgba(35,14,2,0) 55%,rgba(35,14,2,.2))}
 .shelf .books{box-shadow:inset 0 14px 18px -10px rgba(20,8,2,.55)}
+/* depth: one see-through layer over each row, shading the books under the board above and where they meet the shelf.
+   One element a shelf, not one a book, and no filter or blur, so dragging is no heavier. A pulled-out book stands above it. */
+.shelf::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(214px*var(--S));z-index:1;pointer-events:none;
+  background:linear-gradient(rgba(20,8,2,.62),rgba(20,8,2,.28) calc(26px*var(--S)),rgba(20,8,2,0) calc(58px*var(--S))),
+    linear-gradient(0deg,rgba(20,8,2,.66),rgba(20,8,2,.24) calc(6px*var(--S)),rgba(20,8,2,0) calc(18px*var(--S)))}
 /* placards: three equal slots hanging from the front edge of each shelf board, below the books */
 .slot{position:absolute;z-index:2;top:calc(214px*var(--S));height:calc(16px*var(--S));width:calc(100%/3);display:flex;justify-content:center;align-items:stretch}
 .slot>*{font:400 calc(13px*var(--S))/1 var(--display);border-radius:2px;padding:0 calc(8px*var(--S))}
@@ -82,7 +87,7 @@ button:disabled:hover{background:#35271f}
 .placard.ghost{position:fixed;z-index:60;pointer-events:none;overflow:hidden;white-space:nowrap;color:#2a1d05;background:#fbf3dc;border:1px solid #7d6130;border-radius:2px;text-align:center;box-shadow:0 10px 18px rgba(0,0,0,.5)}
 .floor{flex:none;height:calc(26px*var(--S));background:repeating-linear-gradient(90deg,#4a3123 0 calc(120px*var(--S)),#38251a calc(120px*var(--S)) calc(122px*var(--S))),#38251a;box-shadow:inset 0 14px 14px -8px rgba(0,0,0,.6)}
 
-.book{position:relative;flex:none;overflow:hidden;border-radius:3px 3px 1px 1px;box-shadow:1px 0 3px rgba(20,8,2,.35);cursor:grab;transition:transform .16s ease;touch-action:manipulation}
+.book{position:relative;flex:none;overflow:hidden;border-radius:3px 3px 1px 1px;box-shadow:-3px 0 6px -1px rgba(20,8,2,.6),3px 0 7px rgba(20,8,2,.5);cursor:grab;transition:transform .16s ease;touch-action:manipulation}
 .book span{text-orientation:sideways}
 .book:hover{transform:translateY(calc(-4px*var(--S)))}
 .book.pulled{transform:translateY(calc(-10px*var(--S)));box-shadow:0 0 0 2px var(--lamp);z-index:3}

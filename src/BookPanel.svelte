@@ -5,6 +5,7 @@
   import {MAX_H, MIN_H} from './constants.js';
   import {coverHTML} from './cover.js';
   import {shuffled} from './designs.js';
+  import {screen} from './screen.js';
   import DesignParts from './DesignParts.svelte';
   import {closeDetail} from './detail.js';
   import {caseName, locate, rightOf} from './layout.js';
@@ -116,6 +117,7 @@
         {:else}
           <button data-act="place" onclick={()=>act('place')}>Put on a shelf</button>
         {/if}
+        <button data-act="edit" onclick={()=>screen.adder.edit(book.id)}>Edit details</button>
         <button data-act="copy" title="Copy this book's style, then tap other books to give it to them" onclick={()=>copyStyle(book.id)}>Copy style</button>
         <button data-act="dealt" disabled={!layout.designs[book.id]} onclick={()=>act('dealt')}>Undo design choices</button>
         {#if book.added}

@@ -2,7 +2,7 @@
   Every change to the library goes through here, and each one saves what it changed.
   Nothing in this file touches the page: callers redraw afterwards.
 */
-import {buildBooks, readRecords, setBooks, titleKey} from './books.js';
+import {FIELDS, buildBooks, readRecords, setBooks, titleKey} from './books.js';
 import {ADDED, CART_PREF, DATA, GAP_DEFAULT, OLD_STORE, STORE, TEXT_DEFAULT} from './constants.js';
 import {arrange, hasRoom, keepOnShelf, layoutData, loadSaved, locate, newCase, placardAt, restore, rightOf, save, setRight, snapshot, takeOut, usedUnits} from './layout.js';
 import {styleOf} from './materials.js';
@@ -67,7 +67,8 @@ export function restoreBackup(b,beforeSwap){
 function keepAdded(){try{localStorage.setItem(ADDED,JSON.stringify(app.added));return true;}catch(e){return false;}}
 /* Returns null for a duplicate; otherwise the new book's id and whether the browser could keep it. */
 export function addBook(o){
-  if(app.books.some(function(b){return titleKey({Title:b.title,Author:b.author})===titleKey(o);}))return null;
+  /* a duplicate of a book as it reads now, or as it first came in */
+  if(app.books.some(function(b){return titleKey({Title:b.title,Author:b.author})===titleKey(o)||titleKey(b.rec)===titleKey(o);}))return null;
   /* write dates the way the CSV does */
   if(app.csvRows.some(function(r){return /^\d{4}\//.test(r['Date Read']);}))o['Date Read']=o['Date Read'].replace(/-/g,'/');
   var had={};app.books.forEach(function(b){had[b.id]=1;});
@@ -86,7 +87,8 @@ export function addBook(o){
 }
 export function removeBook(id){
   var b=app.byId[id];
-  app.added=app.added.filter(function(o){return titleKey(o)!==titleKey({Title:b.title,Author:b.author});});
+  app.added=app.added.filter(function(o){return titleKey(o)!==titleKey(b.rec);});
+  delete state.edits[id];delete state.edits[b.key];
   keepAdded();takeOut(id);delete app.selected[id];if(app.anchor===id)app.anchor=null;
   [state.variants,state.formats,state.heights,state.sizes,state.gaps,state.designs].forEach(function(m){delete m[id];});
   app.undoStack.forEach(function(u){
@@ -98,6 +100,40 @@ export function removeBook(id){
   setBooks(buildBooks(app.csvRows));
   if(app.books.length)save();
   else{state.cases=[];state.cart=[];app.undoStack=[];try{localStorage.removeItem(STORE);}catch(e){}}
+}
+
+/* ---------- editing a book's details (not covered by Undo) ---------- */
+/* How a value is compared and filled into the form: dates with dashes, numbers plainly, "not rated" as empty. */
+export function fieldValue(field,v){
+  v=String(v==null?'':v).replace(/\s+/g,' ').trim();
+  if(field==='Date Read')return v.replace(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/,function(m,y,mo,d){return y+'-'+mo.padStart(2,'0')+'-'+d.padStart(2,'0');});
+  if(field==='Title'||field==='Author')return v;
+  var n=parseFloat(v);
+  return !isFinite(n)||(n===0&&field!=='Publication Year')?'':String(n);
+}
+/* o holds the form's values. Only what differs from the record as it came is kept.
+   Returns null if another book already has that title and author; otherwise whether the book had to leave its shelf. */
+export function editBook(id,o){
+  var b=app.byId[id];
+  if(app.books.some(function(x){return x.id!==id&&titleKey({Title:x.title,Author:x.author})===titleKey(o);}))return null;
+  var edit={};
+  FIELDS.forEach(function(f){
+    var v=fieldValue(f,o[f]);
+    var was=fieldValue(f,b.rec[f]);
+    /* a date written some other way cannot be shown in the form, so leaving the box empty keeps it */
+    if(v===was||(f==='Date Read'&&!v&&was&&!/^\d{4}-\d{2}-\d{2}$/.test(was)))return;
+    /* write dates the way the CSV does */
+    if(f==='Date Read'&&app.csvRows.some(function(r){return /^\d{4}\//.test(r['Date Read']);}))v=v.replace(/-/g,'/');
+    edit[f]=v;
+  });
+  delete state.edits[b.key];
+  if(Object.keys(edit).length)state.edits[id]=edit;else delete state.edits[id];
+  setBooks(buildBooks(app.csvRows));
+  /* a longer book is wider: if its shelf can no longer hold it, it goes to the front of Unshelved */
+  var at=locate(id),moved=!!at&&usedUnits(state.cases[at.c].shelves[at.r])>state.cases[at.c].width+.01;
+  if(moved){takeOut(id);state.cart.unshift(id);}
+  save();
+  return {moved:moved};
 }
 
 /* ---------- moving books ---------- */

@@ -2,6 +2,11 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.33
+
+- **Edit details**: open a book and choose Edit details to change its title, author, page count, publication year, date read or rating. The book stays where it is and keeps its design; a new page count changes its width, and if it no longer fits its shelf it moves to Unshelved. Edits are saved with the layout, so they are included in backups and sync and survive importing the CSV again (where you have changed a field, your value wins over the CSV's). The CSV itself is not changed. Editing is not covered by Undo, and an older copy of the app would drop the edits when it re-saves
+- Books have a bit more **depth on the shelf**: a soft shade falls from the board above across the tops of the books, a thin shadow grounds them where they meet the shelf, and each casts a faint shadow on its neighbours, which shows most where a tall book stands beside a short one. It is only how the shelves are drawn: saved libraries, backups and synced copies are unchanged
+
 ## v0.0.32
 
 - New **gradient overlay**. Open the ☰ menu and, under **View**, choose **Gradient by date read**, **by publication year**, **by page count** or **by rating**. Every book is washed with a colour from a gradient laid across that one thing: dark purple for the lowest, then blue, teal and green, to yellow for the highest (a colour-blind-friendly gradient). The spines underneath stay readable, and the hardcover and softcover shading and the selection glow still sit on top

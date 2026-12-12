@@ -13,6 +13,7 @@ Choose **Add book** to enter one by hand, or **Import CSV** from the ☰ menu. R
 
 - `Spine Title` goes on spines and covers; `Title` shows in the book details.
 - Half-star ratings are supported, negative years show as BCE, and a blank page count gets the median width.
+- **Edit details**, in a book's panel, changes what Add book asks for. Your changes are kept over the CSV's values when you import again.
 - **Add book** needs a title and author; the other fields are optional. If a later CSV has the same title and author, the CSV's version replaces the hand-added one.
 - The first import shelves everything by author. Later imports keep your arrangement and put new books in the unshelved section.
 - Don't commit your CSV or backup files.

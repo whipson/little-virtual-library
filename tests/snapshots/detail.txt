@@ -334,6 +334,8 @@ aside id="detail" role="dialog" aria-label="Book details"
       "Shelf ↑"
     button data-act="down"
       "Shelf ↓"
+    button data-act="edit"
+      "Edit details"
     button title="Copy this book's style, then tap other books to give it to them" data-act="copy"
       "Copy style"
     button data-act="dealt" disabled

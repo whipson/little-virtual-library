@@ -1,4 +1,4 @@
-import {app} from './store.svelte.js';
+import {app, state} from './store.svelte.js';
 import {hash, rng} from './util.js';
 
 function parseCSV(t){
@@ -26,7 +26,10 @@ export function readRecords(text){
   return rows.map(function(r){var o={};head.forEach(function(h,i){o[h]=(r[i]||'').trim();});return o;});
 }
 export function titleKey(o){return norm(o.Title)+'|'+norm(o.Author);}
-/* The CSV rows, then any hand-added book the CSV does not have yet. */
+/* The details that can be edited: the ones the Add book form asks for. */
+export var FIELDS=['Title','Author','Publication Year','Page Count','Date Read','Star Rating'];
+/* The CSV rows, then any hand-added book the CSV does not have yet.
+   Edits are laid over each record. A book keeps the id and key of the record as it came, so it stays where it is, looking as it did. */
 export function buildBooks(csv){
   var inCSV={};csv.forEach(function(o){inCSV[titleKey(o)]=1;});
   var mine=app.added.filter(function(o){return !inCSV[titleKey(o)];});
@@ -37,12 +40,16 @@ export function buildBooks(csv){
   var seen={};
   function unique(k){seen[k]=(seen[k]||0)+1;return seen[k]>1?k+'#'+seen[k]:k;}
   return recs.map(function(o,i){
-    var key=unique('t:'+norm(o.Title)+'|'+norm(o.Author)), pages=num(o['Page Count']);
+    var key=unique('t:'+norm(o.Title)+'|'+norm(o.Author)), id=o['Book Id']?'g:'+o['Book Id']:key;
+    /* a hand-added book that later arrives in the CSV gains a Book Id: its edits are still under the key */
+    var rec=o, edit=state.edits[id]||state.edits[key];
+    if(edit)o=Object.assign({},rec,edit);
+    var pages=num(o['Page Count']);
     if(!(pages>0))pages=null;
     var r=rng(hash(key+'size'));
     return {
-      id:o['Book Id']?'g:'+o['Book Id']:key, key:key, added:i>=csv.length,
-      title:o.Title, spine:o['Spine Title']||o.Title, author:o.Author,
+      id:id, key:key, added:i>=csv.length, rec:rec,
+      title:o.Title, spine:(edit&&edit.Title?'':o['Spine Title'])||o.Title, author:o.Author,
       pub:num(o['Publication Year']), pages:pages, sizePages:pages||median,
       read:o['Date Read'], rating:num(o['Star Rating']),
       w:Math.round((11+(pages||median)*.052)*2)/2,
