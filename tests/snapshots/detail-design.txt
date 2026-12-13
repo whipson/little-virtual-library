@@ -345,6 +345,23 @@ details.design
           "Clothbound foliage"
         option
           "Windowed library"
+      optgroup
+        option
+          "Floral"
+        option
+          "Trees"
+        option
+          "Female bust"
+        option
+          "Male bust"
+        option
+          "Flower"
+        option
+          "Crescent moon"
+        option
+          "Starry"
+        option
+          "Eagle"
     button title="Shuffle spine motif" aria-label="Shuffle spine motif"
       "⟳"
     h3
@@ -436,5 +453,22 @@ details.design
           "Clothbound foliage"
         option
           "Windowed library"
+      optgroup
+        option
+          "Floral"
+        option
+          "Trees"
+        option
+          "Female bust"
+        option
+          "Male bust"
+        option
+          "Flower"
+        option
+          "Crescent moon"
+        option
+          "Starry"
+        option
+          "Eagle"
     button title="Shuffle cover motif" aria-label="Shuffle cover motif"
       "⟳"

@@ -3,6 +3,7 @@ import {GAP_DEFAULT, GAP_STEPS, TEXT_DEFAULT, TEXT_SIZES} from './constants.js';
 import {clothUrl} from './editions.js';
 import {look, readable, typeset} from './look.js';
 import {lastName, shortName} from './sorting.js';
+import {blossom, figureSvg, leaf, star, treeline} from './motifs.js';
 import {app, state} from './store.svelte.js';
 import {esc, hash, rng} from './util.js';
 
@@ -354,6 +355,73 @@ export function buildSpine(b){
       byline(.8*h,.19*h,{color:readable(L.ac)});
     }
   };
-  (modern[L.spineMotif]||layouts[L.spineMotif])();
+  /* Pictorial spines. The pictures keep their place when the author goes above the title: the drawing is not
+     flipped as other motifs are, the two text slots trade places instead. */
+  function words(top,end,o){
+    var len=end-top;o=o||{};
+    if(noAuthor){title(top,len,w*.62,o);return;}
+    var gap=.025*h,al=len*.3,tl=len-al-gap;
+    title(above?top+al+gap:top,tl,w*.62,o);
+    byline(above?top:top+tl+gap,al,o);
+  }
+  function svg(x,y,sw,sh,inner){add('left:'+x+'px;top:'+y+'px;width:'+sw+'px;height:'+sh+'px','<svg width="'+sw+'" height="'+sh+'" viewBox="0 0 '+sw+' '+sh+'" style="display:block" aria-hidden="true">'+inner+'</svg>');}
+  function figure(name,x,y,size){add('left:'+x+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px',figureSvg(name,L.ac,L.bg));}
+  function rule(y){add('left:'+(w*.12)+'px;right:'+(w*.12)+'px;top:'+y+'px;height:'+Math.max(.8,.8*u)+'px;background:'+L.ac);}
+  function bust(name){
+    var ow=w*.86,oh=Math.min(ow*1.22,.22*h),top=.045*h,size=Math.min(ow*.84,oh*.78);
+    add('left:'+((w-ow)/2)+'px;top:'+top+'px;width:'+ow+'px;height:'+oh+'px;box-sizing:border-box;border:'+Math.max(1,u)+'px solid '+L.ac+';border-radius:50%');
+    figure(name,(w-size)/2,top+(oh-size)/2,size);
+    words(top+oh+.035*h,.92*h);
+    rule(.94*h);rule(.955*h);
+  }
+  var pictorial={
+    floral:function(){
+      var q=rng(hash(b.key+'floral')),r=Math.max(4*u,Math.min(w*.24,9*u)),s='',row=0,y,i;
+      for(y=r*.6;y<h+r;y+=r*1.5,row++)for(i=0;i<3;i++){
+        var x=w*(i*.5)+(row%2?w*.22:-w*.02)+(q()-.5)*r*.6,cy=y+(q()-.5)*r*.6;
+        s+=leaf(x,cy,r*1.5,L.ac,20+q()*140)+blossom(x,cy,r*(.75+q()*.35),(row+i)%3?L.ac:L.fg,L.bg,q()*72);
+      }
+      svg(0,0,w,h,s);
+      /* the text sits on a plain plate, so the blossoms show around it */
+      add('left:'+(w*.13)+'px;width:'+(w*.74)+'px;top:'+(.1*h)+'px;height:'+(.76*h)+'px;background:'+L.bg+';box-shadow:0 0 0 '+Math.max(.8,.8*u)+'px '+L.ac);
+      words(.12*h,.84*h,{wf:.66});
+    },
+    trees:function(){
+      var th=.24*h;
+      svg(0,h-th,w,th,treeline(w,th,L.ac,L.bg,rng(hash(b.key+'trees'))));
+      words(.05*h,.74*h);
+    },
+    bustf:function(){bust('bustf');},
+    bustm:function(){bust('bustm');},
+    flower:function(){
+      var size=Math.min(w*.92,.22*h);
+      words(.05*h,.96*h-size-.025*h);
+      figure('flower',(w-size)/2,.97*h-size,size);
+    },
+    moon:function(){
+      var size=Math.min(w*.7,22*u);
+      figure('moon',(w-size)/2,.05*h,size);
+      words(.05*h+size+.04*h,.95*h);
+    },
+    starry:function(){
+      var q=rng(hash(b.key+'starry')),s='',i,n=Math.round(h/(7*u)),big=Math.min(w*.24,6*u);
+      /* small stars down both edges, with a cluster at the head and the foot */
+      for(i=0;i<n;i++)s+=star((i%2?w*(.04+q()*.1):w*(.86+q()*.1)),h*(i+q())/n,big*(.3+q()*.35),i%3?L.ac:L.fg);
+      [[.5,.06,1.3],[.24,.11,.7],[.74,.035,.6],[.72,.12,.85],[.5,.93,1.1],[.24,.89,.65],[.76,.96,.7]].forEach(function(p){s+=star(w*p[0],h*p[1],big*p[2],L.ac);});
+      svg(0,0,w,h,s);
+      words(.15*h,.85*h,{wf:.66});
+    },
+    eagle:function(){
+      var size=Math.min(w*.9,.2*h);
+      figure('eagle',(w-size)/2,.04*h,size);
+      rule(.05*h+size+.012*h);
+      words(.05*h+size+.04*h,.91*h);
+      rule(.935*h);rule(.95*h);
+    }
+  };
+  if(pictorial[L.spineMotif]){
+    if(above){el.removeChild(host);host=el;flip='';}
+    pictorial[L.spineMotif]();
+  }else (modern[L.spineMotif]||layouts[L.spineMotif])();
   return el;
 }

@@ -18,12 +18,13 @@ test('first import: wall and unshelved section', async ({page}) => {
 
 /* One book per option of every design part, so every branch of the drawing code is on screen. */
 const parts = ['font', 'pal', 'spineType', 'spineMotif', 'coverType', 'coverMotif'];
+/* Pictorial motifs (v0.0.36) are left out too; pictorial.spec.js covers them. */
 /* The Editions options (v0.0.21) are left out, and the spine typesettings are the six of v0.0.20, so these snapshots still prove that every earlier design draws as it did; editions.spec.js covers the new ones. */
 /* The spine typesettings are seeded as v0.0.20 saved them (no designsV), so this also proves that old saved designs are upgraded to spines that draw as before. */
 const FIRST_SIX = ['side', 'surname', 'title', 'stacked', 'caps', 'initials'];
 const options = p => p === 'spineType'
   ? FIRST_SIX.map(k => [k])
-  : PARTS[p].list.filter(o => o[2] !== 'Editions');
+  : PARTS[p].list.filter(o => o[2] !== 'Editions' && o[2] !== 'Pictorial');
 const total = Math.max(...parts.map(p => options(p).length));
 const rows = records(total);
 const designs = Object.fromEntries(rows.map((row, i) =>

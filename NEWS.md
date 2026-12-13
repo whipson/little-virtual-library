@@ -2,6 +2,10 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.36
+
+- Eight **Pictorial** motifs for spines and covers: Floral, Trees, Female bust, Male bust, Flower, Crescent moon, Starry and Eagle, listed under their own heading in the motif pickers. They work with any palette. No book changes until you choose one, though Shuffle can now pick them
+
 ## v0.0.35
 
 - **Texture**: a new choice under Format in a book's details and in Style N books. Hardcovers offer Smooth, Cloth, Linen and Leather; softcovers offer Matte and Glossy. Smooth and Matte are how books already looked, so no book changes until you choose. The texture shows on the spine and the cover and works with any palette. A book remembers its choice if you switch format and back. The style brush has a Texture chip, which gives the texture only to books of the matching format. Textures are saved with the layout, so they are in backups and sync; an older copy of the app would drop them when it re-saves

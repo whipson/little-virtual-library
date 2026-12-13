@@ -1,5 +1,6 @@
 import {editionArt} from './editions.js';
 import {look} from './look.js';
+import {pictorialArt} from './motifs.js';
 import {formatOf, gapStep, textScale, textureClass} from './spine.js';
 import {state} from './store.svelte.js';
 import {esc, hash, rng} from './util.js';
@@ -35,6 +36,7 @@ export function coverHTML(b){
   if(fam==='p'){}
   else if(fam==='m'){art=modernArt({ac:L.ac,a2:L.a2,fg:L.fg,pat:pat},r);}
   else if(fam==='e'){art=editionArt(pat,L);}
+  else if(fam==='i'){art=pictorialArt(pat,L,r);}
   else if(pat===10){for(i=0;i<28;i++){var sx=18+r()*164,sy=165+r()*105,k=1.5+r()*(i<5?8:3);art+='<path d="M'+sx+' '+(sy-k)+' Q'+sx+' '+sy+' '+(sx+k)+' '+sy+' Q'+sx+' '+sy+' '+sx+' '+(sy+k)+' Q'+sx+' '+sy+' '+(sx-k)+' '+sy+' Q'+sx+' '+sy+' '+sx+' '+(sy-k)+'Z" fill="'+ac+'"/>';}}
   else if(pat===11){for(j=0;j<3;j++)for(i=0;i<(j%2?4:5);i++){var fx=(j%2?40:20)+i*40,fy=215+j*28;[20,14,8].forEach(function(q){art+='<path d="M'+(fx-q)+' '+fy+' A'+q+' '+q+' 0 0 1 '+(fx+q)+' '+fy+'" fill="none" stroke="'+ac+'" stroke-width="2"/>';});}}
   else if(pat===12){for(i=0;i<5;i++)for(j=0;j<7;j++){var lx=40+j*20,ly=175+i*20;art+='<path d="M'+lx+' '+(ly-10)+' L'+(lx+10)+' '+ly+' L'+lx+' '+(ly+10)+' L'+(lx-10)+' '+ly+'Z" fill="none" stroke="'+ac+'" stroke-width="1.5"/>';}}
