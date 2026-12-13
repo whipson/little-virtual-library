@@ -433,7 +433,7 @@ export function buildSpine(b){
     },
     skyline:function(){
       var sh=.24*h;
-      svg(0,h-sh,w,sh,skyline(w,sh,L.ac,L.bg,rng(hash(b.key+'skyline'))));
+      svg(0,h-sh,w,sh,skyline(w,sh,L.ac,rng(hash(b.key+'skyline'))));
       words(.05*h,.74*h);
     },
     eagle:function(){

@@ -78,8 +78,8 @@ export function dotFade(w,h,cols,c){
   }
   return s;
 }
-/* a row of buildings standing on the foot of a w x h box, with lit windows */
-export function skyline(w,h,c,bg,r){
+/* a row of buildings standing on the foot of a w x h box, in silhouette */
+export function skyline(w,h,c,r){
   var s='',x=0,unit=Math.min(h*.24,w/3),n=0;
   while(x<w-.5){
     var bw=unit*(.75+r()*.6);if(w-x-bw<unit*.6)bw=w-x;
@@ -88,8 +88,6 @@ export function skyline(w,h,c,bg,r){
     if(kind===1)s+=el('M'+x+' '+top+'L'+mid+' '+(top-h*.09)+'L'+(x+bw)+' '+top+'Z',c);
     else if(kind===2)s+='<rect x="'+(x+bw*.2)+'" y="'+(top-h*.05)+'" width="'+bw*.6+'" height="'+h*.06+'" fill="'+c+'"/>';
     else if(kind===3)s+='<rect x="'+(mid-bw*.03)+'" y="'+(top-h*.1)+'" width="'+bw*.06+'" height="'+h*.11+'" fill="'+c+'"/>';
-    var cols=Math.max(2,Math.round(bw/(unit*.36))),gx=bw/cols,gy=gx*1.35;
-    for(var y=top+gy*.4;y<h-gy;y+=gy)for(var i=0;i<cols;i++)if(r()<.55)s+='<rect x="'+(x+i*gx+gx*.3)+'" y="'+y+'" width="'+gx*.4+'" height="'+gy*.45+'" fill="'+bg+'"/>';
     x+=bw;n++;
   }
   return s;
@@ -117,6 +115,6 @@ export function pictorialArt(n,L,r){
   if(n===9)return '<g transform="translate(0 155)">'+dotFade(200,145,9,a)+'</g>';
   if(n===10)return place('sun',55,168,90);
   if(n===11)return place('bulb',55,166,92);
-  if(n===12)return '<g transform="translate(0 175)">'+skyline(200,125,a,bg,r)+'</g>';
+  if(n===12)return '<g transform="translate(0 175)">'+skyline(200,125,a,r)+'</g>';
   return place('eagle',52,166,100);
 }
