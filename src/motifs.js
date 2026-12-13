@@ -78,19 +78,20 @@ export function dotFade(w,h,cols,c){
   }
   return s;
 }
-/* a row of buildings standing on the foot of a w x h box, in silhouette */
+/* a city of towers standing on the foot of a w x h box, drawn as one silhouette so no seams show between them */
 export function skyline(w,h,c,r){
-  var s='',x=0,unit=Math.min(h*.24,w/3),n=0;
+  var x=0,unit=Math.min(h*.17,w/4),n=0,d='M0 '+h;
   while(x<w-.5){
-    var bw=unit*(.75+r()*.6);if(w-x-bw<unit*.6)bw=w-x;
-    var top=h*(n%2?.34+r()*.3:.1+r()*.28),kind=Math.floor(r()*4),mid=x+bw/2;
-    s+='<rect x="'+x+'" y="'+top+'" width="'+bw+'" height="'+(h-top)+'" fill="'+c+'"/>';
-    if(kind===1)s+=el('M'+x+' '+top+'L'+mid+' '+(top-h*.09)+'L'+(x+bw)+' '+top+'Z',c);
-    else if(kind===2)s+='<rect x="'+(x+bw*.2)+'" y="'+(top-h*.05)+'" width="'+bw*.6+'" height="'+h*.06+'" fill="'+c+'"/>';
-    else if(kind===3)s+='<rect x="'+(mid-bw*.03)+'" y="'+(top-h*.1)+'" width="'+bw*.06+'" height="'+h*.11+'" fill="'+c+'"/>';
+    var bw=unit*(.8+r()*.5);if(w-x-bw<unit*.6)bw=w-x;
+    var top=h*(n%2?.38+r()*.3:.12+r()*.22),kind=Math.floor(r()*4),mid=x+bw/2;
+    d+='V'+top;
+    if(kind===1)d+='H'+(x+bw*.2)+'V'+(top-h*.05)+'H'+(x+bw*.8)+'V'+top;
+    else if(kind===2)d+='H'+(mid-bw*.04)+'V'+(top-h*.11)+'H'+(mid+bw*.04)+'V'+top;
+    else if(kind===3)d+='H'+(x+bw*.15)+'V'+(top-h*.04)+'H'+(x+bw*.32)+'V'+(top-h*.085)+'H'+(x+bw*.68)+'V'+(top-h*.04)+'H'+(x+bw*.85)+'V'+top;
     x+=bw;n++;
+    d+='H'+x;
   }
-  return s;
+  return el(d+'V'+h+'Z',c);
 }
 /* Cover art for the Pictorial motifs (200 x 300 viewBox): 0 floral, 1 trees, 2 female bust, 3 male bust, 4 flower, 5 crescent moon, 6 starry, 7 eagle, 8 triangles, 9 dotted, 10 sun, 11 light bulb, 12 skyline. */
 export function pictorialArt(n,L,r){
