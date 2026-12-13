@@ -1,7 +1,7 @@
 <!-- The design choices, for one book or several. An empty value means the books differ. -->
 <script>
   import {flushSync} from 'svelte';
-  import {ALLFONTS, PALETTE_GROUPS, PARTS, fontGroup, fontName} from './designs.js';
+  import {ALLFONTS, PALETTE_GROUPS, PARTS, fontGroup, fontName, motifGroups} from './designs.js';
 
   /* values: the current choice of each part; chosen: the shared font and palette colours, if any */
   let {values, chosen, swatchesOpen=$bindable(), fontsOpen=$bindable(), onchoose, onshuffle, ontoggle=()=>{}}=$props();
@@ -12,6 +12,7 @@
   /* the choices for one part, under their family headings */
   function groups(part){
     if(part==='coverType')return [['',PARTS[part].list]];
+    if(part==='spineMotif'||part==='coverMotif')return motifGroups(part);
     const found=new Map();
     for(const option of PARTS[part].list){
       const group=option[2]||'';

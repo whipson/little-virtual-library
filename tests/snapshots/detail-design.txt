@@ -282,56 +282,86 @@ details.design
         option
           "Banded head"
         option
-          "Split block"
-        option
           "Framed"
-        option
-          "Single dot"
         option
           "Title label"
         option
           "Raised bands"
         option
-          "Triple stripes"
-        option
           "Side bar"
         option
           "Capped"
         option
-          "Diamond"
-        option
           "Short rule"
         option
-          "Pinstripes"
+          "Single dot"
+        option
+          "Diamond"
         option
           "Arched head"
-        option
-          "Chevrons"
         option
           "Medallion"
       optgroup
         option
-          "Half sun"
+          "Triple stripes"
         option
-          "Colour blocks"
+          "Pinstripes"
         option
-          "Pebbles"
+          "Chevrons"
+        option
+          "Triangles"
+        option
+          "Dotted"
         option
           "Wave"
         option
-          "Fade"
+          "Checkerboard"
         option
           "Tiles"
         option
-          "Poster"
-        option
           "Confetti"
+      optgroup
         option
-          "Rainbow arches"
+          "Split block"
         option
-          "Checkerboard"
+          "Colour blocks"
         option
           "Slanted block"
+        option
+          "Poster"
+        option
+          "Fade"
+        option
+          "Pebbles"
+        option
+          "Rainbow arches"
+      optgroup
+        option
+          "Sun"
+        option
+          "Half sun"
+        option
+          "Crescent moon"
+        option
+          "Starry"
+      optgroup
+        option
+          "Floral"
+        option
+          "Flower"
+        option
+          "Trees"
+      optgroup
+        option
+          "Female bust"
+        option
+          "Male bust"
+        option
+          "Eagle"
+        option
+          "Light bulb"
+        option
+          "Skyline"
       optgroup
         option
           "Black classic"
@@ -345,33 +375,6 @@ details.design
           "Clothbound foliage"
         option
           "Windowed library"
-      optgroup
-        option
-          "Floral"
-        option
-          "Trees"
-        option
-          "Female bust"
-        option
-          "Male bust"
-        option
-          "Flower"
-        option
-          "Crescent moon"
-        option
-          "Starry"
-        option
-          "Eagle"
-        option
-          "Triangles"
-        option
-          "Dotted"
-        option
-          "Sun"
-        option
-          "Light bulb"
-        option
-          "Skyline"
     button title="Shuffle spine motif" aria-label="Shuffle spine motif"
       "⟳"
     h3
@@ -404,52 +407,82 @@ details.design
         "Plain"
       optgroup
         option
-          "Rings"
+          "Frame and diamond"
+        option
+          "Deco fan"
+      optgroup
         option
           "Bars"
         option
           "Diagonals"
         option
-          "Peaks"
-        option
-          "Sunburst"
+          "Triangles"
         option
           "Dots"
         option
+          "Dotted"
+        option
           "Waves"
         option
-          "Frame and diamond"
-        option
-          "Arches"
+          "Checkerboard"
         option
           "Mosaic"
         option
-          "Starfield"
-        option
-          "Deco fan"
-        option
           "Lattice"
         option
-          "Laurel"
+          "Sunset stripes"
       optgroup
+        option
+          "Blocks"
         option
           "Blobs"
         option
           "Orbs"
         option
+          "Rings"
+        option
           "Rising circles"
         option
           "Quarter circles"
         option
-          "Dunes"
+          "Arches"
+      optgroup
         option
-          "Blocks"
+          "Sun"
         option
-          "Sunset stripes"
+          "Sunburst"
         option
-          "Checkerboard"
+          "Crescent moon"
+        option
+          "Starry"
+        option
+          "Starfield"
+      optgroup
+        option
+          "Floral"
+        option
+          "Flower"
         option
           "Petals"
+        option
+          "Laurel"
+        option
+          "Trees"
+        option
+          "Peaks"
+        option
+          "Dunes"
+      optgroup
+        option
+          "Female bust"
+        option
+          "Male bust"
+        option
+          "Eagle"
+        option
+          "Light bulb"
+        option
+          "Skyline"
       optgroup
         option
           "Black classic"
@@ -463,32 +496,5 @@ details.design
           "Clothbound foliage"
         option
           "Windowed library"
-      optgroup
-        option
-          "Floral"
-        option
-          "Trees"
-        option
-          "Female bust"
-        option
-          "Male bust"
-        option
-          "Flower"
-        option
-          "Crescent moon"
-        option
-          "Starry"
-        option
-          "Eagle"
-        option
-          "Triangles"
-        option
-          "Dotted"
-        option
-          "Sun"
-        option
-          "Light bulb"
-        option
-          "Skyline"
     button title="Shuffle cover motif" aria-label="Shuffle cover motif"
       "⟳"

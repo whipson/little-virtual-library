@@ -120,6 +120,23 @@ export var PARTS={
   coverType:{name:'Typesetting',list:COVER_TYPES},
   coverMotif:{name:'Motif',list:COVER_MOTIFS}
 };
+/* The motif pickers' headings, by what is drawn, shared by spine and cover. Display only: the lists in PARTS keep their order,
+   which cover ids and shuffling depend on. Plain stays above the headings. */
+var MOTIF_HEADS=[
+  ['Rules and frames',['Double rules','Banded head','Framed','Frame and diamond','Title label','Raised bands','Side bar','Capped','Short rule','Single dot','Diamond','Arched head','Medallion','Deco fan']],
+  ['Patterns',['Triple stripes','Pinstripes','Bars','Diagonals','Chevrons','Triangles','Dots','Dotted','Wave','Waves','Checkerboard','Tiles','Mosaic','Lattice','Confetti','Sunset stripes']],
+  ['Shapes and colour',['Split block','Colour blocks','Blocks','Slanted block','Poster','Fade','Pebbles','Blobs','Orbs','Rings','Rising circles','Quarter circles','Arches','Rainbow arches']],
+  ['Sky',['Sun','Half sun','Sunburst','Crescent moon','Starry','Starfield']],
+  ['Nature',['Floral','Flower','Petals','Laurel','Trees','Peaks','Dunes']],
+  ['Figures and objects',['Female bust','Male bust','Eagle','Light bulb','Skyline']],
+  ['Editions',['Black classic'].concat(CLOTH.map(function(n){return 'Clothbound '+n.toLowerCase();}),['Windowed library'])]
+];
+export function motifGroups(part){
+  var list=PARTS[part].list;
+  return [['',list.filter(function(o){return o[0]==='plain';})]].concat(MOTIF_HEADS.map(function(h){
+    return [h[0],h[1].map(function(n){return list.filter(function(o){return o[1]===n;})[0];}).filter(Boolean)];
+  }));
+}
 export function isOption(part,v){return PARTS[part].list.some(function(o){return o[0]===v;});}
 /* A different option for one part, from anywhere in its picker. */
 export function shuffled(part,current){
