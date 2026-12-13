@@ -107,7 +107,7 @@ var COVER_MOTIFS=[['plain','Plain']].concat(
 SPINE_MOTIFS=SPINE_MOTIFS.concat([['blackclassic','Black classic','Editions']],CLOTH.map(function(n,i){return ['cloth'+i,'Clothbound '+n.toLowerCase(),'Editions'];}),[['window','Windowed library','Editions']]);
 COVER_MOTIFS=COVER_MOTIFS.concat([['e0','Black classic','Editions']],CLOTH.map(function(n,i){return ['e'+(i+1),'Clothbound '+n.toLowerCase(),'Editions'];}),[['e5','Windowed library','Editions']]);
 /* v0.0.36: the "Pictorial" family, appended after Editions so no dealt or saved design moves */
-var PICTORIAL=[['floral','Floral'],['trees','Trees'],['bustf','Female bust'],['bustm','Male bust'],['flower','Flower'],['moon','Crescent moon'],['starry','Starry'],['eagle','Eagle']];
+var PICTORIAL=[['floral','Floral'],['trees','Trees'],['bustf','Female bust'],['bustm','Male bust'],['flower','Flower'],['moon','Crescent moon'],['starry','Starry'],['eagle','Eagle'],['triangles','Triangles'],['dotted','Dotted'],['sun1','Sun']];
 SPINE_MOTIFS=SPINE_MOTIFS.concat(PICTORIAL.map(function(m){return m.concat('Pictorial');}));
 COVER_MOTIFS=COVER_MOTIFS.concat(PICTORIAL.map(function(m,i){return ['i'+i,m[1],'Pictorial'];}));
 export var PARTS={

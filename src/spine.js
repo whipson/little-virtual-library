@@ -3,7 +3,7 @@ import {GAP_DEFAULT, GAP_STEPS, TEXT_DEFAULT, TEXT_SIZES} from './constants.js';
 import {clothUrl} from './editions.js';
 import {look, readable, typeset} from './look.js';
 import {lastName, shortName} from './sorting.js';
-import {blossom, figureSvg, leaf, star, treeline} from './motifs.js';
+import {blossom, dotFade, figureSvg, leaf, star, treeline, triangleRun} from './motifs.js';
 import {app, state} from './store.svelte.js';
 import {esc, hash, rng} from './util.js';
 
@@ -410,6 +410,21 @@ export function buildSpine(b){
       [[.5,.06,1.3],[.24,.11,.7],[.74,.035,.6],[.72,.12,.85],[.5,.93,1.1],[.24,.89,.65],[.76,.96,.7]].forEach(function(p){s+=star(w*p[0],h*p[1],big*p[2],L.ac);});
       svg(0,0,w,h,s);
       words(.15*h,.85*h,{wf:.66});
+    },
+    triangles:function(){
+      var d=Math.min(w*.2,8*u);
+      svg(0,0,w,h,triangleRun(0,h,d,L.ac,L.fg)+triangleRun(w,h,-d,L.ac,L.fg));
+      words(.05*h,.95*h,{wf:.58});
+    },
+    dotted:function(){
+      var dh=.34*h;
+      svg(0,h-dh,w,dh,dotFade(w,dh,w>34*u?4:3,L.ac));
+      words(.05*h,.66*h);
+    },
+    sun1:function(){
+      var size=Math.min(w*.8,24*u);
+      figure('sun',(w-size)/2,.045*h,size);
+      words(.045*h+size+.035*h,.95*h);
     },
     eagle:function(){
       var size=Math.min(w*.9,.2*h);

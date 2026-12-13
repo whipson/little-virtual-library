@@ -29,6 +29,11 @@ export var FIGURES={
       '<circle cx="50" cy="36" r="12" fill="'+bg+'"/><circle cx="50" cy="36" r="8" fill="'+c+'"/>';
   },
   moon:function(c){return el('M62 6A45 45 0 1 0 92 72A36 36 0 1 1 62 6Z',c);},
+  sun:function(c){
+    var s='<circle cx="50" cy="50" r="23" fill="'+c+'"/>';
+    for(var i=0;i<12;i++)s+='<path d="M45 22L50 '+(i%2?9:1)+'L55 22Z" fill="'+c+'" transform="rotate('+i*30+' 50 50)"/>';
+    return s;
+  },
   /* an eagle's head and neck in profile, facing left, with a hooked beak */
   eagle:function(c,bg){
     return el('M14 56C11 43 18 34 33 31C39 18 54 11 68 15C82 20 87 34 85 48C84 62 88 76 95 90L82 86L81 97L70 88L64 98L56 87L45 95C47 80 46 68 37 58C32 55 27 54 24 55C21 58 20 63 21 68C17 65 15 61 14 56Z',c)+
@@ -51,7 +56,22 @@ export function treeline(w,h,c,bg,r){
   for(i=0;i<n;i++)front+=fir((i+.5)*step,h*(.3+r()*.22),step*.68,h,c);
   return '<g opacity=".55">'+back+'</g><g stroke="'+bg+'" stroke-width="'+Math.max(.5,step*.05)+'">'+front+'</g>';
 }
-/* Cover art for the Pictorial motifs (200 x 300 viewBox): 0 floral, 1 trees, 2 female bust, 3 male bust, 4 flower, 5 crescent moon, 6 starry, 7 eagle. */
+/* a chain of triangles down one edge, base to base, each pointing inward from x; a negative depth points left */
+export function triangleRun(x,h,depth,c,fg){
+  var side=Math.abs(depth)*1.25,n=Math.max(3,Math.round(h/side)),step=h/n,s='';
+  for(var i=0;i<n;i++)s+=el('M'+x+' '+i*step+'L'+(x+depth)+' '+(i+.5)*step+'L'+x+' '+(i+1)*step+'Z',i%2?fg:c);
+  return s;
+}
+/* rows of dots across a w x h box, large at the foot and shrinking upwards; alternate rows are staggered */
+export function dotFade(w,h,cols,c){
+  var gap=w/cols,rows=Math.max(3,Math.round(h/(gap*.9))),step=h/rows,s='';
+  for(var j=0;j<rows;j++){
+    var r=Math.min(gap,step)*(.08+.44*j/(rows-1));
+    for(var i=0;i<cols+(j%2?1:0);i++)s+='<circle cx="'+(i*gap+(j%2?0:gap/2))+'" cy="'+(j+.5)*step+'" r="'+r+'" fill="'+c+'"/>';
+  }
+  return s;
+}
+/* Cover art for the Pictorial motifs (200 x 300 viewBox): 0 floral, 1 trees, 2 female bust, 3 male bust, 4 flower, 5 crescent moon, 6 starry, 7 eagle, 8 triangles, 9 dotted, 10 sun. */
 export function pictorialArt(n,L,r){
   var a=L.ac,bg=L.bg,fg=L.fg,s='',i,j;
   function place(name,x,y,size){return '<g transform="translate('+x+' '+y+') scale('+size/100+')">'+FIGURES[name](a,bg)+'</g>';}
@@ -70,5 +90,8 @@ export function pictorialArt(n,L,r){
     for(i=0;i<55;i++){var sy=8+r()*284,k=i%9===0?7+r()*3:1.5+r()*3;s+=star(8+r()*184,sy,k,i%4?a:fg).replace('/>',' opacity="'+(sy<150?.55:1)+'"/>');}
     return s;
   }
+  if(n===8)return triangleRun(0,300,16,a,fg)+triangleRun(200,300,-16,a,fg);
+  if(n===9)return '<g transform="translate(0 155)">'+dotFade(200,145,9,a)+'</g>';
+  if(n===10)return place('sun',55,168,90);
   return place('eagle',52,166,100);
 }

@@ -253,6 +253,12 @@ aside id="detail" role="dialog" aria-label="Book details"
             "Starry"
           option
             "Eagle"
+          option
+            "Triangles"
+          option
+            "Dotted"
+          option
+            "Sun"
       button title="Shuffle spine motif" aria-label="Shuffle spine motif"
         "⟳"
       h3
@@ -361,6 +367,12 @@ aside id="detail" role="dialog" aria-label="Book details"
             "Starry"
           option
             "Eagle"
+          option
+            "Triangles"
+          option
+            "Dotted"
+          option
+            "Sun"
       button title="Shuffle cover motif" aria-label="Shuffle cover motif"
         "⟳"
   div.acts

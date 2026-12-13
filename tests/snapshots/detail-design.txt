@@ -362,6 +362,12 @@ details.design
           "Starry"
         option
           "Eagle"
+        option
+          "Triangles"
+        option
+          "Dotted"
+        option
+          "Sun"
     button title="Shuffle spine motif" aria-label="Shuffle spine motif"
       "⟳"
     h3
@@ -470,5 +476,11 @@ details.design
           "Starry"
         option
           "Eagle"
+        option
+          "Triangles"
+        option
+          "Dotted"
+        option
+          "Sun"
     button title="Shuffle cover motif" aria-label="Shuffle cover motif"
       "⟳"
