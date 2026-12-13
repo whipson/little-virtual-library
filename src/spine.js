@@ -3,7 +3,7 @@ import {GAP_DEFAULT, GAP_STEPS, TEXT_DEFAULT, TEXT_SIZES} from './constants.js';
 import {clothUrl} from './editions.js';
 import {look, readable, typeset} from './look.js';
 import {lastName, shortName} from './sorting.js';
-import {blossom, dotFade, figureSvg, leaf, star, treeline, triangleRun} from './motifs.js';
+import {blossom, dotFade, figureSvg, leaf, skyline, star, treeline, triangleRun} from './motifs.js';
 import {app, state} from './store.svelte.js';
 import {esc, hash, rng} from './util.js';
 
@@ -425,6 +425,16 @@ export function buildSpine(b){
       var size=Math.min(w*.8,24*u);
       figure('sun',(w-size)/2,.045*h,size);
       words(.045*h+size+.035*h,.95*h);
+    },
+    bulb:function(){
+      var size=Math.min(w*.86,25*u);
+      figure('bulb',(w-size)/2,.04*h,size);
+      words(.04*h+size+.035*h,.95*h);
+    },
+    skyline:function(){
+      var sh=.24*h;
+      svg(0,h-sh,w,sh,skyline(w,sh,L.ac,L.bg,rng(hash(b.key+'skyline'))));
+      words(.05*h,.74*h);
     },
     eagle:function(){
       var size=Math.min(w*.9,.2*h);

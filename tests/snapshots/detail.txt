@@ -259,6 +259,10 @@ aside id="detail" role="dialog" aria-label="Book details"
             "Dotted"
           option
             "Sun"
+          option
+            "Light bulb"
+          option
+            "Skyline"
       button title="Shuffle spine motif" aria-label="Shuffle spine motif"
         "⟳"
       h3
@@ -373,6 +377,10 @@ aside id="detail" role="dialog" aria-label="Book details"
             "Dotted"
           option
             "Sun"
+          option
+            "Light bulb"
+          option
+            "Skyline"
       button title="Shuffle cover motif" aria-label="Shuffle cover motif"
         "⟳"
   div.acts

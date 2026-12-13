@@ -368,6 +368,10 @@ details.design
           "Dotted"
         option
           "Sun"
+        option
+          "Light bulb"
+        option
+          "Skyline"
     button title="Shuffle spine motif" aria-label="Shuffle spine motif"
       "⟳"
     h3
@@ -482,5 +486,9 @@ details.design
           "Dotted"
         option
           "Sun"
+        option
+          "Light bulb"
+        option
+          "Skyline"
     button title="Shuffle cover motif" aria-label="Shuffle cover motif"
       "⟳"

@@ -34,6 +34,13 @@ export var FIGURES={
     for(var i=0;i<12;i++)s+='<path d="M45 22L50 '+(i%2?9:1)+'L55 22Z" fill="'+c+'" transform="rotate('+i*30+' 50 50)"/>';
     return s;
   },
+  /* a lit bulb: glass, filament, screw base and rays */
+  bulb:function(c,bg){
+    var s=el('M50 18C34 18 24 30 24 43C24 52 29 57 34 63C37 67 39 70 39 74H61C61 70 63 67 66 63C71 57 76 52 76 43C76 30 66 18 50 18Z',c)+
+      '<path d="M44 73L42 48L46 53L50 47L54 53L58 48L56 73" fill="none" stroke="'+bg+'" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>'+
+      '<path d="M40 79H60M40 85H60" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>'+el('M43 90H57L53 96H47Z',c);
+    return s+'<path d="M50 3V11M22 14L28 20M78 14L72 20M9 42H17M83 42H91M15 66L22 62M85 66L78 62" stroke="'+c+'" stroke-width="3.5" stroke-linecap="round"/>';
+  },
   /* an eagle's head and neck in profile, facing left, with a hooked beak */
   eagle:function(c,bg){
     return el('M14 56C11 43 18 34 33 31C39 18 54 11 68 15C82 20 87 34 85 48C84 62 88 76 95 90L82 86L81 97L70 88L64 98L56 87L45 95C47 80 46 68 37 58C32 55 27 54 24 55C21 58 20 63 21 68C17 65 15 61 14 56Z',c)+
@@ -71,7 +78,23 @@ export function dotFade(w,h,cols,c){
   }
   return s;
 }
-/* Cover art for the Pictorial motifs (200 x 300 viewBox): 0 floral, 1 trees, 2 female bust, 3 male bust, 4 flower, 5 crescent moon, 6 starry, 7 eagle, 8 triangles, 9 dotted, 10 sun. */
+/* a row of buildings standing on the foot of a w x h box, with lit windows */
+export function skyline(w,h,c,bg,r){
+  var s='',x=0,unit=Math.min(h*.24,w/3),n=0;
+  while(x<w-.5){
+    var bw=unit*(.75+r()*.6);if(w-x-bw<unit*.6)bw=w-x;
+    var top=h*(n%2?.34+r()*.3:.1+r()*.28),kind=Math.floor(r()*4),mid=x+bw/2;
+    s+='<rect x="'+x+'" y="'+top+'" width="'+bw+'" height="'+(h-top)+'" fill="'+c+'"/>';
+    if(kind===1)s+=el('M'+x+' '+top+'L'+mid+' '+(top-h*.09)+'L'+(x+bw)+' '+top+'Z',c);
+    else if(kind===2)s+='<rect x="'+(x+bw*.2)+'" y="'+(top-h*.05)+'" width="'+bw*.6+'" height="'+h*.06+'" fill="'+c+'"/>';
+    else if(kind===3)s+='<rect x="'+(mid-bw*.03)+'" y="'+(top-h*.1)+'" width="'+bw*.06+'" height="'+h*.11+'" fill="'+c+'"/>';
+    var cols=Math.max(2,Math.round(bw/(unit*.36))),gx=bw/cols,gy=gx*1.35;
+    for(var y=top+gy*.4;y<h-gy;y+=gy)for(var i=0;i<cols;i++)if(r()<.55)s+='<rect x="'+(x+i*gx+gx*.3)+'" y="'+y+'" width="'+gx*.4+'" height="'+gy*.45+'" fill="'+bg+'"/>';
+    x+=bw;n++;
+  }
+  return s;
+}
+/* Cover art for the Pictorial motifs (200 x 300 viewBox): 0 floral, 1 trees, 2 female bust, 3 male bust, 4 flower, 5 crescent moon, 6 starry, 7 eagle, 8 triangles, 9 dotted, 10 sun, 11 light bulb, 12 skyline. */
 export function pictorialArt(n,L,r){
   var a=L.ac,bg=L.bg,fg=L.fg,s='',i,j;
   function place(name,x,y,size){return '<g transform="translate('+x+' '+y+') scale('+size/100+')">'+FIGURES[name](a,bg)+'</g>';}
@@ -93,5 +116,7 @@ export function pictorialArt(n,L,r){
   if(n===8)return triangleRun(0,300,16,a,fg)+triangleRun(200,300,-16,a,fg);
   if(n===9)return '<g transform="translate(0 155)">'+dotFade(200,145,9,a)+'</g>';
   if(n===10)return place('sun',55,168,90);
+  if(n===11)return place('bulb',55,166,92);
+  if(n===12)return '<g transform="translate(0 175)">'+skyline(200,125,a,bg,r)+'</g>';
   return place('eagle',52,166,100);
 }

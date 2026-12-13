@@ -10,8 +10,8 @@ const designs = Object.fromEntries(ids.map((id, i) => [id, {spineMotif: spine[i 
   ...(i >= spine.length ? {spineOrder: 'above', spineAuthor: 'short'} : {})}]));
 
 test('every Pictorial motif draws on a spine and a cover', async ({page}) => {
-  expect(spine.length).toBe(11);
-  expect(cover.length).toBe(11);
+  expect(spine.length).toBe(13);
+  expect(cover.length).toBe(13);
   await open(page, {[KEYS.csv]: csv(rows), [KEYS.layout]: {cases: [], cart: ids, designsV: 2, designs}});
   for (const id of ids) await expect(book(page, id).locator('svg').first()).toBeAttached();
   for (const id of ids.slice(0, spine.length)) {

@@ -4,7 +4,7 @@ What changed in each release of Virtual Library, newest first. The README covers
 
 ## v0.0.36
 
-- Eleven **Pictorial** motifs for spines and covers: Floral, Trees, Female bust, Male bust, Flower, Crescent moon, Starry, Eagle, Triangles, Dotted and Sun, listed under their own heading in the motif pickers. They work with any palette. No book changes until you choose one, though Shuffle can now pick them
+- Thirteen **Pictorial** motifs for spines and covers: Floral, Trees, Female bust, Male bust, Flower, Crescent moon, Starry, Eagle, Triangles, Dotted, Sun, Light bulb and Skyline, listed under their own heading in the motif pickers. They work with any palette. No book changes until you choose one, though Shuffle can now pick them
 
 ## v0.0.35
 
