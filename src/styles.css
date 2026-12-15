@@ -91,6 +91,9 @@ button:disabled:hover{background:#35271f}
 .book span{text-orientation:sideways}
 .book:hover{transform:translateY(calc(-4px*var(--S)))}
 .book.pulled{transform:translateY(calc(-10px*var(--S)));box-shadow:0 0 0 2px var(--lamp);z-index:3}
+/* the book Search went to: lifted and lit, with a few pulses of the brush's glow, until the next click or key */
+.book.found,.book.found:hover{transform:translateY(calc(-14px*var(--S)));box-shadow:0 0 0 3px var(--lamp),0 0 calc(28px*var(--S)) rgba(255,207,122,.9);z-index:3}
+.book.found::after{box-shadow:inset 0 0 0 100px rgba(255,207,122,.16);animation:brushed .9s ease-out 3}
 .book::after{content:"";position:absolute;inset:0;pointer-events:none}
 .book.selected{transform:translateY(calc(-7px*var(--S)))}
 /* the gradient overlay: a colour wash under the hardcover or softcover shading and the selection glow */
@@ -310,7 +313,7 @@ dd{margin:0}
 body.drag .case{filter:none}
 body.drag .case .body{box-shadow:0 12px 22px rgba(20,8,2,.45)}
 body.drag .book{transition:none}
-body.drag .book:not(.pulled):not(.selected):hover{transform:none}
+body.drag .book:not(.pulled):not(.found):not(.selected):hover{transform:none}
 body.drag .slot .add{transition:none}
 body.drag-mouse .wall{pointer-events:none}
 
@@ -326,7 +329,7 @@ body.drag-mouse .wall{pointer-events:none}
   *,.book{touch-action:pan-x pan-y}
 }
 @media (hover:none){
-  .book:not(.pulled):not(.selected):hover{transform:none}
+  .book:not(.pulled):not(.found):not(.selected):hover{transform:none}
 }
 /* phones, upright or on their side (constants.js has the same two queries) */
 @media (max-width:640px),(orientation:landscape) and (max-height:500px) and (pointer:coarse){

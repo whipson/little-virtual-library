@@ -6,6 +6,7 @@ What changed in each release of Virtual Library, newest first. The README covers
 
 - **A closer default zoom** on desktop: the opening zoom now fills the window height with the tallest bookcase, instead of leaving about a hundred pixels of empty floor below it (for example 100% rather than 90% in a 900 pixel tall window). It still rounds down, so the whole bookcase fits without scrolling. Phones are unchanged
 - **Smoother zoom**: the zoom is no longer held to steps of 0.05 (it is kept to the nearest hundredth), the Zoom buttons move by 0.05 instead of 0.1, and the opening zoom fits the window more exactly. On a mouse or trackpad, **Ctrl and scroll** or a **trackpad pinch** over the shelves zooms continuously: the shelves stretch as you go and are redrawn once, a moment after you stop, with the spot under the pointer kept in place. A wheel notch steps by a tenth. This takes over the browser's own page zoom over the shelves only; the panels and top bar still zoom as before
+- **Search lights the book instead of opening it**: choosing a result (or pressing Enter) walks to the book and lifts it with a glowing outline, without opening the details panel, so nothing covers it and the book is no longer pushed behind the panel on a low or end shelf. It is brought to the middle of the whole window, as near as the ends of the wall allow. The light stays until your next click, tap or key press; clicking the lit book opens it. This is the same with the style brush on. Any book that was open is put away
 
 ## v0.0.37
 

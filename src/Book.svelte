@@ -33,6 +33,6 @@
 </script>
 
 {#if book}
-  <div bind:this={el} class={['book',formatOf(book),textureClass(book)]} class:pulled={app.pulled===id} class:selected={!!app.selected[id]} class:dragging={!!app.dragging[id]} class:flash={app.flash===id} class:edge={edge} class:tinted={!!tint}
+  <div bind:this={el} class={['book',formatOf(book),textureClass(book)]} class:pulled={app.pulled===id} class:found={app.found===id} class:selected={!!app.selected[id]} class:dragging={!!app.dragging[id]} class:flash={app.flash===id} class:edge={edge} class:tinted={!!tint}
     data-id={id} tabindex="0" role="button" aria-label={book.title+', '+book.author} title={book.title+' by '+book.author+(tint?' ('+tint.label+')':'')}></div>
 {/if}

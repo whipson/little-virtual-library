@@ -36,4 +36,10 @@ function press(e){
   else return;
   e.preventDefault();
 }
-export function setupKeys(){document.addEventListener('keydown',press);}
+/* The light on a book that Search went to goes out at the next click, tap or key press, but not at the one that chose it. */
+function clearFound(e){if(app.found&&e.timeStamp>app.foundAt)app.found=null;}
+export function setupKeys(){
+  document.addEventListener('keydown',press);
+  document.addEventListener('keydown',clearFound,true);
+  document.addEventListener('pointerdown',clearFound,true);
+}

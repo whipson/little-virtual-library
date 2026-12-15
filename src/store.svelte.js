@@ -27,6 +27,9 @@ class App {
      Held in memory only; it is not part of the saved library */
   brush=$state(null);
   flash=$state(null);
+  /* the book Search just went to: lit until the next click or key press (foundAt is when, to tell that click or key apart). Memory only */
+  found=$state(null);
+  foundAt=0;
   /* the gradient overlay: which thing the colour follows (a key of OVERLAYS, or null for none) and whether the colours are swapped.
      A way of looking at the library, so memory only, like the brush */
   overlay=$state(null);

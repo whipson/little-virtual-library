@@ -4,7 +4,7 @@
 */
 import {setCartClosed} from './actions.js';
 import {closeEditor} from './bookcases.js';
-import {openDetail} from './detail.js';
+import {closeDetail} from './detail.js';
 import {scroller} from './dom.js';
 import {locate} from './layout.js';
 import {bookEl, render} from './render.js';
@@ -47,7 +47,8 @@ export function findBooks(query,books){
   return hits.map(h=>h.book);
 }
 
-/* Show a book: unfold the unshelved section if it is there, bring the book to the middle of what the panels leave visible, and open it. */
+/* Show a book: unfold the unshelved section if it is there, bring the book to the middle of the window and light it up.
+   Nothing is opened, so no panel covers it; the light stays until the next click or key press (see clearFound in keys.js). */
 export function focusBook(id){
   const book=app.byId[id];
   if(!book)return;
@@ -55,11 +56,8 @@ export function focusBook(id){
   clearSelection();
   if(!shelved&&app.cartClosed)setCartClosed(false);
   app.anchor=id;
-  if(app.brush){
-    /* the style brush is giving styles to books that are tapped: show where the book is and leave the tap to the reader */
-    closeEditor();
-    app.flash=id;setTimeout(()=>{if(app.flash===id)app.flash=null;},800);
-  }else openDetail(id);
+  closeDetail();closeEditor();
+  app.found=id;app.foundAt=performance.now();
   render();
   const el=bookEl(id);
   if(!el)return;
@@ -67,22 +65,12 @@ export function focusBook(id){
   else el.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
 }
 
-/* Scroll the wall so the book sits in the middle of the part of the window that no panel covers. */
+/* Scroll the wall so the book sits in the middle of the window (as near as the ends of the wall allow). */
 function centre(el){
-  const view=scroller.getBoundingClientRect();
-  let left=view.left,right=view.right,top=view.top,bottom=view.bottom;
-  const panel=document.getElementById('detail');
-  if(panel&&!panel.hidden){
-    const p=panel.getBoundingClientRect();
-    /* a sheet across the bottom of a phone, or a panel down one side */
-    if(p.width>=window.innerWidth-2)bottom=Math.min(bottom,p.top);
-    else if(p.left>window.innerWidth/2)right=Math.min(right,p.left);
-    else left=Math.max(left,p.right);
-  }
-  const r=el.getBoundingClientRect();
+  const view=scroller.getBoundingClientRect(),r=el.getBoundingClientRect();
   scroller.scrollBy({
-    left:r.left+r.width/2-(left+right)/2,
-    top:r.top+r.height/2-(top+bottom)/2,
+    left:r.left+r.width/2-(view.left+view.right)/2,
+    top:r.top+r.height/2-(view.top+view.bottom)/2,
     behavior:'smooth'
   });
 }

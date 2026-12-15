@@ -106,7 +106,7 @@ test('a long list scrolls inside its own window and is cut at 100', async ({page
   await expect(page.locator('#s-query')).toBeInViewport();
 });
 
-test('clicking a result closes the box, opens that book and brings it into view', async ({page}) => {
+test('clicking a result closes the box, lights that book without opening it, and brings it into view', async ({page}) => {
   await library(page, records(120));
   const last = page.locator('#wall .case').last().locator('.book').last();
   const id = await last.getAttribute('data-id');
@@ -117,12 +117,69 @@ test('clicking a result closes the box, opens that book and brings it into view'
   await search(page, title);
   await hits(page).first().click();
   await expect(page.locator('#search')).toBeHidden();
-  await expect(book(page, id)).toHaveClass(/pulled/);
-  await expect(page.locator('#detail h2')).toHaveText(title);
+  await expect(book(page, id)).toHaveClass(/found/);
+  await expect(book(page, id)).not.toHaveClass(/pulled/);
+  await expect(page.locator('#detail')).toBeHidden();
   await expect.poll(() => inView(page, id)).toBe(true);
 });
 
-test('a book in a different bookcase can be reached from a book already open', async ({page}) => {
+/* where the book's middle is, across the window */
+const across = async (page, id) => {
+  const b = await book(page, id).boundingBox(), room = await page.locator('#scroller').boundingBox();
+  return (b.x + b.width / 2) - (room.x + room.width / 2);
+};
+
+test('a book away from the ends of the wall is brought to the middle of the window', async ({page}) => {
+  await library(page, records(160));
+  const cases = page.locator('#wall .case');
+  const mid = cases.nth(Math.floor((await cases.count()) / 2)).locator('.book').nth(2);
+  const id = await mid.getAttribute('data-id');
+  const label = await mid.getAttribute('aria-label');
+  await search(page, label.slice(0, label.lastIndexOf(', ')));
+  await hits(page).first().click();
+  await expect.poll(async () => Math.abs(await across(page, id)), {timeout: 4000}).toBeLessThan(8);
+});
+
+test('the light stays on the book until the next click or key, but not the one that chose it', async ({page}) => {
+  await library(page, records(60));
+  await search(page, 'ember');
+  const first = await hits(page).first().getAttribute('data-id');
+  await hits(page).first().click();
+  await expect(book(page, first)).toHaveClass(/found/);
+  /* scrolling and waiting do not put it out */
+  await page.mouse.wheel(0, 200);
+  await page.waitForTimeout(1200);
+  await expect(book(page, first)).toHaveClass(/found/);
+  await page.keyboard.press('ArrowRight');
+  await expect(book(page, first)).not.toHaveClass(/found/);
+  /* Enter in the box chooses a result, and the same key press does not put the light out */
+  await search(page, 'ember');
+  await page.locator('#s-query').press('Enter');
+  await expect(book(page, first)).toHaveClass(/found/);
+  await page.waitForTimeout(300);
+  await expect(book(page, first)).toHaveClass(/found/);
+  await page.locator('#room, #scroller').first().click({position: {x: 5, y: 5}});
+  await expect(book(page, first)).not.toHaveClass(/found/);
+  /* clicking the lit book opens it */
+  await search(page, 'ember');
+  await hits(page).first().click();
+  await book(page, first).click();
+  await expect(book(page, first)).toHaveClass(/pulled/);
+  await expect(book(page, first)).not.toHaveClass(/found/);
+});
+
+test('searching again moves the light, and a book that was open is put away', async ({page}) => {
+  await library(page, records(60));
+  await search(page, 'ember');
+  const a = await hits(page).nth(0).getAttribute('data-id'), b = await hits(page).nth(1).getAttribute('data-id');
+  await hits(page).nth(0).click();
+  await search(page, 'ember');
+  await hits(page).nth(1).click();
+  await expect(book(page, a)).not.toHaveClass(/found/);
+  await expect(book(page, b)).toHaveClass(/found/);
+});
+
+test('a book in a different bookcase can be reached from a book already open, which is put away', async ({page}) => {
   await library(page, records(120));
   const first = page.locator('#wall .case').first().locator('.book').first();
   const firstId = await first.getAttribute('data-id');
@@ -135,11 +192,12 @@ test('a book in a different bookcase can be reached from a book already open', a
   await search(page, lastLabel.slice(0, lastLabel.lastIndexOf(', ')));
   await hits(page).first().click();
   await expect(book(page, firstId)).not.toHaveClass(/pulled/);
-  await expect(book(page, lastId)).toHaveClass(/pulled/);
+  await expect(book(page, lastId)).toHaveClass(/found/);
+  await expect(page.locator('#detail')).toBeHidden();
   expect(label).toBeTruthy();
 });
 
-test('Enter opens the best match, and the arrow keys walk the results', async ({page}) => {
+test('Enter goes to the best match, and the arrow keys walk the results', async ({page}) => {
   await library(page, records(60));
   await search(page, 'ember');
   const n = await hits(page).count();
@@ -154,7 +212,7 @@ test('Enter opens the best match, and the arrow keys walk the results', async ({
   const first = await hits(page).first().getAttribute('data-id');
   await page.locator('#s-query').press('Enter');
   await expect(page.locator('#search')).toBeHidden();
-  await expect(book(page, first)).toHaveClass(/pulled/);
+  await expect(book(page, first)).toHaveClass(/found/);
 });
 
 test('the slash key opens the box without typing a slash, and does nothing while typing elsewhere', async ({page}) => {
@@ -217,12 +275,12 @@ test('an unshelved book is found even when the unshelved section is folded away'
   await expect(hits(page).first().locator('.w')).toHaveText('Unshelved');
   await hits(page).first().click();
   await expect(page.locator('#cartbooks')).toBeVisible();
-  await expect(book(page, id)).toHaveClass(/pulled/);
+  await expect(book(page, id)).toHaveClass(/found/);
   await expect(book(page, id)).toBeInViewport();
-  await expect(page.locator('#detail h2')).toHaveText('Newly Arrived Wonder');
+  await expect(page.locator('#detail')).toBeHidden();
 });
 
-test('with the style brush on, a result shows the book but leaves the tap to you', async ({page}) => {
+test('with the style brush on, a result lights the book but leaves the tap to you', async ({page}) => {
   await library(page, records(120));
   await page.locator('#wall .book').first().click();
   await page.locator('#detail [data-act="copy"]').click();
@@ -236,6 +294,7 @@ test('with the style brush on, a result shows the book but leaves the tap to you
   await expect(page.locator('#detail')).toBeHidden();
   await expect(page.locator('#brush')).toBeVisible();
   await expect(book(page, id)).not.toHaveClass(/pulled/);
+  await expect(book(page, id)).toHaveClass(/found/);
   await expect.poll(() => inView(page, id)).toBe(true);
 });
 
@@ -247,7 +306,10 @@ test('searching sees books added by hand and books that were removed', async ({p
   await page.locator('#addform button[type="submit"]').click();
   await search(page, 'zanzibar');
   await expect(hits(page)).toHaveCount(1);
+  const found = await hits(page).first().getAttribute('data-id');
   await hits(page).first().click();
+  /* the result only lights the book; clicking it opens it */
+  await book(page, found).click();
   await page.locator('#detail [data-act="delete"]').click();
   await page.locator('#detail [data-act="delete"]').click();
   await page.locator('#searchbtn').click();
@@ -257,7 +319,7 @@ test('searching sees books added by hand and books that were removed', async ({p
 test.describe('upright phone', () => {
   test.use({viewport: {width: 390, height: 750}, hasTouch: true, isMobile: true});
 
-  test('the button fits in the bar and the book is brought across to the middle', async ({page}) => {
+  test('the button fits in the bar and the book is brought into the window', async ({page}) => {
     await library(page, records(120));
     for (const id of ['#addbook', '#searchbtn', '#undo', '#menubtn']) {
       const b = await page.locator(id).boundingBox();
@@ -279,11 +341,12 @@ test.describe('upright phone', () => {
     expect(sheet.width).toBe(390);
     await hits(page).first().tap();
     await expect(page.locator('#search')).toBeHidden();
-    await expect(book(page, id)).toHaveClass(/pulled/);
-    /* across the screen it is in the window; how far up it stands is for the sheet to settle (as when a book is tapped, a low shelf can be behind the sheet) */
+    await expect(book(page, id)).toHaveClass(/found/);
+    /* no sheet opens, so nothing covers the book: it is wholly in the window, however low its shelf */
+    await expect(page.locator('#detail')).toBeHidden();
     await expect.poll(async () => {
-      const b = await book(page, id).boundingBox();
-      return b.x >= 0 && b.x + b.width <= 390;
+      const b = await book(page, id).boundingBox(), room = await page.locator('#scroller').boundingBox();
+      return b.x >= 0 && b.x + b.width <= 390 && b.y >= room.y && b.y + b.height <= room.y + room.height;
     }).toBe(true);
   });
 });
