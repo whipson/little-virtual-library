@@ -357,15 +357,20 @@ body.drag-mouse .wall{pointer-events:none}
   #detail .x,#restyle .x,#editor .x,#adder .x,#search .x{position:sticky;float:right;top:0;margin:-8px -8px 0 8px;min-width:36px;min-height:36px;z-index:2}
 }
 @media (max-width:640px){
-  .bar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand actions menu" "bays search zoom"}
-  .brand{grid-area:brand}
-  .actions{grid-area:actions}
-  .search{grid-area:search;justify-self:end}
+  /* two rows: the title with Search, Add book and the menu; then the bookcase numbers with Undo */
+  .bar{display:flex;flex-wrap:wrap;row-gap:3px}
+  .bar::after{content:"";order:5;flex-basis:100%}
+  .brand{order:1;flex:1;min-width:0;text-overflow:ellipsis}
+  .actions{display:contents}
+  .search{order:2}
   .search .word{display:none}
   .search .icon{display:inline}
-  .menu-wrap{grid-area:menu}
-  #bays{grid-area:bays}
-  .zoom{grid-area:zoom}
+  #addbook{order:3}
+  .menu-wrap{order:4}
+  #bays{order:6;flex:1}
+  #undo{order:7}
+  .zoom{order:8}
+  #searchbtn,#menubtn{min-width:40px}
     /* one bookcase to a screen: a swipe settles on the next one (not while something is being dragged) */
   #brush .from,#brush .parts2{flex:1 1 100%}
   .scroller{scroll-snap-type:x proximity}
@@ -374,9 +379,11 @@ body.drag-mouse .wall{pointer-events:none}
   /* the panels are sheets rising from the bottom, leaving the top of the room in view */
   #detail,#restyle,#editor,#adder,#search{left:0;right:0;bottom:0;width:auto;max-height:65%;border-radius:16px 16px 0 0;border-width:1px 0 0;overscroll-behavior:contain;padding-bottom:max(16px,env(safe-area-inset-bottom))}
 }
+@media (max-width:359px){
+  .brand{font-size:19px}
+}
 @media (orientation:landscape) and (max-height:500px) and (pointer:coarse){
-  .bar{grid-template-columns:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:none}
-  .search{grid-area:auto;justify-self:auto}
+  .bar{grid-template-columns:auto auto auto minmax(0,1fr) auto;grid-template-areas:none}
   .brand{white-space:nowrap;overflow:visible}
   /* the message line floats, so it takes no height from the shelves */
   .hint{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
@@ -385,6 +392,10 @@ body.drag-mouse .wall{pointer-events:none}
   .hint:has(#msg:empty):not(:has(button)){display:none}
   #stylebtn,#snaplbtn,#snaprbtn{pointer-events:auto}
   #detail,#restyle,#editor,#adder,#search{left:auto;right:0;top:0;bottom:0;width:min(350px,55vw);max-height:none;z-index:75;border-radius:16px 0 0 16px;overscroll-behavior:contain;padding-right:max(16px,env(safe-area-inset-right))}
+}
+/* a pinch zooms the shelves on a touch phone, so the buttons only take up room there */
+@media (max-width:640px) and (pointer:coarse),(orientation:landscape) and (max-height:500px) and (pointer:coarse){
+  .zoom{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}

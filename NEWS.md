@@ -2,6 +2,10 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.37
+
+- **A tidier top bar on phones**: held upright, the title, Search, Add book and the menu share the first row, and the bookcase numbers get the second row with Undo, so they are no longer squeezed and clipped. The Zoom buttons are hidden on touch phones, upright or sideways; pinch the shelves to zoom
+
 ## v0.0.36
 
 - The motif pickers are grouped by **what is drawn**, the same way for spines and covers: Rules and frames, Patterns, Shapes and colour, Sky, Nature, Figures and objects, and Editions. No book changes

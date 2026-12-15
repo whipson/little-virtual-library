@@ -14,21 +14,18 @@ test.describe('upright', () => {
     expect(bookcase.x + bookcase.width).toBeLessThanOrEqual(390);
     expect((await box(page, '.bar')).height).toBeLessThanOrEqual(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-    for (const id of ['#addbook', '#undo', '#menubtn', '#zin']) {
+    for (const id of ['#addbook', '#searchbtn', '#undo', '#menubtn']) {
       const b = await box(page, id);
       expect(b.x + b.width, id).toBeLessThanOrEqual(390);
     }
   });
 
-  test('zoom goes in and comes back to the fitted size', async ({page}) => {
-    await library(page);
-    const width = async () => (await box(page, '#wall .case')).width;
-    const fitted = await width();
-    await page.locator('#zin').tap();
-    expect(await width()).toBeGreaterThan(fitted);
-    await page.locator('#zout').tap();
-    await page.locator('#zout').tap();
-    expect(await width()).toBeCloseTo(fitted, 0);
+  test('the bookcase numbers share a row with Undo, and pinching replaces the zoom buttons', async ({page}) => {
+    await library(page, records(475));
+    await expect(page.locator('.zoom')).toBeHidden();
+    const fourth = await box(page, '#baybtns button[data-bay="3"]'), bays = await box(page, '#bays'), undo = await box(page, '#undo');
+    expect(fourth.x + fourth.width).toBeLessThanOrEqual(bays.x + bays.width);
+    expect(bays.x + bays.width).toBeLessThanOrEqual(undo.x);
   });
 
   test('book details are a bottom sheet that closes', async ({page}) => {

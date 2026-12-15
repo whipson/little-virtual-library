@@ -259,17 +259,17 @@ test.describe('upright phone', () => {
 
   test('the button fits in the bar and the book is brought across to the middle', async ({page}) => {
     await library(page, records(120));
-    for (const id of ['#addbook', '#searchbtn', '#undo', '#menubtn', '#zin']) {
+    for (const id of ['#addbook', '#searchbtn', '#undo', '#menubtn']) {
       const b = await page.locator(id).boundingBox();
       expect(b.x + b.width, id).toBeLessThanOrEqual(390);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-    /* the title keeps its room: the button is a magnifying glass here, in the second row */
+    /* the title keeps its room: the button is a magnifying glass here, in the first row */
     expect(await page.locator('.brand').evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
     await expect(page.locator('#searchbtn .word')).toBeHidden();
     await expect(page.locator('#searchbtn .icon')).toBeVisible();
     const row = async sel => Math.round((await page.locator(sel).boundingBox()).y);
-    expect(await row('#searchbtn')).toBe(await row('#zin'));
+    expect(await row('#searchbtn')).toBe(await row('#addbook'));
     const last = page.locator('#wall .case').last().locator('.book').last();
     const id = await last.getAttribute('data-id');
     const label = await last.getAttribute('aria-label');
