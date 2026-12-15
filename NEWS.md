@@ -2,6 +2,10 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.0.38
+
+- **A closer default zoom** on desktop: the opening zoom now fills the window height with the tallest bookcase, instead of leaving about a hundred pixels of empty floor below it (for example 100% rather than 90% in a 900 pixel tall window). It still rounds down, so the whole bookcase fits without scrolling. Phones are unchanged
+
 ## v0.0.37
 
 - **A tidier top bar on phones**: held upright, the title, Search, Add book and the menu share the first row, and the bookcase numbers get the second row with Undo, so they are no longer squeezed and clipped. The Zoom buttons are hidden on touch phones, upright or sideways; pinch the shelves to zoom

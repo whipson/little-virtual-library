@@ -163,3 +163,19 @@ test.describe('by touch', () => {
     await expect(page.locator('.ghost')).toHaveCount(0);
   });
 });
+
+test('the opening zoom fills the window height without scrolling', async ({page}) => {
+  for (const height of [720, 900]) {
+    await page.setViewportSize({width: 1400, height});
+    await library(page);
+    const m = await page.evaluate(() => {
+      const sc = document.querySelector('.scroller'), cs = [...document.querySelectorAll('.case')];
+      const top = Math.min(...cs.map(c => c.getBoundingClientRect().top)), bottom = Math.max(...cs.map(c => c.getBoundingClientRect().bottom));
+      return {scrolls: sc.scrollHeight > sc.clientHeight, slack: sc.clientHeight - (bottom - top) - 18 * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--S')) - 26 * parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--S')), S: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--S'))};
+    });
+    expect(m.scrolls).toBe(false);
+    /* less than one zoom step (5% of the bookcase) is left over, plus the room kept for a scrollbar */
+    expect(m.slack).toBeLessThan(765 * 0.05 + 16 + 8);
+    expect(m.S).toBeGreaterThanOrEqual(height === 900 ? 1 : 0.75);
+  }
+});
