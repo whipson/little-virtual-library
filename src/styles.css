@@ -403,3 +403,8 @@ body.drag-mouse .wall{pointer-events:none}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* admiring the shelves (idle.js): the bars fade after a while without input. They stay where they are, so nothing on the page moves */
+.bar,.hint,.cart-bar{transition:opacity .25s ease}
+body.idle .bar,body.idle .hint,body.idle .cart-bar{opacity:0;pointer-events:none;transition-duration:1.6s}
+body.idle,body.idle *{cursor:none!important}

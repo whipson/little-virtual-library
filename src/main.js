@@ -22,6 +22,7 @@ import {autoZoom, render} from './render.js';
 import {screen} from './screen.js';
 import Search from './Search.svelte';
 import SelectionPanel from './SelectionPanel.svelte';
+import {setupIdle} from './idle.js';
 import {setupSelection} from './selection.js';
 import {setupSync} from './sync.js';
 import {say} from './status.js';
@@ -60,6 +61,7 @@ setupPinch();
 setupOffline();
 setupSync();
 setupAccount();
+setupIdle();
 
 /* ---------- boot ---------- */
 var resizeT=0, width=window.innerWidth;
