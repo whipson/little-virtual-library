@@ -179,3 +179,74 @@ test('the opening zoom fills the window height without scrolling', async ({page}
     expect(m.S).toBeGreaterThanOrEqual(height === 900 ? 1 : 0.75);
   }
 });
+
+const scale = page => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--S')));
+
+test('zoom is not held to steps of 0.05, and the buttons move by 0.05', async ({page}) => {
+  await library(page);
+  const was = await scale(page);
+  await page.locator('#zin').click();
+  expect(await scale(page)).toBeCloseTo(Math.min(1.4, was + 0.05), 2);
+  await page.locator('#zout').click();
+  expect(await scale(page)).toBeCloseTo(was, 2);
+  /* the opening zoom is not rounded to a step of 0.05 either */
+  await page.setViewportSize({width: 1400, height: 873});
+  await library(page);
+  expect(Math.round((await scale(page)) * 100) % 5).not.toBe(0);
+});
+
+test('ctrl and wheel zoom the shelves: stretched while it goes on, redrawn once after, the spot under the pointer kept', async ({page}) => {
+  await library(page);
+  const target = book(page, (await row(page, 0, 0))[2]);
+  const spot = async () => { const b = await target.boundingBox(); return {x: b.x + b.width / 2, y: b.y + b.height / 2}; };
+  const at = await spot(), was = await scale(page);
+  /* a trackpad pinch: many small amounts, all inside one settling time, so what the page does meanwhile is read at once */
+  const during = await page.evaluate(({x, y}) => {
+    const sc = document.querySelector('.scroller'), blocked = [];
+    for (let i = 0; i < 12; i++) {
+      const e = new WheelEvent('wheel', {ctrlKey: true, deltaY: -4, clientX: x, clientY: y, bubbles: true, cancelable: true});
+      sc.dispatchEvent(e);
+      blocked.push(e.defaultPrevented);
+    }
+    return {transform: sc.firstElementChild.style.transform, S: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--S')), blocked: blocked.every(Boolean)};
+  }, at);
+  expect(during.transform).toContain('scale(');
+  expect(during.S).toBe(was);
+  expect(during.blocked).toBe(true);
+  await expect.poll(() => scale(page), {timeout: 3000}).toBeGreaterThan(was + 0.1);
+  expect(await page.evaluate(() => document.querySelector('.scroller').firstElementChild.style.transform)).toBe('');
+  const now = await spot();
+  expect(Math.abs(now.x - at.x)).toBeLessThan(3);
+  expect(Math.abs(now.y - at.y)).toBeLessThan(3);
+  expect(await spilling(page)).toBe(0);
+});
+
+test('a wheel notch with ctrl steps the zoom by a tenth, and the limits hold', async ({page}) => {
+  await library(page);
+  await page.mouse.move(700, 400);
+  await page.keyboard.down('Control');
+  const was = await scale(page);
+  await page.mouse.wheel(0, -100);
+  await expect.poll(() => scale(page), {timeout: 3000}).toBeCloseTo(Math.min(1.4, was * 1.1), 1);
+  for (let i = 0; i < 8; i++) await page.mouse.wheel(0, 100);
+  await expect.poll(() => scale(page), {timeout: 3000}).toBe(0.6);
+  for (let i = 0; i < 10; i++) await page.mouse.wheel(0, -100);
+  await expect.poll(() => scale(page), {timeout: 3000}).toBe(1.4);
+  await page.keyboard.up('Control');
+});
+
+test('at in-between zooms no text spills out of its book', async ({page}) => {
+  await library(page);
+  const seen = new Set();
+  await page.mouse.move(700, 400);
+  await page.keyboard.down('Control');
+  for (const dy of [-13, 9, -7, 21, -30]) {
+    await page.mouse.wheel(0, dy);
+    await expect.poll(() => page.evaluate(() => document.querySelector('.scroller').firstElementChild.style.transform), {timeout: 3000}).toBe('');
+    seen.add(await scale(page));
+    expect(await spilling(page)).toBe(0);
+  }
+  await page.keyboard.up('Control');
+  /* some of them are not on a step of 0.05 */
+  expect([...seen].some(v => Math.round(v * 100) % 5 !== 0)).toBe(true);
+});

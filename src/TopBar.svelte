@@ -89,7 +89,7 @@
   </div>
   <div class="group zoom">
     <span class="lbl">Zoom</span>
-    <button id="zout" aria-label="Zoom out" onclick={()=>zoomBy(-.1)}>&minus;</button><button id="zin" aria-label="Zoom in" onclick={()=>zoomBy(.1)}>+</button>
+    <button id="zout" aria-label="Zoom out" onclick={()=>zoomBy(-.05)}>&minus;</button><button id="zin" aria-label="Zoom in" onclick={()=>zoomBy(.05)}>+</button>
   </div>
   <div class="menu-wrap">
     <button id="menubtn" bind:this={menuButton} aria-label="Menu" aria-expanded={open} aria-controls="menu" title="Menu" onclick={()=>open?closeMenu():openMenu()}>&#9776;</button>

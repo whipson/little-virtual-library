@@ -17,7 +17,7 @@
   <h2 id="helph">How to use</h2>
   <h3>Books</h3>
   <ul>
-    <li class="mouse-only">Click a book to pull it out.</li>
+    <li class="mouse-only">Click a book to pull it out. To look closer, use the Zoom buttons, or hold Ctrl and scroll (on a trackpad, pinch).</li>
     <li class="touch-only">Tap a book to pull it out; pinch the shelves to look closer.</li>
     <li>To correct a book’s title, author, pages, year, date read or rating, open it and choose Edit details.</li>
     <li class="mouse-only">Drag a book to reshelve it.</li>

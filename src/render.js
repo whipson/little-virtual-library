@@ -77,5 +77,5 @@ export function autoZoom(){
   if(app.books.length)avail-=30;
   if(state.cart.length&&!app.cartClosed)total+=SH;
   /* round down, so the tallest bookcase always fits without scrolling */
-  app.S=Math.max(.6,Math.min(1.1,Math.floor(avail/total*20+1e-6)/20));
+  app.S=Math.max(.6,Math.min(1.1,Math.floor(avail/total*100+1e-6)/100));
 }
