@@ -21,8 +21,13 @@ export function toggleRoom(){
   try{localStorage.setItem(PREF,on?'room':'flat');}catch(e){}
   if(on)open();else mod.setOn(false);
 }
+/* index.html hides the flat shelves before they are first drawn, so they do not show ahead of the room */
+const WAIT=8000; /* a load that stalls should not leave the page blank */
+function reveal(){document.body.classList.remove('opening');}
 export function setupRoom(){
   let want=null;
   try{want=localStorage.getItem(PREF);}catch(e){}
-  if(want!=='flat'&&canRoom())open();
+  if(want==='flat'||!canRoom()){reveal();return;}
+  const timer=setTimeout(reveal,WAIT);
+  open().finally(()=>{clearTimeout(timer);reveal();});
 }

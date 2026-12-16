@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/src/styles.css">
 </head>
 <body>
+<!-- opening in 3D: keep the flat shelves out of sight from the first paint; room.js shows the page again -->
+<script>(function(){var want=null;try{want=localStorage.getItem('virtual-library-view');}catch(e){}if(want!=='flat')document.body.classList.add('opening');})();</script>
 <main class="room">
   <div class="empty" id="empty">Your shelves are empty. Use <b>Add book</b>, or <b>Import CSV</b> in the &#9776; menu, to fill them.</div>
   <div class="scroller" id="scroller">

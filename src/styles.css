@@ -273,6 +273,9 @@ body:has(#restyle:not([hidden])) .book.selected::after{box-shadow:inset 0 0 0 2p
 .stars span{position:absolute;left:0;top:0;overflow:hidden;color:var(--lamp)}
 .cart{-webkit-user-select:none;user-select:none;flex:none;background:var(--panel);border-top:2px solid var(--ash-d);padding:6px 16px 0}
 .cart[hidden],.empty[hidden]{display:none}
+/* while the 3D room loads: laid out as usual, but not shown */
+body.opening .room{background:#231913}
+body.opening .scroller,body.opening .cart,body.opening .empty{visibility:hidden}
 .cart.closed{padding-bottom:6px}
 .cart-bar{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 4px;padding:2px 0;font-size:12px;text-align:left;color:var(--muted);background:none;border:0;border-radius:4px}
 .cart.closed .cart-bar{margin:0}

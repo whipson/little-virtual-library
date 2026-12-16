@@ -47,6 +47,34 @@ test('the room opens by default, and the menu goes to the flat shelves and back,
   await expect(page.locator('body')).toHaveClass(/three/);
 });
 
+/* hold back the 3D code, to look at the page while it is still on its way */
+async function held(page) {
+  let release;
+  const gate = new Promise(r => release = r);
+  await page.route(/\/assets\/view-.*\.js$/, async r => { await gate; await r.continue(); });
+  return release;
+}
+
+test('the flat shelves do not show while the room loads', async ({page}) => {
+  await room(page);
+  const release = await held(page);
+  await page.reload({waitUntil: 'commit'});
+  await expect(page.locator('#addbook')).toBeVisible();
+  await expect(page.locator('#wall .book').first()).toBeAttached();
+  await expect(page.locator('#wall .book').first()).toBeHidden();
+  release();
+  await expect(page.locator('body')).toHaveClass(/three/);
+  await expect(page.locator('body')).not.toHaveClass(/opening/);
+});
+
+test('a room that cannot load leaves the flat shelves showing', async ({page}) => {
+  await room(page);
+  await page.route(/\/assets\/view-.*\.js$/, r => r.abort());
+  await page.reload();
+  await expect(page.locator('#wall .book').first()).toBeVisible();
+  await expect(page.locator('body')).not.toHaveClass(/opening/);
+});
+
 test('an empty library can be filled from the room', async ({page}) => {
   await page.goto('/');
   await painted(page);

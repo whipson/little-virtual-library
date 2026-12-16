@@ -2,6 +2,10 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.1.3
+
+- **The app opens straight into the 3D room.** The flat shelves no longer show for a moment while the room loads. If it cannot start, or takes more than eight seconds, the flat shelves appear as before.
+
 ## v0.1.2
 
 - **The unshelved section is back in the 3D room.** Unshelved books no longer wait on a trolley beside the first bookcase: they sit in the same section below the room as on the flat shelves, which folds away the same way. Drag a book from it onto a shelf in the room, or drag one off a shelf down into it, at the spot you want.
