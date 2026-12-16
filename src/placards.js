@@ -13,6 +13,9 @@ import {app, state} from './store.svelte.js';
 
 /* ---------- shelf placards ---------- */
 /* The slots are drawn by Slot.svelte; this file handles what is done to them. */
+/* The 3D room fills this in while it is showing: aim(x, y) says which slot is under the pointer, show(to) marks it
+   (nothing takes the mark away) and scale() is how big a placard looks there beside its size in the page. */
+export var plRoom={aim:null,show:null,scale:null};
 function slotNode(c,r,slot){return wall.querySelector('.slot[data-c="'+c+'"][data-r="'+r+'"][data-s="'+slot+'"]');}
 function editPlacard(c,r,slot){
   var p=placardAt(state.cases[c],r,slot);
@@ -50,12 +53,18 @@ function stirred(){
 function placardTarget(){
   var d=app.plDrag;
   d.to=null;
-  var sec=shelfAt(d.x,d.y);if(!sec){showPlacardAim();return;}
-  var rect=sec.getBoundingClientRect(),slot=Math.max(0,Math.min(2,Math.floor((d.x-rect.left)/rect.width*3)));
-  var c=+sec.dataset.c,r=+sec.dataset.r,own=c===d.c&&r===d.r&&slot===d.slot;
-  var taken=!own&&!!placardAt(state.cases[c],r,slot);
-  d.to={c:c,r:r,slot:slot,taken:taken,own:own};
+  var at=app.room?plRoom.aim(d.x,d.y):pageSlot(d.x,d.y);
+  if(at){
+    var own=at.c===d.c&&at.r===d.r&&at.slot===d.slot;
+    d.to={c:at.c,r:at.r,slot:at.slot,own:own,taken:!own&&!!placardAt(state.cases[at.c],at.r,at.slot)};
+  }
+  if(app.room)plRoom.show(d.to);
   showPlacardAim();
+}
+function pageSlot(x,y){
+  var sec=shelfAt(x,y);if(!sec)return null;
+  var rect=sec.getBoundingClientRect();
+  return {c:+sec.dataset.c,r:+sec.dataset.r,slot:Math.max(0,Math.min(2,Math.floor((x-rect.left)/rect.width*3)))};
 }
 function showPlacardAim(){
   var d=app.plDrag,a=app.plAim,to=d.to;
@@ -65,10 +74,13 @@ function showPlacardAim(){
 function placardTick(){
   if(!app.plDrag||!app.plDrag.started)return;
   var sr=scroller.getBoundingClientRect(),d=app.plDrag,edge=Math.min(70,sr.width*.08);
-  if(d.x<sr.left+edge)scroller.scrollLeft-=Math.ceil((sr.left+edge-d.x)/6);
-  else if(d.x>sr.right-edge)scroller.scrollLeft+=Math.ceil((d.x-(sr.right-edge))/6);
-  if(d.y>sr.top&&d.y<sr.top+40)scroller.scrollTop-=8;
-  else if(d.y<sr.bottom&&d.y>sr.bottom-40)scroller.scrollTop+=8;
+  /* the room moves its own view when a placard is held near a side */
+  if(!app.room){
+    if(d.x<sr.left+edge)scroller.scrollLeft-=Math.ceil((sr.left+edge-d.x)/6);
+    else if(d.x>sr.right-edge)scroller.scrollLeft+=Math.ceil((d.x-(sr.right-edge))/6);
+    if(d.y>sr.top&&d.y<sr.top+40)scroller.scrollTop-=8;
+    else if(d.y<sr.bottom&&d.y>sr.bottom-40)scroller.scrollTop+=8;
+  }
   d.ghost.style.left=(d.x-d.offX)+'px';d.ghost.style.top=(d.y-d.offY)+'px';
   placardTarget();
   d.raf=requestAnimationFrame(placardTick);
@@ -76,6 +88,7 @@ function placardTick(){
 export function endPlacardDrag(commit){
   var d=app.plDrag;app.plDrag=null;if(!d||!d.started)return;
   cancelAnimationFrame(d.raf);d.ghost.remove();app.plAim=null;
+  if(app.room)plRoom.show(null);
   var to=d.to;
   if(commit&&to&&!to.taken&&!to.own){
     movePlacard(d,to);
@@ -123,6 +136,10 @@ export function setupPlacards(){
     g.style.cssText='width:'+rect.width+'px;height:'+rect.height+'px;font:'+cs.fontWeight+' '+cs.fontSize+'/'+rect.height+'px '+cs.fontFamily;
     document.body.appendChild(g);
     d.ghost=g;d.offX=d.sx-rect.left;d.offY=d.sy-rect.top;d.started=true;
+    if(app.room){
+      var z=plRoom.scale();g.style.scale=z;g.style.transformOrigin='0 0';
+      d.offX=rect.width*z/2;d.offY=rect.height*z/2;
+    }
     showPlacardAim();
     placardTick();
   });

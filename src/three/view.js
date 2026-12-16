@@ -4,14 +4,16 @@ import * as THREE from 'three';
 import './three.css';
 import {flushSync} from 'svelte';
 
-import {moveToShelf, setPlacard, unshelve} from '../actions.js';
+import {setPlacard} from '../actions.js';
 import {closeEditor} from '../bookcases.js';
 import {brushApply} from '../brush.js';
 import {closeDetail, openDetail} from '../detail.js';
 import {coverHTML} from '../cover.js';
+import {liftFromRoom, room as dragRoom} from '../drag.js';
 import {hasRoomFor, locate, placardAt, PLACARD_MAX} from '../layout.js';
-import {autoZoom, fitTitles, render} from '../render.js';
+import {autoZoom, fitTitles, flatZoom, render} from '../render.js';
 import {screen as panels} from '../screen.js';
+import {plRoom} from '../placards.js';
 import {clearSelection, selectClick, selection} from '../selection.js';
 import {app, state} from '../store.svelte.js';
 import {three} from '../walk.js';
@@ -19,10 +21,10 @@ import {paint} from './paint.js';
 
 const U=.01, DEPTH=1.7, TEX=Math.min(devicePixelRatio,2)>1.4?2:1.6;
 const $=id=>document.getElementById(id);
-let renderer,scene,camera,host,room,furniture,bookGroup,marker,dirty=true,active=false;
+let renderer,scene,camera,host,room,furniture,bookGroup,hints,marker,slotMark,dirty=true,active=false;
 const books=new Map();
 const TOUCH=matchMedia('(pointer:coarse)').matches;
-let cases=[], shelves=[], size={w:6,h:5}, tall=5, cartBox=null;
+let cases=[], shelves=[], size={w:6,h:5}, tall=5;
 const cam={x:0,y:2.5,lean:0}, at={x:0,y:2.5,lean:0};
 let lastFound=null, started=false;
 
@@ -88,7 +90,7 @@ let furnitureSig='';
 function buildFurniture(wall,found){
   const sig=JSON.stringify(state.cases.map(c=>[c.name,c.material,c.finish,c.trim,c.width,c.shelves.length,c.locked,c.noPlate,c.placards]))+app.fonts+'|'+size.w+'x'+size.h;
   if(sig===furnitureSig)return;
-  furnitureSig=sig;clear(furniture);furniture.userData.gen=(furniture.userData.gen||0)+1;
+  furnitureSig=sig;clear(furniture);buildHints(wall);furniture.userData.gen=(furniture.userData.gen||0)+1;
   found.forEach(el=>{
     const body=el.querySelector('.body'),b=rel(body,wall),glass=el.classList.contains('glass');
     slab(body,wall,{z:-DEPTH/2,depth:.08});
@@ -98,9 +100,53 @@ function buildFurniture(wall,found){
     el.querySelectorAll('.plate:not(.bare)').forEach(p=>slab(p,wall,{z:DEPTH/2+.05,flat:true}));
     el.querySelectorAll('.crown,.dentil,.plinth').forEach(p=>slab(p,wall,{depth:DEPTH+(p.classList.contains('dentil')?.08:.22),z:.04}));
     el.querySelectorAll('.pediment,.corbel').forEach(p=>slab(p,wall,{z:DEPTH/2+.1,flat:true}));
-    el.querySelectorAll('.slot .placard').forEach(p=>slab(p,wall,{z:DEPTH/2+.06,flat:true}));
+    el.querySelectorAll('.slot .placard').forEach(p=>{
+      const m=slab(p,wall,{z:DEPTH/2+.06,flat:true}),d=p.parentNode.dataset;
+      if(m)m.userData.slot=slotKey(d.c,d.r,d.s);
+    });
   });
 }
+
+/* ---------- shelf placards ---------- */
+const slotKey=(c,r,slot)=>c+' '+r+' '+slot;
+/* the faint "+" on each free slot: shown while there is activity, as on the flat shelves, and brightest under the mouse */
+let plus=null,hovered='';
+function plusPicture(){
+  const c=document.createElement('canvas');c.width=112;c.height=64;
+  const g=c.getContext('2d');g.fillStyle='rgba(246,221,164,.9)';g.beginPath();g.roundRect(0,0,112,64,8);g.fill();
+  g.strokeStyle='#2a1d05';g.lineWidth=6;g.beginPath();g.moveTo(56,14);g.lineTo(56,50);g.moveTo(38,32);g.lineTo(74,32);g.stroke();
+  return c;
+}
+function buildHints(wall){
+  plus=plus||texture(plusPicture());
+  for(const m of hints.children){m.geometry.dispose();m.material.dispose();}
+  hints.clear();
+  for(const el of wall.querySelectorAll('.slot')){
+    if(!el.querySelector('.add'))continue;
+    const r=rel(el,wall),d=el.dataset;
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(.28,.16),new THREE.MeshBasicMaterial({map:plus,transparent:true,opacity:0,depthWrite:false}));
+    m.position.set((r.x+r.w/2)*U,size.h-(r.y+r.h/2)*U,DEPTH/2+.06);m.visible=false;m.userData.slot=slotKey(d.c,d.r,d.s);
+    hints.add(m);
+  }
+}
+/* the slot at (x, y) on the screen: a band along the front edge of a shelf board, a finger deep */
+function slotAt(x,y){
+  const view=host.getBoundingClientRect();
+  if(x<view.left||x>=view.right||y<view.top||y>=view.bottom)return null;
+  const p=onFront(x,y,DEPTH/2);if(!p)return null;
+  for(const s of shelves)if(p.x>=s.x&&p.x<=s.x+s.w&&p.y>s.y+s.h-2&&p.y<s.y+s.h+22)return {c:s.c,r:s.r,slot:Math.max(0,Math.min(2,Math.floor((p.x-s.x)/s.w*3))),shelf:s};
+  return null;
+}
+/* where a carried placard would hang, amber if it can and red if another is there */
+function showSlot(to){
+  slotMark.visible=!!to;dirty=true;
+  if(!to)return;
+  const s=shelves.find(s=>s.c===to.c&&s.r===to.r),w=s.w/3;
+  slotMark.material.color.set(to.taken?'#e2573f':'#ffcf7a');
+  slotMark.position.set((s.x+w*(to.slot+.5))*U,size.h-(s.y+s.h+8)*U,DEPTH/2+.08);slotMark.scale.set(w*U*.96,.2,1);
+}
+/* how many screen pixels a unit of the page covers at the shelf fronts */
+const onScreen=()=>host.clientHeight*U/(2*tan()*(at.dist-DEPTH/2));
 
 /* ---------- books ---------- */
 function makeBook(id){
@@ -170,39 +216,19 @@ function sync(){
   buildFurniture(wall,caseEls);
 
   const seen=new Set();
-  const stand=(el,x,y,w,h,z,where)=>{
+  const stand=(el,x,y,w,h,z)=>{
     const id=el.dataset.id;if(seen.has(id))return;seen.add(id);
     const mesh=books.get(id)||makeBook(id),u=mesh.userData;
     const hu=h*U,d=Math.min(DEPTH-.25,hu*.626);
     u.size.set(w*U*.985,hu,d);mesh.scale.copy(u.size);
-    u.target.set(x*U+w*U/2,y+hu/2,z-d/2);u.where=where;u.el=el;
+    u.target.set(x*U+w*U/2,y+hu/2,z-d/2);u.el=el;
     u.found=el.classList.contains('found');u.selected=el.classList.contains('selected');u.flash=el.classList.contains('flash');u.tinted=el.classList.contains('tinted');
     if(u.fresh){mesh.position.copy(u.target);u.fresh=false;}
     dress(mesh,el);
   };
+  /* only shelved books stand in the room: unshelved ones stay in their section of the page, below it */
   for(const s of shelves)for(const el of s.el.querySelectorAll('.book:not(.ghost)')){
-    const r=rel(el,wall);stand(el,r.x,size.h-(r.y+r.h)*U,r.w,r.h,DEPTH/2-.04,'shelf');
-  }
-  /* unshelved books wait on a low trolley to the left of the first case */
-  const cart=$('cartbooks');cartBox=null;
-  const loose=cart?Array.from(cart.querySelectorAll('.book:not(.ghost)')):[];
-  if(loose.length){
-    const cr=cart.getBoundingClientRect(),wide=Math.max(120,...loose.map(el=>el.getBoundingClientRect().right-cr.left)),left=(cases[0]?cases[0].x:0)-wide-90;
-    const rows=[...new Set(loose.map(el=>Math.round(el.getBoundingClientRect().bottom)))].sort((a,b)=>b-a);
-    for(const el of loose){
-      const r=rel(el,cart),tier=rows.indexOf(Math.round(el.getBoundingClientRect().bottom));
-      stand(el,left+r.x,(.45+tier*2.3),r.w,r.h,DEPTH/2-.2,'cart');
-    }
-    cartBox={x:left-20,w:wide+40,tiers:rows.length};
-  }
-  const trolley=JSON.stringify(cartBox);
-  if(trolley!==room.userData.trolley){
-    room.userData.trolley=trolley;const g=room.userData.cart;clear(g);
-    if(cartBox){
-      const w=cartBox.w*U,x=cartBox.x*U+w/2;
-      for(let i=0;i<cartBox.tiers;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(w,.12,DEPTH-.2),std({color:'#6b4429'}));m.position.set(x,.39+i*2.3,0);g.add(m);}
-      for(const s of [-1,1]){const m=new THREE.Mesh(new THREE.BoxGeometry(.1,cartBox.tiers*2.3,DEPTH-.2),std({color:'#59381f'}));m.position.set(x+s*(w/2+.05),cartBox.tiers*1.15,0);g.add(m);}
-    }
+    const r=rel(el,wall);stand(el,r.x,size.h-(r.y+r.h)*U,r.w,r.h,DEPTH/2-.04);
   }
   for(const [id,mesh] of books)if(!seen.has(id)){bookGroup.remove(mesh);takeOut(mesh,false);mesh.userData.mat.map?.dispose();mesh.userData.mat.dispose();books.delete(id);}
 
@@ -219,12 +245,12 @@ function farDistance(){
   const widest=Math.max(4,...cases.map(c=>c.w*U));
   return Math.max((tall+1.1)/2/tan(),(widest+.5)/2/(tan()*camera.aspect))+DEPTH/2;
 }
-function left(){return cartBox?cartBox.x*U+1:(cases[0]?(cases[0].x+cases[0].w/2)*U:0);}
+function left(){return cases[0]?(cases[0].x+cases[0].w/2)*U:0;}
 function right(){const c=cases[cases.length-1];return c?(c.x+c.w/2)*U:0;}
 function clamp(){
   cam.lean=Math.max(0,Math.min(1,cam.lean));
   /* leaning in gives room to either side of the end bookcases, as it does above and below */
-  const aside=c=>c?c.w*U/2*cam.lean:0,lo=left()-aside(cartBox?null:cases[0]),hi=Math.max(left(),right())+aside(cases[cases.length-1]);
+  const aside=c=>c?c.w*U/2*cam.lean:0,lo=left()-aside(cases[0]),hi=Math.max(left(),right())+aside(cases[cases.length-1]);
   cam.x=Math.max(lo,Math.min(hi,cam.x));
   const spare=tall/2*cam.lean+.3;
   cam.y=Math.max(tall/2-spare,Math.min(tall/2+spare,cam.y));
@@ -248,7 +274,10 @@ function leanBy(by,x,y,wasX=x,wasY=y){
   clamp();aimCamera(at);dirty=true;
 }
 
+const cartRow=()=>$('cartbooks');
 function layoutHost(){
+  /* the unshelved section is the flat shelves' own, drawn at the size it has there */
+  const zoom=String(flatZoom());if(cartRow().style.zoom!==zoom)cartRow().style.zoom=zoom;
   const r=document.querySelector('main').getBoundingClientRect();
   Object.assign(host.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
   $('threeui').style.top=(r.bottom-44)+'px';
@@ -280,7 +309,7 @@ function onFront(x,y,z=DEPTH/2-.04){
   aim(x,y);const p=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,0,1),-z),new THREE.Vector3());
   return p?{x:p.x/U,y:(size.h-p.y)/U,v:p}:null;
 }
-let press=null,pinch=0,mid=null,drag=null;
+let press=null,pinch=0,mid=null,aimed=null;
 const middle=(a,b)=>({x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2});
 /* momentum: a swipe let go of while still moving carries on and slows, as scrolling does on a phone */
 let glide=null,trail=[];
@@ -300,24 +329,35 @@ function coast(dt){
   if(Math.hypot(glide.vx,glide.vy)<.12)glide=null;
 }
 function down(e){
-  if(e.button>0)return;
+  if(e.button>0||app.drag)return;
   renderer.domElement.setPointerCapture?.(e.pointerId);pointers.set(e.pointerId,e);
-  if(pointers.size===2){if(press){clearTimeout(press.timer);press.moved=true;press.pinched=true;}trail=[];const [a,b]=[...pointers.values()];pinch=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);mid=middle(a,b);return;}
+  if(app.plDrag?.started)return;
+  if(pointers.size===2){app.plDrag=null;if(press){clearTimeout(press.timer);press.moved=true;press.pinched=true;}trail=[];const [a,b]=[...pointers.values()];pinch=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);mid=middle(a,b);return;}
   const caught=!!glide&&Math.hypot(glide.vx,glide.vy)>.8;glide=null;trail=[];
   const mesh=pickBook(e.clientX,e.clientY);
+  /* a placard can be picked up: placards.js carries it from the first move */
+  const slot=!mesh&&slotAt(e.clientX,e.clientY);
+  const placard=slot&&$('wall').querySelector(`.slot[data-c="${slot.c}"][data-r="${slot.r}"][data-s="${slot.slot}"] .placard`);
+  if(placard)app.plDrag={c:slot.c,r:slot.r,slot:slot.slot,el:placard,sx:e.clientX,sy:e.clientY,x:e.clientX,y:e.clientY,started:false,to:null};
   press={caught,t:e.timeStamp,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,mesh,moved:false,touch:e.pointerType==='touch',timer:0,range:e.shiftKey,toggle:e.ctrlKey||e.metaKey};
   if(mesh&&press.touch&&!caught)press.timer=setTimeout(()=>{if(press&&!press.moved&&app.pulled!==press.mesh.userData.id){navigator.vibrate?.(10);lift(press.x,press.y);}},320);
 }
 function move(e){
-  if(!pointers.has(e.pointerId)){if(e.pointerType==='mouse')host.style.cursor=pickBook(e.clientX,e.clientY)?'pointer':'grab';return;}
+  if(!pointers.has(e.pointerId)){
+    if(e.pointerType==='mouse'){
+      const book=pickBook(e.clientX,e.clientY),slot=!book&&slotAt(e.clientX,e.clientY);
+      hovered=slot?slotKey(slot.c,slot.r,slot.slot):'';
+      renderer.domElement.style.cursor=book||slot?'pointer':'grab';dirty=true;
+    }
+    return;
+  }
   pointers.set(e.pointerId,e);
   if(pointers.size===2){
     const [a,b]=[...pointers.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),m=middle(a,b);
     leanBy((d-pinch)/250,m.x,m.y,mid.x,mid.y);pinch=d;mid=m;
     Object.assign(at,cam);return;
   }
-  if(!press)return;
-  if(drag){drag.x=e.clientX;drag.y=e.clientY;carry();return;}
+  if(!press||app.drag||app.plDrag)return;
   if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>(press.touch?9:5)&&!press.moved){
     press.moved=true;clearTimeout(press.timer);
     if(press.mesh&&!press.touch&&app.pulled!==press.mesh.userData.id){lift(e.clientX,e.clientY);return;}
@@ -332,6 +372,11 @@ function move(e){
 }
 function up(e){
   if(!pointers.delete(e.pointerId))return;
+  /* a carried book is put down by drag.js */
+  if(app.drag){pointers.clear();press=null;return;}
+  /* so is a placard by placards.js, unless it was only tapped */
+  if(app.plDrag?.started){pointers.clear();press=null;return;}
+  app.plDrag=null;
   if(pointers.size){
     /* a pinch is over: the finger still down drags on from where it is, not from where the first one began */
     if(press&&pointers.size===1){const [f]=[...pointers.values()];press.lx=f.clientX;press.ly=f.clientY;press.mesh=null;}
@@ -339,7 +384,6 @@ function up(e){
   }
   const p=press;press=null;if(!p)return;
   clearTimeout(p.timer);
-  if(drag){drop(e.type==='pointerup');return;}
   if(e.type!=='pointerup')return;
   if(!p.moved){if(!p.caught)tap(e,p);}
   else if(!p.pinched&&!(p.mesh&&app.pulled===p.mesh.userData.id))fling(e.timeStamp);
@@ -356,12 +400,13 @@ function tap(e,p){
   /* a name plate opens the bookcase settings; the front edge of a shelf takes a placard */
   const at2=onFront(e.clientX,e.clientY,DEPTH/2);
   if(at2){
+    const slot=slotAt(e.clientX,e.clientY);
     const wall=$('wall');
     for(const plate of wall.querySelectorAll('.plate')){
       const r=rel(plate.closest('.plate-row'),wall);
       if(at2.x>=r.x&&at2.x<=r.x+r.w&&at2.y>=r.y&&at2.y<=r.y+r.h){plate.click();return;}
     }
-    for(const s of shelves)if(at2.x>=s.x&&at2.x<=s.x+s.w&&at2.y>s.y+s.h-2&&at2.y<s.y+s.h+22&&!app.pulled){label(s.c,s.r,Math.max(0,Math.min(2,Math.floor((at2.x-s.x)/s.w*3))));return;}
+    if(slot&&!app.pulled){label(slot.c,slot.r,slot.slot);return;}
   }
   closeDetail();closeEditor();clearSelection();
 }
@@ -375,37 +420,29 @@ function label(c,r,slot){
 /* ---------- carrying books ---------- */
 function lift(x,y){
   if(!press||!press.mesh)return;
-  const id=press.mesh.userData.id;
-  closeEditor();if(!app.selected[id])clearSelection();
-  const ids=app.selected[id]?selection():[id];
-  if(app.pulled)closeDetail();
-  drag={ids,x,y,to:null};press.moved=true;carry();
+  const {id,el}=press.mesh.userData;
+  press.moved=true;
+  liftFromRoom(id,el,x,y,press.touch);
 }
-function carry(){
-  const p=onFront(drag.x,drag.y);if(!p)return;
-  drag.point=p.v;drag.to=null;marker.visible=false;
+/* which shelf and place is under the pointer, for drag.js */
+function aimShelf(x,y,ids){
+  const view=host.getBoundingClientRect(),over=x>=view.left&&x<view.right&&y>=view.top&&y<view.bottom;
+  const p=over?onFront(x,y):null;
+  marker.visible=false;aimed=p&&p.v;dirty=true;
   let best=null,dist=40;
-  for(const s of shelves){
+  if(p)for(const s of shelves){
     if(p.x<s.x-24||p.x>s.x+s.w+24)continue;
     const d=p.y<s.y?s.y-p.y:Math.max(0,p.y-s.y-s.h);
     if(d<dist){dist=d;best=s;}
   }
-  if(best){
-    const others=Array.from(best.el.querySelectorAll('.book:not(.ghost)')).filter(el=>!drag.ids.includes(el.dataset.id)).map(el=>rel(el,$('wall')));
-    let index=0,x=best.x;
-    for(const r of others)if(p.x>r.x+r.w/2){index++;x=r.x+r.w;}
-    const room_=hasRoomFor(best.c,best.r,drag.ids);
-    drag.to={c:best.c,r:best.r,index,ok:room_};
-    marker.visible=true;marker.material.color.set(room_?'#ffcf7a':'#e2573f');
-    marker.position.set(x*U,size.h-(best.y+best.h/2)*U,DEPTH/2);marker.scale.y=best.h*U*.95;
-  }
-  dirty=true;
-}
-function drop(commit){
-  const d=drag;drag=null;marker.visible=false;
-  if(commit&&d.to&&d.to.ok)moveToShelf(d.ids,d.to.c,d.to.r,d.to.index);
-  else if(commit&&!d.to&&d.ids.some(id=>locate(id)))unshelve(d.ids,null);
-  render();later();
+  if(!best)return {over,shelf:null};
+  const others=Array.from(best.el.querySelectorAll('.book:not(.ghost)')).filter(el=>!ids.includes(el.dataset.id)).map(el=>rel(el,$('wall')));
+  let index=0,at_=best.x;
+  for(const r of others)if(p.x>r.x+r.w/2){index++;at_=r.x+r.w;}
+  const fits=hasRoomFor(best.c,best.r,ids);
+  marker.visible=true;marker.material.color.set(fits?'#ffcf7a':'#e2573f');
+  marker.position.set(at_*U,size.h-(best.y+best.h/2)*U,DEPTH/2);marker.scale.y=best.h*U*.95;
+  return {over,shelf:{c:best.c,r:best.r,index,full:!fits}};
 }
 
 /* ---------- frame ---------- */
@@ -422,10 +459,31 @@ function frame(now){
   if(!active)return;
   const dt=Math.min(.05,(now-last)/1000);last=now;
   const k=1-Math.exp(-dt*7);
+  const drag=app.drag&&app.drag.started?app.drag:null;
   let moving=dirty||!!drag;
   if(drag){
     const r=host.getBoundingClientRect(),edge=Math.min(70,r.width*.12);
-    if(drag.x<r.left+edge){cam.x-=dt*6;clamp();carry();}else if(drag.x>r.right-edge){cam.x+=dt*6;clamp();carry();}
+    if(drag.y>=r.top&&drag.y<r.bottom){
+      if(drag.x<r.left+edge){cam.x-=dt*6;clamp();}else if(drag.x>r.right-edge){cam.x+=dt*6;clamp();}
+    }
+  }
+  const card=app.plDrag&&app.plDrag.started?app.plDrag:null;
+  if(card){
+    const r=host.getBoundingClientRect(),edge=Math.min(70,r.width*.12);
+    if(card.x<r.left+edge){cam.x-=dt*6;clamp();moving=true;}else if(card.x>r.right-edge){cam.x+=dt*6;clamp();moving=true;}
+  }
+  const lively=$('wall').classList.contains('active');
+  for(const m of hints.children){
+    const want=m.userData.slot===hovered?1:lively?.38:0,now=m.material.opacity;
+    if(now===want)continue;
+    m.material.opacity=Math.abs(want-now)<.01?want:now+(want-now)*Math.min(1,dt*(want>now?12:3.5));
+    m.visible=m.material.opacity>0;moving=true;
+  }
+  /* the placard being carried hangs faded where it was */
+  const from=card?slotKey(card.c,card.r,card.slot):'';
+  for(const m of furniture.children)if(m.userData.slot){
+    const want=m.userData.slot===from?.35:1,front=[].concat(m.material)[0];
+    if(front.opacity!==want){front.opacity=want;moving=true;}
   }
   if(glide){coast(dt);moving=true;}
   for(const key of ['x','y','lean'])if(Math.abs(cam[key]-at[key])>.0004){at[key]+=(cam[key]-at[key])*k;moving=true;}
@@ -435,7 +493,10 @@ function frame(now){
   if(app.bay!==nearest())app.bay=nearest();
   for(const [id,mesh] of books){
     const u=mesh.userData,held=app.pulled===id;
-    const carried=drag&&drag.ids.includes(id);
+    const carried=!!drag&&drag.ids.includes(id);
+    /* off the room, or led by a book from the unshelved section, the held picture stands for them all */
+    const shown=!carried||(drag.fromRoom&&!!aimed);
+    if(mesh.visible!==shown){mesh.visible=shown;moving=true;}
     const want=held?1:0;
     takeOut(mesh,held||u.t>0);
     if(held)dressCover(mesh);
@@ -443,7 +504,7 @@ function frame(now){
     let goal=u.target.clone();
     if(u.selected)goal.z+=.22;
     if(u.found){goal.z+=.5;goal.y+=.06;}
-    if(carried&&drag.point){const n=drag.ids.indexOf(id);goal.set(drag.point.x+n*mesh.scale.x*1.05,drag.point.y,DEPTH/2+.8);}
+    if(carried&&aimed){const n=drag.ids.indexOf(id);goal.set(aimed.x+n*mesh.scale.x*1.05,aimed.y,DEPTH/2+.8);}
     if(!u.pos)u.pos=mesh.position.clone();
     if(u.pos.distanceToSquared(goal)>1e-6){u.pos.lerp(goal,carried?Math.min(1,k*3):k*1.3);moving=true;}
     let turn=0;
@@ -465,15 +526,18 @@ function frame(now){
 /* ---------- switching the room on and off ---------- */
 let timer=0;
 function later(){clearTimeout(timer);timer=setTimeout(()=>{if(!active)return;sync();},40);}
-let wasClosed=false;
 export function setOn(on){
   if(on===active)return;
   active=on;app.room=on;document.body.classList.toggle('three',on);
   if(on){
-    wasClosed=app.cartClosed;app.S=1;app.cartClosed=false;render();layoutHost();sync();
+    dragRoom.aim=aimShelf;dragRoom.clear=()=>{marker.visible=false;aimed=null;dirty=true;};dragRoom.scale=flatZoom;
+    plRoom.aim=slotAt;plRoom.show=showSlot;plRoom.scale=onScreen;
+    app.S=1;render();layoutHost();sync();
     setTimeout(()=>{layoutHost();sync();},300);
-  }else{app.cartClosed=wasClosed;autoZoom();render();}
+  }else{cartRow().style.zoom='';autoZoom();render();}
 }
+
+function toScreen(v){const p=v.clone().project(camera),r=host.getBoundingClientRect();return [r.left+(p.x+1)/2*r.width,r.top+(1-p.y)/2*r.height];}
 
 export function setupThree(){
   host=document.createElement('div');host.id='three';document.body.appendChild(host);
@@ -491,8 +555,9 @@ export function setupThree(){
   scene=new THREE.Scene();scene.background=new THREE.Color('#231913');
   camera=new THREE.PerspectiveCamera(34,1,.1,300);
   paper=std({color:'#e4d7ba'});
-  room=new THREE.Group();furniture=new THREE.Group();bookGroup=new THREE.Group();room.userData.cart=new THREE.Group();
-  scene.add(room,furniture,bookGroup,room.userData.cart);
+  room=new THREE.Group();furniture=new THREE.Group();bookGroup=new THREE.Group();
+  hints=new THREE.Group();
+  scene.add(room,furniture,bookGroup,hints);
   const wall=new THREE.Mesh(new THREE.PlaneGeometry(400,60),std({color:'#566150'}));wall.position.set(0,30,-DEPTH/2-.1);
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(400,40),std({color:'#4a2f1d'}));floor.rotation.x=-Math.PI/2;floor.position.z=10;
   room.add(wall,floor);
@@ -501,6 +566,8 @@ export function setupThree(){
   const key=new THREE.DirectionalLight('#ffe6c4',1.2);key.position.set(-3,6,8);
   scene.add(new THREE.HemisphereLight('#fff2df','#8a6a50',2.1),key);
   marker=new THREE.Mesh(new THREE.BoxGeometry(.05,1,.08),new THREE.MeshBasicMaterial());marker.visible=false;scene.add(marker);
+  slotMark=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,opacity:.5,depthWrite:false}));slotMark.visible=false;scene.add(slotMark);
+  renderer.domElement.addEventListener('pointerleave',()=>{hovered='';});
 
   const el=renderer.domElement;
   el.addEventListener('pointerdown',down);el.addEventListener('pointermove',move);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
@@ -522,11 +589,11 @@ export function setupThree(){
   three.walk=d=>{if(!active)return false;goCase(nearest()+d);return true;};
 
   new MutationObserver(later).observe($('wall'),{subtree:true,childList:true,attributes:true,characterData:true});
-  new MutationObserver(later).observe($('cart'),{subtree:true,childList:true,attributes:true});
   const resized=()=>{if(!active)return;layoutHost();clearTimeout(resized.t);resized.t=setTimeout(()=>{app.S=1;render();layoutHost();sync();},250);};
   addEventListener('resize',resized);
   new ResizeObserver(()=>{if(active)layoutHost();}).observe(document.querySelector('main'));
   document.fonts.addEventListener('loadingdone',later);
-  window.__three={books,cam,waiting:()=>queue.length+pumping,info:()=>renderer.info.render,screen:id=>{const p=books.get(id).position.clone();p.z+=books.get(id).scale.z/2;p.project(camera);const r=host.getBoundingClientRect();return [r.left+(p.x+1)/2*r.width,r.top+(1-p.y)/2*r.height];}};
+  window.__three={books,cam,hints:()=>hints.children.map(m=>({slot:m.userData.slot,opacity:m.material.opacity,at:toScreen(m.position)})),
+    slot:(c,r,s)=>{const sh=shelves.find(x=>x.c===c&&x.r===r);return toScreen(new THREE.Vector3((sh.x+sh.w*(s+.5)/3)*U,size.h-(sh.y+sh.h+8)*U,DEPTH/2));},waiting:()=>queue.length+pumping,info:()=>renderer.info.render,screen:id=>{const p=books.get(id).position.clone();p.z+=books.get(id).scale.z/2;return toScreen(p);}};
   requestAnimationFrame(frame);
 }

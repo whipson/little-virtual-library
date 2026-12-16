@@ -1,6 +1,6 @@
 /* The 3D room. It draws to a canvas, so these read the app's own state and the small window.__three hook. */
 import {test as base, expect} from '@playwright/test';
-import {importCSV, library, menu, stored} from './helpers.js';
+import {book, importCSV, library, menu, stored} from './helpers.js';
 import {csv, records} from './fixtures.js';
 
 /* no graphics card on the test machine: WebGL is drawn in software */
@@ -65,14 +65,82 @@ test('clicking a book takes it out, and putting it away returns it', async ({pag
   await expect.poll(() => page.evaluate(id => Array.isArray(window.__three.books.get(id).material), id)).toBe(false);
 });
 
-test('a book added by hand appears in the room', async ({page}) => {
-  await room(page);
+/* add a book by hand: it goes to the unshelved section */
+async function addLoose(page, title = 'A New Arrival') {
   await page.locator('#addbook').click();
-  await page.locator('#adder input').first().fill('A New Arrival');
+  await page.locator('#adder input').first().fill(title);
   await page.locator('#adder input').nth(1).fill('Someone');
   await page.locator('#adder input').nth(1).press('Enter');
-  await expect.poll(() => count(page)).toBe(13);
+  await expect(page.locator('#detail')).toContainText(title);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#detail')).toBeHidden();
+  return (await stored(page)).cart[0];
+}
+const shelved = page => page.evaluate(() => JSON.parse(localStorage.getItem('virtual-library-v3')).cases.flatMap(c => c.shelves.flat()));
+const centre = async loc => { const r = await loc.boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+async function drag(page, from, to) {
+  await page.mouse.move(...from);
+  await page.mouse.down();
+  await page.mouse.move(from[0] + 12, from[1] + 12);
+  await page.mouse.move(...to, {steps: 8});
+}
+
+test('an unshelved book stands in the section below the room, as on the flat shelves', async ({page}) => {
+  await room(page);
+  const id = await addLoose(page);
+  await expect(page.locator('#cartbar')).toContainText('1 book');
+  await expect(book(page, id)).toBeInViewport();
+  await expect.poll(() => count(page)).toBe(12);
+  await book(page, id).click();
   await expect(page.locator('#detail')).toContainText('A New Arrival');
+});
+
+test('an unshelved book can be dragged onto a shelf in the room', async ({page}) => {
+  await room(page);
+  const id = await addLoose(page);
+  await page.waitForTimeout(1500);
+  const other = (await shelved(page))[0];
+  const target = await page.evaluate(id => window.__three.screen(id), other);
+  await drag(page, await centre(book(page, id)), target);
+  await page.mouse.up();
+  await expect.poll(() => shelved(page)).toContain(id);
+  expect((await stored(page)).cart).toEqual([]);
+  await expect.poll(() => count(page)).toBe(13);
+});
+
+test('a book dragged off a room shelf lands in the unshelved section', async ({page}) => {
+  await room(page);
+  const loose = await addLoose(page);
+  await page.waitForTimeout(1500);
+  const id = (await shelved(page))[2];
+  const from = await page.evaluate(id => window.__three.screen(id), id);
+  const [x, y] = await centre(book(page, loose));
+  await drag(page, from, [x + 60, y]);
+  await expect(page.locator('#cartbooks .gap')).toHaveCount(1);
+  await expect(page.locator('.book.ghost')).toBeVisible();
+  await expect(page.locator('#cartbar')).toContainText('Release to unshelve');
+  await page.mouse.up();
+  await expect.poll(async () => (await stored(page)).cart).toEqual([loose, id]);
+  await expect.poll(() => count(page)).toBe(11);
+  await expect(page.locator('.ghost, .gap')).toHaveCount(0);
+});
+
+test('Escape puts a carried book back, from either place', async ({page}) => {
+  await room(page);
+  const loose = await addLoose(page);
+  await page.waitForTimeout(1500);
+  const before = await shelved(page);
+  const from = await page.evaluate(id => window.__three.screen(id), before[0]);
+  for (const start of [from, await centre(book(page, loose))]) {
+    await drag(page, start, [700, 300]);
+    await page.keyboard.press('Escape');
+    await page.mouse.up();
+    await expect(page.locator('.ghost, .gap')).toHaveCount(0);
+  }
+  expect(await shelved(page)).toEqual(before);
+  expect((await stored(page)).cart).toEqual([loose]);
+  await expect.poll(() => count(page)).toBe(12);
+  await expect(page.locator('#detail')).toBeHidden();
 });
 
 test('several books can be selected and restyled together', async ({page}) => {
@@ -166,4 +234,48 @@ test('after a pinch, the finger still down does not throw the view', async ({pag
   await touch('pointermove', 12, 827);
   expect(Math.abs(await page.evaluate(() => window.__three.cam.x) - x)).toBeLessThan(.05);
   await touch('pointerup', 12, 827);
+});
+
+/* ---------- shelf placards ---------- */
+const placards = async page => (await stored(page)).cases[0].placards;
+const slotAt = (page, r, s) => page.evaluate(([r, s]) => window.__three.slot(0, r, s), [r, s]);
+const shown = page => page.evaluate(() => Math.max(...window.__three.hints().map(h => h.opacity)));
+async function label(page, r, s, text) {
+  await page.mouse.click(...await slotAt(page, r, s));
+  await page.locator('#plbox input').fill(text);
+  await page.locator('#plbox input').press('Enter');
+  await expect.poll(async () => (await placards(page)).map(p => p.text)).toContain(text);
+}
+
+test('free placard places show faintly while there is activity, then fade', async ({page}) => {
+  await room(page);
+  await page.waitForTimeout(1500);
+  await page.mouse.move(200, 120);
+  await expect.poll(() => shown(page)).toBeCloseTo(.38, 2);
+  await expect.poll(() => shown(page), {timeout: 15_000}).toBe(0);
+  await page.mouse.move(...await slotAt(page, 0, 1));
+  await expect.poll(() => shown(page)).toBe(1);
+});
+
+test('a placard can be dragged to another place, but not onto another placard', async ({page}) => {
+  await room(page);
+  await page.waitForTimeout(1500);
+  await label(page, 0, 0, 'Classics');
+  await label(page, 1, 1, 'Poetry');
+  await page.waitForTimeout(500);
+  await drag(page, await slotAt(page, 0, 0), await slotAt(page, 2, 2));
+  await expect(page.locator('.placard.ghost')).toHaveText('Classics');
+  await page.mouse.up();
+  await expect.poll(async () => (await placards(page)).find(p => p.text === 'Classics')).toMatchObject({r: 2, slot: 2});
+  await expect(page.locator('#plbox')).toBeHidden();
+  await drag(page, await slotAt(page, 2, 2), await slotAt(page, 1, 1));
+  await page.mouse.up();
+  await expect(page.locator('#msg')).toContainText('already a placard');
+  await drag(page, await slotAt(page, 2, 2), await slotAt(page, 0, 1));
+  await page.keyboard.press('Escape');
+  await page.mouse.up();
+  await expect(page.locator('.placard.ghost')).toHaveCount(0);
+  expect((await placards(page)).find(p => p.text === 'Classics')).toMatchObject({r: 2, slot: 2});
+  await page.mouse.click(...await slotAt(page, 2, 2));
+  await expect(page.locator('#plbox input')).toHaveValue('Classics');
 });

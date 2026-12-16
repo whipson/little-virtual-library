@@ -65,11 +65,14 @@ export function fitWidth(){
 }
 export function autoZoom(){
   /* the 3D room measures the shelves at full size and moves a camera instead */
-  if(app.room){app.S=1;return;}
+  app.S=app.room?1:flatZoom();
+}
+/* The scale the flat shelves open at. The 3D room draws its unshelved section at this scale too. */
+export function flatZoom(){
   var fit=fitWidth();
-  if(fit){app.S=fit;return;}
+  if(fit)return fit;
   /* a phone on its side is too short for a whole bookcase: keep books readable and let the wall scroll */
-  if(window.matchMedia(SIDEWAYS).matches){app.S=.5;return;}
+  if(window.matchMedia(SIDEWAYS).matches)return .5;
   /* what the window leaves for the wall: the top bar and hint line, room for a horizontal scrollbar, and the unshelved bar */
   var avail=window.innerHeight-document.querySelector('.bar').offsetHeight-document.querySelector('.hint').offsetHeight-16;
   var rows=state.cases.reduce(function(a,c){return Math.max(a,c.shelves.length);},3);
@@ -82,5 +85,5 @@ export function autoZoom(){
   if(app.books.length)avail-=30;
   if(state.cart.length&&!app.cartClosed)total+=SH;
   /* round down, so the tallest bookcase always fits without scrolling */
-  app.S=Math.max(.6,Math.min(1.1,Math.floor(avail/total*100+1e-6)/100));
+  return Math.max(.6,Math.min(1.1,Math.floor(avail/total*100+1e-6)/100));
 }

@@ -2,9 +2,7 @@
 #three canvas{display:block;touch-action:none;cursor:grab}
 body.three #three{display:block}
 body.three .scroller{visibility:hidden}
-body.three .book{transform:none!important;transition:none!important}
-body.three .cart{position:absolute;left:-10000px;top:0;width:560px}
-body.three .cart .books{display:flex;flex-wrap:wrap;overflow:visible;align-content:flex-start;row-gap:10px}
+body.three .wall .book{transform:none!important;transition:none!important}
 .cover-hold{position:fixed;left:-10000px;top:0;width:240px;height:240px}
 #threeui{position:fixed;left:8px;z-index:5;display:none;gap:6px}
 body.three #threeui{display:flex}

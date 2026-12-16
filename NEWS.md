@@ -2,6 +2,11 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.1.2
+
+- **The unshelved section is back in the 3D room.** Unshelved books no longer wait on a trolley beside the first bookcase: they sit in the same section below the room as on the flat shelves, which folds away the same way. Drag a book from it onto a shelf in the room, or drag one off a shelf down into it, at the spot you want.
+- **Placards work again in the 3D room.** The faint + on each free place shows while you move about and fades when you stop, and a placard can be dragged to another place, shelf or bookcase.
+
 ## v0.1.1
 
 - **Zooming in the 3D room holds its place.** The Zoom buttons and Lean in no longer jump back to mid-height, and the wheel or a pinch keeps what is under the pointer or fingers where it is.

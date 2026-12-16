@@ -14,6 +14,9 @@ import {$} from './util.js';
 
 /* ---------- drag to reshelve ---------- */
 var raf=0;
+/* The 3D room fills this in while it is showing: aim(x, y, ids) says which shelf and place is under the pointer and marks
+   it, clear() takes the mark away, and scale() is how big the unshelved section is drawn. */
+export var room={aim:null,clear:null,scale:null};
 /* how far (in units) from a shelf a drop still counts as aimed at it */
 var REACH=24;
 function within(el,x,y){var r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom;}
@@ -44,8 +47,9 @@ function hideGap(){app.gap=null;app.drag.gap.remove();}
 function updateDrop(){
   var d=app.drag;
   if(!d||!d.started)return;
-  var sec=shelfAt(d.x,d.y);
   app.unshelving=0;d.unshelve=false;
+  if(app.room){aimRoom();flushSync();return;}
+  var sec=shelfAt(d.x,d.y);
   if(!sec){d.valid=false;d.noRoom=false;showAim(null);aimUnshelved();flushSync();return;}
   var ci=+sec.dataset.c,ri=+sec.dataset.r,books=sec.querySelector('.books');
   if(!hasRoomFor(ci,ri,d.ids)){d.valid=false;d.noRoom=true;showAim(ci,ri,true);flushSync();return;}
@@ -56,6 +60,15 @@ function updateDrop(){
   showAim(ci,ri,false);showGap(ci,ri,idx);
   d.valid=true;d.c=ci;d.r=ri;d.index=idx;
   flushSync();
+}
+/* The room's shelves are not where the page's are, so the room says which one is meant. */
+function aimRoom(){
+  var d=app.drag,to=room.aim(d.x,d.y,d.ids);
+  /* over the room, a book taken off a shelf is shown by the room itself */
+  d.ghost.style.visibility=d.fromRoom&&to.over?'hidden':'';
+  if(!to.shelf){d.valid=false;d.noRoom=false;aimUnshelved();return;}
+  hideGap();
+  d.noRoom=to.shelf.full;d.valid=!to.shelf.full;d.c=to.shelf.c;d.r=to.shelf.r;d.index=to.shelf.index;
 }
 /* Away from every shelf: the books will be unshelved. Over the open panel they can be placed among the others. */
 function aimUnshelved(){
@@ -73,22 +86,32 @@ function aimUnshelved(){
 function startDrag(){
   var d=app.drag,rect=d.el.getBoundingClientRect();
   d.started=true;d.valid=false;closeEditor();
-  d.offX=d.sx-rect.left;d.offY=d.sy-rect.top;
+  /* in the room the unshelved section is scaled by itself, so its sizes on screen are not its sizes in the page */
+  var z=app.room?room.scale():1,own=d.fromRoom?1:z;
+  var w=rect.width/own,h=rect.height/own;
+  d.offX=d.fromRoom?w*z/2:d.sx-rect.left;d.offY=d.fromRoom?h*z/2:d.sy-rect.top;
   if(!app.selected[d.id])clearSelection();
   d.ids=app.selected[d.id]?selection():[d.id];
   var total=usedUnits(d.ids)*app.S;
-  var g=document.createElement('div');g.className='gap';g.style.width=total+'px';g.style.height=rect.height+'px';
+  var g=document.createElement('div');g.className='gap';g.style.width=total+'px';g.style.height=h+'px';
   var cb=$('cartbooks');if(!cb.hidden)app.cartHold=cb.offsetHeight;
-  d.gap=g;d.el.parentNode.insertBefore(g,d.el);
-  var ghost=d.el.cloneNode(true);ghost.classList.remove('pulled');ghost.classList.add('ghost');ghost.style.width=rect.width+'px';ghost.style.height=rect.height+'px';
+  d.gap=g;if(!d.fromRoom)d.el.parentNode.insertBefore(g,d.el);
+  var ghost=d.el.cloneNode(true);ghost.classList.remove('pulled');ghost.classList.add('ghost');ghost.style.width=w+'px';ghost.style.height=h+'px';
+  if(z!==1){ghost.style.scale=z;ghost.style.transformOrigin='0 0';}
   document.body.appendChild(ghost);d.ghost=ghost;
   document.body.classList.add('drag');if(!d.touch)document.body.classList.add('drag-mouse');
   if(d.ids.length>1){var tag=document.createElement('div');tag.className='badge';tag.textContent=d.ids.length;ghost.appendChild(tag);}
   ghost.classList.remove('selected');
-  d.ids.forEach(function(id){app.dragging[id]=true;});
+  /* the room's shelves stay as they are during a drag: it moves or hides the books it draws itself */
+  d.ids.forEach(function(id){if(!app.room||!locate(id))app.dragging[id]=true;});
   if(app.pulled)closeDetail();
   flushSync();
   moveGhost();tick();
+}
+/* The room picked a book up: it is dragged from here on, as one from the page would be. */
+export function liftFromRoom(id,el,x,y,touch){
+  app.drag={id:id,el:el,sx:x,sy:y,x:x,y:y,started:false,touch:touch,ready:true,timer:0,fromRoom:true};
+  startDrag();
 }
 /* translate, not left and top: the held book then moves without the page being laid out again */
 function moveGhost(){var d=app.drag;d.ghost.style.translate=(d.x-d.offX)+'px '+(d.y-d.offY)+'px';}
@@ -102,16 +125,16 @@ function tick(){
     var cr=cb.getBoundingClientRect();
     if(app.drag.x<cr.left+edge)cb.scrollLeft-=Math.ceil((cr.left+edge-app.drag.x)/6);
     else if(app.drag.x>cr.right-edge)cb.scrollLeft+=Math.ceil((app.drag.x-(cr.right-edge))/6);
-  }else if(v)scroller.scrollLeft+=v;
-  if(app.drag.y>sr.top&&app.drag.y<sr.top+40)scroller.scrollTop-=8;
-  else if(app.drag.y<sr.bottom&&app.drag.y>sr.bottom-40)scroller.scrollTop+=8;
+  }else if(v&&!app.room)scroller.scrollLeft+=v;
+  if(!app.room&&app.drag.y>sr.top&&app.drag.y<sr.top+40)scroller.scrollTop-=8;
+  else if(!app.room&&app.drag.y<sr.bottom&&app.drag.y>sr.bottom-40)scroller.scrollTop+=8;
   updateDrop();
   raf=requestAnimationFrame(tick);
 }
 export function endDrag(commit){
   var d=app.drag;cancelAnimationFrame(raf);
   document.body.classList.remove('drag','drag-mouse');
-  if(d.started)hideGap();
+  if(d.started){hideGap();if(room.clear)room.clear();}
   app.drag=null;
   if(d.timer)clearTimeout(d.timer);
   if(d.started){
