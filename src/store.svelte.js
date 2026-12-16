@@ -16,6 +16,8 @@ class App {
   /* view: zoom, the unshelved panel, and what is open or picked */
   S=$state(1);
   cartClosed=$state(false);
+  /* the 3D room is showing */
+  room=$state(false);
   pulled=$state(null);
   editing=$state(null);
   plEdit=$state(null);

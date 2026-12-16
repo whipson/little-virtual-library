@@ -22,7 +22,10 @@ function contentWidth(el){var cs=getComputedStyle(el);return el.clientWidth-pars
 export function fitDetail(){
   var panel=screen.detail&&screen.detail.element();
   if(!panel||panel.hidden)return;
-  Array.prototype.forEach.call(panel.querySelectorAll('.cover .ct,.cover .ca,.info h2'),function(el){
+  fitTitles(panel);
+}
+export function fitTitles(root){
+  Array.prototype.forEach.call(root.querySelectorAll('.cover .ct,.cover .ca,.info h2'),function(el){
     if(el.dataset.fs==null)el.dataset.fs=el.style.fontSize;
     el.style.fontSize=el.dataset.fs;
     var fs=parseFloat(getComputedStyle(el).fontSize);
@@ -61,6 +64,8 @@ export function fitWidth(){
   return Math.min(1.1,Math.floor((document.documentElement.clientWidth-12)/(widest+2*SIDE)*100)/100);
 }
 export function autoZoom(){
+  /* the 3D room measures the shelves at full size and moves a camera instead */
+  if(app.room){app.S=1;return;}
   var fit=fitWidth();
   if(fit){app.S=fit;return;}
   /* a phone on its side is too short for a whole bookcase: keep books readable and let the wall scroll */

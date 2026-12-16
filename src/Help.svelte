@@ -15,6 +15,12 @@
 <dialog id="help" bind:this={dialog} aria-labelledby="helph" onclick={surround}>
   <button type="button" class="x" id="helpclose" aria-label="Close instructions" onclick={()=>dialog.close()}>✕</button>
   <h2 id="helph">How to use</h2>
+  <h3>The room</h3>
+  <ul>
+    <li>The library opens as a room in 3D. To go back to flat shelves, open the &#9776; menu and choose Flat shelves; 3D room returns. Each device remembers its own choice.</li>
+    <li>Lean in brings you close to the books; ◀ and ▶ walk from bookcase to bookcase.</li>
+    <li class="touch-only">Swipe and let go to glide along the room; tap to stop.</li>
+  </ul>
   <h3>Books</h3>
   <ul>
     <li class="mouse-only">Click a book to pull it out. To look closer, use the Zoom buttons, or hold Ctrl and scroll (on a trackpad, pinch).</li>

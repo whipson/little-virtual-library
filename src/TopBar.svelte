@@ -1,6 +1,7 @@
 <script>
   import {flushSync} from 'svelte';
   import {prepareAccount, signIn, signOut} from './account.js';
+  import {canRoom, toggleRoom} from './room.js';
   import {downloadBackup, disarmRestore, restoreFile, restorePending} from './backup.js';
   import {addBookcase} from './bookcases.js';
   import {importFile} from './importing.js';
@@ -107,6 +108,7 @@
       </select>
       <button id="addcase" disabled={!app.books.length} onclick={addBookcase}>Add bookcase</button>
       <span class="lbl">View</span>
+      {#if canRoom()}<button id="roombtn" onclick={toggleRoom}>{app.room?'Flat shelves':'3D room'}</button>{/if}
       <select id="overlayselect" aria-label="Gradient overlay" title="Colour every book along a gradient" disabled={!app.books.length} value={app.overlay||''} onchange={overlaid}>
         <option value="">No gradient overlay</option>
         {#each OVERLAY_KEYS as key}<option value={key}>Gradient by {OVERLAYS[key].name.toLowerCase()}</option>{/each}

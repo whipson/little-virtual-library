@@ -51,6 +51,8 @@ header.bar
         "Add bookcase"
       span.lbl
         "View"
+      button id="roombtn"
+        "3D room"
       select id="overlayselect" title="Colour every book along a gradient" aria-label="Gradient overlay" disabled value=""
         option
           "No gradient overlay"

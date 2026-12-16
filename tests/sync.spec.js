@@ -1,7 +1,7 @@
 /* Syncing between devices, against a stand-in for Firebase (see playwright.config.js). Each browser
    context is a device; the real database and its rules are not covered here. */
 import {test as base, expect} from '@playwright/test';
-import {KEYS, arrange, importCSV, menu} from './helpers.js';
+import {KEYS, arrange, flatShelves, importCSV, menu} from './helpers.js';
 import {csv, records} from './fixtures.js';
 
 const SITE = 'http://localhost:4174';
@@ -25,6 +25,7 @@ const test = base.extend({
         return route.fulfill({json: {rev: seen + 1}});
       });
       const page = await context.newPage();
+      await flatShelves(page);
       page.on('pageerror', e => errors.push(e.message));
       await page.goto('/');
       return page;
@@ -182,6 +183,7 @@ test('a tab left behind by another tab sends nothing', async ({device, cloud}) =
   await signIn(first);
   await expect.poll(() => cloud.writes).toBe(1);
   const second = await first.context().newPage();
+  await flatShelves(second);
   await second.goto('/');
   await arrange(second, 'title');
   await expect.poll(() => cloud.docs.u1.rev, {timeout: 10000}).toBe(2);

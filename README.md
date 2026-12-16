@@ -6,6 +6,10 @@ Use it at <https://whipson.github.io/little-virtual-library/>. What changed in e
 
 > **Sign-in is not available.** The ☰ menu has a "Sign in with Google" button, but syncing between devices works only for the app's owner: the database accepts one account. Everyone else uses the app signed out. Your library is kept in your own browser, so use **Back up** and **Restore** to keep a copy or move it to another device.
 
+## The room
+
+The library opens as a 3D room you move along rather than explore freely. Swipe, drag or scroll sideways to walk; a touch swipe glides on and a tap stops it. **Lean in**, pinch or scroll to come close; **◀ ▶** step between bookcases. Choose **Flat shelves** under View in the ☰ menu for the two-dimensional shelves, which also stand in on devices without WebGL 2.
+
 ## Getting your books in
 
 Choose **Add book** to enter one by hand, or **Import CSV** from the ☰ menu. Required CSV columns: `Title`, `Spine Title`, `Author`,
@@ -93,6 +97,7 @@ Web fonts are blocked and font sizes are left out of the snapshots. Phone layout
 | `books.js`, `layout.js`, `sorting.js` | CSV reading, shelf layout and saving |
 | `designs.js`, `look.js`, `spine.js`, `cover.js`, `editions.js`, `materials.js` | how books and bookcases look; `editions.js` draws the cloth patterns |
 | `render.js`, `fit.js`, `shelved.js`, `walk.js` | redrawing after a change, fitting text, and moving around |
+| `room.js`, `three/` | the 3D room: it reads the shelves the page has laid out (kept hidden) and paints them in three.js |
 | other files | one feature each: dragging, book details, bookcase settings, placards, backup and so on |
 
 The order of the lists in `designs.js` decides each book's dealt design, so add to the end of a list rather than reordering. A new design choice is a new key in `PARTS`: saved libraries without it keep working, because `layout.js` only reads the keys it knows and `look.js` falls back to the dealt design.

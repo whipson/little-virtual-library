@@ -1,6 +1,6 @@
 /* What is saved, and what must keep loading: browser storage, CSV import, backups and old layouts. */
 import {readFile} from 'node:fs/promises';
-import {test, expect, open, library, importCSV, stored, book, shelf, menu, outline, KEYS} from './helpers.js';
+import {test, expect, open, library, importCSV, stored, book, shelf, menu, outline, flatShelves, KEYS} from './helpers.js';
 import {csv, records, idOf} from './fixtures.js';
 
 const rows = records();
@@ -125,6 +125,7 @@ test('backing up then restoring gives the same library', async ({page, browser})
   const file = await backUp(page);
   expect(file).toMatchObject({app: 'virtual-library', format: 1, csv: csv(), added: [], cartClosed: false});
   const fresh = await (await browser.newContext()).newPage();
+  await flatShelves(fresh);
   await open(fresh);
   await chooseBackup(fresh, file);
   await expect(fresh.locator('#count')).toHaveText('60 books');

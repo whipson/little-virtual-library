@@ -3,6 +3,8 @@ import {fitWidth, render} from './render.js';
 import {app} from './store.svelte.js';
 
 /* ---------- walking ---------- */
+/* the 3D room, when it is on, does the walking itself */
+export var three={go:null,walk:null,zoom:null};
 function caseEls(){return wall.querySelectorAll('.case');}
 export function updateBays(){
   var sr=scroller.getBoundingClientRect(),mid=sr.left+sr.width/2,idx=0,best=1e9;
@@ -10,11 +12,12 @@ export function updateBays(){
   app.bay=idx;
 }
 export function goBay(i){
+  if(three.go&&three.go(i))return;
   var el=caseEls()[i];if(!el)return;
   var r=el.getBoundingClientRect(),sr=scroller.getBoundingClientRect();
   scroller.scrollBy({left:r.left+r.width/2-(sr.left+sr.width/2),behavior:'smooth'});
 }
-export function walk(dir){scroller.scrollBy({left:dir*Math.max(200,scroller.clientWidth*.7),behavior:'smooth'});}
+export function walk(dir){if(three.walk&&three.walk(dir))return;scroller.scrollBy({left:dir*Math.max(200,scroller.clientWidth*.7),behavior:'smooth'});}
 export function zoomLimits(ns){
   /* a phone can zoom back out as far as one whole bookcase */
   var least=Math.min(.6,fitWidth()||.6);
@@ -28,7 +31,7 @@ function setZoom(ns){
   scroller.scrollLeft=frac*wall.offsetWidth-scroller.clientWidth/2;updateBays();
 }
 
-export function zoomBy(step){setZoom(app.S+step);}
+export function zoomBy(step){if(three.zoom&&three.zoom(step))return;setZoom(app.S+step);}
 /* Zoom by a pinch: what was under (x, y) stays there. Heights are measured from the floor. */
 export function zoomAt(ns,x,y){
   ns=tidy(ns);if(ns===app.S)return;

@@ -1,0 +1,15 @@
+#three{position:fixed;display:none;touch-action:none;z-index:0}
+#three canvas{display:block;touch-action:none;cursor:grab}
+body.three #three{display:block}
+body.three .scroller{visibility:hidden}
+body.three .book{transform:none!important;transition:none!important}
+body.three .cart{position:absolute;left:-10000px;top:0;width:560px}
+body.three .cart .books{display:flex;flex-wrap:wrap;overflow:visible;align-content:flex-start;row-gap:10px}
+.cover-hold{position:fixed;left:-10000px;top:0;width:240px;height:240px}
+#threeui{position:fixed;left:8px;z-index:5;display:none;gap:6px}
+body.three #threeui{display:flex}
+body.three:has(#detail:not([hidden])) #threeui{display:none}
+#plbox{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:90;background:var(--panel);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:calc(100vw - 40px)}
+#plbox[hidden]{display:none}
+#plbox input{font-size:16px}
+body.idle #threeui{opacity:0;pointer-events:none;transition:opacity 1.6s}

@@ -19,6 +19,7 @@ import OverlayBar from './OverlayBar.svelte';
 import {setupPinch} from './pinch.js';
 import {setupPlacards} from './placards.js';
 import {autoZoom, render} from './render.js';
+import {setupRoom} from './room.js';
 import {screen} from './screen.js';
 import Search from './Search.svelte';
 import SelectionPanel from './SelectionPanel.svelte';
@@ -79,3 +80,4 @@ function start(){
   if(document.fonts){document.fonts.ready.then(redraw);document.fonts.addEventListener('loadingdone',function(){if(!app.drag&&!app.plDrag)redraw();});}
 }
 start();
+setupRoom();

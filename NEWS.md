@@ -2,6 +2,14 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.1.0
+
+- **A library room in 3D.** The shelves now stand in a room: bookcases with depth, a floor and a wall, and a camera that walks along them. A book you choose slides out and turns to show its cover.
+- **Lean in** (or pinch) to come close to the spines; **◀ ▶**, the bookcase numbers and Search walk you there.
+- On a touch screen a swipe **glides** on and slows, and a tap stops it.
+- **Flat shelves** are still there: ☰ menu, under View. Each device remembers which it last used, and a device that cannot draw 3D stays flat.
+- Your library, backups and sync are unchanged.
+
 ## v0.0.38
 
 - **A closer default zoom** on desktop: the opening zoom now fills the window height with the tallest bookcase, instead of leaving about a hundred pixels of empty floor below it (for example 100% rather than 90% in a 900 pixel tall window). It still rounds down, so the whole bookcase fits without scrolling. Phones are unchanged

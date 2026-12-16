@@ -6,6 +6,7 @@ export const test = base.extend({
   page: async ({page}, use) => {
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
+    await flatShelves(page);
     await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
     /* no test talks to the real sign-in service */
     await page.context().route(/(identitytoolkit|securetoken|www)\.googleapis\.com|apis\.google\.com|firebaseapp\.com/, r => r.abort());
@@ -14,6 +15,11 @@ export const test = base.extend({
   }
 });
 export {expect};
+
+/* These tests read the flat shelves; three.spec.js covers the 3D room. Set on every load, as storage gets cleared. */
+export const flatShelves = page => page.addInitScript(() => {
+  if (!localStorage.getItem('virtual-library-view')) localStorage.setItem('virtual-library-view', 'flat');
+});
 
 export const KEYS = {layout: 'virtual-library-v3', old: 'virtual-library-v2', csv: 'virtual-library-csv', added: 'virtual-library-added', cart: 'virtual-library-cart-closed'};
 
