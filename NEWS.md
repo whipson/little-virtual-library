@@ -2,6 +2,12 @@
 
 What changed in each release of Virtual Library, newest first. The README covers how to use it.
 
+## v0.1.1
+
+- **Zooming in the 3D room holds its place.** The Zoom buttons and Lean in no longer jump back to mid-height, and the wheel or a pinch keeps what is under the pointer or fingers where it is.
+- Lifting one finger after a pinch no longer throws the view sideways.
+- On a phone, dragging a book no longer highlights text or the whole screen. Text outside the boxes you type in can no longer be selected on a touch screen.
+
 ## v0.1.0
 
 - **A library room in 3D.** The shelves now stand in a room: bookcases with depth, a floor and a wall, and a camera that walks along them. A book you choose slides out and turns to show its cover.

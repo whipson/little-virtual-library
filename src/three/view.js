@@ -223,12 +223,30 @@ function left(){return cartBox?cartBox.x*U+1:(cases[0]?(cases[0].x+cases[0].w/2)
 function right(){const c=cases[cases.length-1];return c?(c.x+c.w/2)*U:0;}
 function clamp(){
   cam.lean=Math.max(0,Math.min(1,cam.lean));
-  cam.x=Math.max(left(),Math.min(Math.max(left(),right()),cam.x));
+  /* leaning in gives room to either side of the end bookcases, as it does above and below */
+  const aside=c=>c?c.w*U/2*cam.lean:0,lo=left()-aside(cartBox?null:cases[0]),hi=Math.max(left(),right())+aside(cases[cases.length-1]);
+  cam.x=Math.max(lo,Math.min(hi,cam.x));
   const spare=tall/2*cam.lean+.3;
   cam.y=Math.max(tall/2-spare,Math.min(tall/2+spare,cam.y));
 }
 function goCase(i){const c=cases[Math.max(0,Math.min(cases.length-1,i))];if(c){cam.x=(c.x+c.w/2)*U;cam.y=tall/2;cam.lean=0;closeDetail();}}
 function nearest(){let best=0;cases.forEach((c,i)=>{if(Math.abs((c.x+c.w/2)*U-cam.x)<Math.abs((cases[best].x+cases[best].w/2)*U-cam.x))best=i;});return best;}
+
+/* where the camera stands for a given view */
+function aimCamera(v){
+  const far=farDistance();v.dist=far+(Math.min(far,5.2+DEPTH/2)-far)*v.lean;
+  camera.position.set(v.x,v.y+.35*(1-v.lean*.5),v.dist);camera.lookAt(v.x,v.y,0);camera.updateMatrixWorld();
+}
+/* Lean in or out with whatever is at (x, y) on the screen staying there, the middle of the view if not said. Two
+   fingers that have travelled give where they were too, and what was under them follows. */
+function leanBy(by,x,y,wasX=x,wasY=y){
+  if(x===undefined){const r=host.getBoundingClientRect();x=wasX=r.left+r.width/2;y=wasY=r.top+r.height/2;}
+  aimCamera(at);const was=onFront(wasX,wasY);
+  cam.lean=Math.max(0,Math.min(1,cam.lean+by));
+  aimCamera({x:cam.x,y:cam.y,lean:cam.lean});const now=onFront(x,y);
+  if(was&&now){cam.x+=was.v.x-now.v.x;cam.y+=was.v.y-now.v.y;}
+  clamp();aimCamera(at);dirty=true;
+}
 
 function layoutHost(){
   const r=document.querySelector('main').getBoundingClientRect();
@@ -262,7 +280,8 @@ function onFront(x,y,z=DEPTH/2-.04){
   aim(x,y);const p=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,0,1),-z),new THREE.Vector3());
   return p?{x:p.x/U,y:(size.h-p.y)/U,v:p}:null;
 }
-let press=null,pinch=0,drag=null;
+let press=null,pinch=0,mid=null,drag=null;
+const middle=(a,b)=>({x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2});
 /* momentum: a swipe let go of while still moving carries on and slows, as scrolling does on a phone */
 let glide=null,trail=[];
 const FRICTION=2.2,WINDOW=100,STILL=70;
@@ -283,7 +302,7 @@ function coast(dt){
 function down(e){
   if(e.button>0)return;
   renderer.domElement.setPointerCapture?.(e.pointerId);pointers.set(e.pointerId,e);
-  if(pointers.size===2){if(press){clearTimeout(press.timer);press.moved=true;press.pinched=true;}trail=[];const [a,b]=[...pointers.values()];pinch=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);return;}
+  if(pointers.size===2){if(press){clearTimeout(press.timer);press.moved=true;press.pinched=true;}trail=[];const [a,b]=[...pointers.values()];pinch=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);mid=middle(a,b);return;}
   const caught=!!glide&&Math.hypot(glide.vx,glide.vy)>.8;glide=null;trail=[];
   const mesh=pickBook(e.clientX,e.clientY);
   press={caught,t:e.timeStamp,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,mesh,moved:false,touch:e.pointerType==='touch',timer:0,range:e.shiftKey,toggle:e.ctrlKey||e.metaKey};
@@ -292,7 +311,11 @@ function down(e){
 function move(e){
   if(!pointers.has(e.pointerId)){if(e.pointerType==='mouse')host.style.cursor=pickBook(e.clientX,e.clientY)?'pointer':'grab';return;}
   pointers.set(e.pointerId,e);
-  if(pointers.size===2){const [a,b]=[...pointers.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);cam.lean+=(d-pinch)/250;pinch=d;clamp();return;}
+  if(pointers.size===2){
+    const [a,b]=[...pointers.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),m=middle(a,b);
+    leanBy((d-pinch)/250,m.x,m.y,mid.x,mid.y);pinch=d;mid=m;
+    Object.assign(at,cam);return;
+  }
   if(!press)return;
   if(drag){drag.x=e.clientX;drag.y=e.clientY;carry();return;}
   if(Math.hypot(e.clientX-press.x,e.clientY-press.y)>(press.touch?9:5)&&!press.moved){
@@ -309,7 +332,11 @@ function move(e){
 }
 function up(e){
   if(!pointers.delete(e.pointerId))return;
-  if(pointers.size)return;
+  if(pointers.size){
+    /* a pinch is over: the finger still down drags on from where it is, not from where the first one began */
+    if(press&&pointers.size===1){const [f]=[...pointers.values()];press.lx=f.clientX;press.ly=f.clientY;press.mesh=null;}
+    return;
+  }
   const p=press;press=null;if(!p)return;
   clearTimeout(p.timer);
   if(drag){drop(e.type==='pointerup');return;}
@@ -402,8 +429,7 @@ function frame(now){
   }
   if(glide){coast(dt);moving=true;}
   for(const key of ['x','y','lean'])if(Math.abs(cam[key]-at[key])>.0004){at[key]+=(cam[key]-at[key])*k;moving=true;}
-  const far=farDistance();at.dist=far+(Math.min(far,5.2+DEPTH/2)-far)*at.lean;
-  camera.position.set(at.x,at.y+.35*(1-at.lean*.5),at.dist);camera.lookAt(at.x,at.y,0);camera.updateMatrixWorld();
+  aimCamera(at);
   sharpness(TOUCH&&(!!glide||!!press?.moved));
   if(sharp.changed){sharp.changed=false;moving=true;}
   if(app.bay!==nearest())app.bay=nearest();
@@ -481,17 +507,18 @@ export function setupThree(){
   el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('wheel',e=>{
     e.preventDefault();
-    if(e.ctrlKey)cam.lean-=e.deltaY*.01;
+    /* a wheel notch is a big number and a trackpad pinch a stream of small ones: no single event leaps */
+    if(e.ctrlKey)leanBy(Math.max(-.15,Math.min(.15,-e.deltaY*.01)),e.clientX,e.clientY);
     else if(Math.abs(e.deltaX)>Math.abs(e.deltaY))cam.x+=e.deltaX*.012;
     else if(e.shiftKey)cam.x+=e.deltaY*.012;
-    else cam.lean-=e.deltaY*.0015;
+    else leanBy(-e.deltaY*.0015,e.clientX,e.clientY);
     clamp();
   },{passive:false});
   $('tleft').onclick=()=>goCase(nearest()-1);
   $('tright').onclick=()=>goCase(nearest()+1);
-  $('tlean').onclick=()=>{cam.lean=cam.lean>.3?0:.75;cam.y=tall/2;clamp();};
+  $('tlean').onclick=()=>leanBy((cam.lean>.3?0:.75)-cam.lean);
   three.go=i=>{if(!active)return false;goCase(i);return true;};
-  three.zoom=step=>{if(!active)return false;cam.lean+=Math.sign(step)*.25;cam.y=tall/2;clamp();return true;};
+  three.zoom=step=>{if(!active)return false;leanBy(Math.sign(step)*.25);return true;};
   three.walk=d=>{if(!active)return false;goCase(nearest()+d);return true;};
 
   new MutationObserver(later).observe($('wall'),{subtree:true,childList:true,attributes:true,characterData:true});

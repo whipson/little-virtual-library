@@ -120,3 +120,50 @@ test.describe('offline', () => {
     await expect(page.locator('body')).toHaveClass(/three/);
   });
 });
+
+/* where a book's spine is on screen once the camera has come to rest */
+const rested = async (page, id) => { await page.waitForTimeout(1500); return page.evaluate(id => window.__three.screen(id), id); };
+/* the leftmost book on the highest shelf of the first bookcase */
+const high = page => page.evaluate(() => [...window.__three.books.keys()][0]);
+
+test('zooming with the wheel keeps what is under the pointer there', async ({page}) => {
+  await room(page, records(60));
+  const id = await high(page), was = await rested(page, id);
+  await page.mouse.move(...was);
+  for (let i = 0; i < 3; i++) await page.mouse.wheel(0, -100);
+  const now = await rested(page, id);
+  expect(await page.evaluate(() => window.__three.cam.lean)).toBeGreaterThan(.3);
+  expect(Math.abs(now[0] - was[0])).toBeLessThan(6);
+  expect(Math.abs(now[1] - was[1])).toBeLessThan(6);
+});
+
+test('the Zoom buttons keep the height being looked at', async ({page}) => {
+  await room(page, records(60));
+  await page.locator('#zin').click();
+  await page.locator('#zin').click();
+  await page.evaluate(() => { window.__three.cam.y += 1; });
+  const y = await page.evaluate(() => window.__three.cam.y);
+  await page.locator('#zin').click();
+  expect(await page.evaluate(() => window.__three.cam.y)).toBeCloseTo(y, 1);
+});
+
+test('after a pinch, the finger still down does not throw the view', async ({page}) => {
+  await room(page, records(200));
+  await page.locator('#tright').click();
+  await page.locator('#tlean').click();
+  await page.waitForTimeout(1500);
+  const touch = (type, pointerId, clientX) => page.evaluate(([type, pointerId, clientX]) => {
+    const c = document.querySelector('#three canvas');
+    c.setPointerCapture = () => {};
+    c.dispatchEvent(new PointerEvent(type, {pointerId, pointerType: 'touch', clientX, clientY: 450, button: 0, bubbles: true}));
+  }, [type, pointerId, clientX]);
+  await touch('pointerdown', 11, 600);
+  await touch('pointerdown', 12, 800);
+  await touch('pointermove', 11, 575);
+  await touch('pointermove', 12, 825);
+  await touch('pointerup', 11, 575);
+  const x = await page.evaluate(() => window.__three.cam.x);
+  await touch('pointermove', 12, 827);
+  expect(Math.abs(await page.evaluate(() => window.__three.cam.x) - x)).toBeLessThan(.05);
+  await touch('pointerup', 12, 827);
+});

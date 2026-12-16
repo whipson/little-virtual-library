@@ -109,3 +109,14 @@ test.describe('on its side', () => {
     }).toBe(true);
   });
 });
+
+test.describe('text selection by touch', () => {
+  test.use({viewport: {width: 390, height: 750}, hasTouch: true, isMobile: true});
+  test('nothing on the page can be selected except what is typed into', async ({page}) => {
+    await library(page);
+    const select = sel => page.locator(sel).first().evaluate(el => getComputedStyle(el).userSelect);
+    for (const sel of ['body', 'header', '#wall .book']) expect(await select(sel)).toBe('none');
+    await page.locator('#addbook').click();
+    expect(await select('#adder input')).toBe('text');
+  });
+});
