@@ -15,7 +15,7 @@ The library opens as a 3D room you move along rather than explore freely. Swipe,
 Choose **Add book** to enter one by hand, or **Import CSV** from the ☰ menu. Required CSV columns: `Title`, `Spine Title`, `Author`,
 `Publication Year`, `Page Count`, `Date Read`, `Star Rating`. `Book Id` is optional but recommended.
 
-- `Spine Title` goes on spines and covers; `Title` shows in the book details.
+- `Spine Title` goes on spines and covers; `Title` shows in the book details. A book with no `Spine Title` uses its title up to the colon.
 - Half-star ratings are supported, negative years show as BCE, and a blank page count gets the median width.
 - **Edit details**, in a book's panel, changes what Add book asks for. Your changes are kept over the CSV's values when you import again.
 - **Add book** needs a title and author; the other fields are optional. If a later CSV has the same title and author, the CSV's version replaces the hand-added one.

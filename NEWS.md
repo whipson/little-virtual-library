@@ -5,6 +5,7 @@ What changed in each release of Virtual Library, newest first. The README covers
 ## v0.1.3
 
 - **The app opens straight into the 3D room.** The flat shelves no longer show for a moment while the room loads. If it cannot start, or takes more than eight seconds, the flat shelves appear as before.
+- **Spine titles for books you add.** Add book and Edit details have a **Spine title** box for what goes on the spine and cover. Left empty, it is the title up to the colon, so subtitles stay off. The details panel keeps the whole title.
 
 ## v0.1.2
 

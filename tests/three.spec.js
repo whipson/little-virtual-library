@@ -96,9 +96,9 @@ test('clicking a book takes it out, and putting it away returns it', async ({pag
 /* add a book by hand: it goes to the unshelved section */
 async function addLoose(page, title = 'A New Arrival') {
   await page.locator('#addbook').click();
-  await page.locator('#adder input').first().fill(title);
-  await page.locator('#adder input').nth(1).fill('Someone');
-  await page.locator('#adder input').nth(1).press('Enter');
+  await page.locator('#a-title').fill(title);
+  await page.locator('#a-author').fill('Someone');
+  await page.locator('#a-author').press('Enter');
   await expect(page.locator('#detail')).toContainText(title);
   await page.keyboard.press('Escape');
   await expect(page.locator('#detail')).toBeHidden();

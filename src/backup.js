@@ -26,7 +26,7 @@ export function readBackup(text){
   if(!Array.isArray(d.added))bad();
   var mine=d.added.map(function(o){
     if(!o||typeof o.Title!=='string'||typeof o.Author!=='string'||!o.Title||!o.Author)bad();
-    var c={};['Title','Author','Publication Year','Page Count','Date Read','Star Rating'].forEach(function(k){c[k]=o[k]==null?'':String(o[k]);});
+    var c={};['Title','Spine Title','Author','Publication Year','Page Count','Date Read','Star Rating'].forEach(function(k){c[k]=o[k]==null?'':String(o[k]);});
     return c;
   });
   if(!rows.length&&!mine.length)bad();

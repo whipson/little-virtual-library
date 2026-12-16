@@ -69,3 +69,43 @@ test('a hand-added book can be edited and then removed', async ({page}) => {
   expect(saved.edits).toBeUndefined();
   expect(await stored(page, 'virtual-library-added')).toEqual([]);
 });
+
+test('a new title drops its subtitle on the spine but not in the details', async ({page}) => {
+  await library(page, rows);
+  await openEdit(page);
+  await page.locator('#a-title').fill('Salt at 3:10: A History');
+  await save(page);
+  await expect(page.locator('#detail h2')).toHaveText('Salt at 3:10: A History');
+  await expect(book(page, id)).toContainText('Salt at 3:10', {ignoreCase: true});
+  await expect(book(page, id)).not.toContainText('History', {ignoreCase: true});
+});
+
+test('a spine title can be given, and emptying it goes back to the title up to the colon', async ({page}) => {
+  await library(page, rows);
+  await openEdit(page);
+  await page.locator('#a-title').fill('Salt: A History');
+  await expect(page.locator('#a-spine')).toHaveValue('');
+  await expect(page.locator('#a-spine')).toHaveAttribute('placeholder', 'Salt');
+  await page.locator('#a-spine').fill('Salt: A History');
+  await save(page);
+  await expect(book(page, id)).toContainText('History', {ignoreCase: true});
+  await page.reload();
+  await expect(book(page, id)).toContainText('History', {ignoreCase: true});
+  await openEdit(page);
+  await expect(page.locator('#a-spine')).toHaveValue('Salt: A History');
+  await page.locator('#a-spine').fill('');
+  await save(page);
+  await expect(book(page, id)).not.toContainText('History', {ignoreCase: true});
+});
+
+test('a book added with a subtitle keeps it off the spine, through a reload', async ({page}) => {
+  await library(page, rows);
+  await page.locator('#addbook').click();
+  await page.locator('#a-title').fill('Braiding: Notes on Bread');
+  await page.locator('#a-author').fill('A. Writer');
+  await page.locator('#addform button[type="submit"]').click();
+  await expect(page.locator('#detail h2')).toHaveText('Braiding: Notes on Bread');
+  await page.reload();
+  const spine = page.locator('#wall ~ * .book, .book').filter({hasText: 'Braiding'}).first();
+  await expect(spine).not.toContainText('Notes on Bread', {ignoreCase: true});
+});

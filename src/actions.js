@@ -108,7 +108,7 @@ export function removeBook(id){
 export function fieldValue(field,v){
   v=String(v==null?'':v).replace(/\s+/g,' ').trim();
   if(field==='Date Read')return v.replace(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/,function(m,y,mo,d){return y+'-'+mo.padStart(2,'0')+'-'+d.padStart(2,'0');});
-  if(field==='Title'||field==='Author')return v;
+  if(field==='Title'||field==='Spine Title'||field==='Author')return v;
   var n=parseFloat(v);
   return !isFinite(n)||(n===0&&field!=='Publication Year')?'':String(n);
 }
@@ -120,7 +120,8 @@ export function editBook(id,o){
   var edit={};
   FIELDS.forEach(function(f){
     var v=fieldValue(f,o[f]);
-    var was=fieldValue(f,b.rec[f]);
+    /* the record's spine title belongs to its own title: a new title starts without one */
+    var was=f==='Spine Title'&&edit.Title!==undefined?'':fieldValue(f,b.rec[f]);
     /* a date written some other way cannot be shown in the form, so leaving the box empty keeps it */
     if(v===was||(f==='Date Read'&&!v&&was&&!/^\d{4}-\d{2}-\d{2}$/.test(was)))return;
     /* write dates the way the CSV does */

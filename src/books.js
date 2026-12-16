@@ -25,9 +25,11 @@ export function readRecords(text){
   if(!rows.length)throw new Error('The file has no books.');
   return rows.map(function(r){var o={};head.forEach(function(h,i){o[h]=(r[i]||'').trim();});return o;});
 }
+/* for a book with no Spine Title of its own: the title without its subtitle. The space keeps times and names such as 3:10 whole */
+export function shortTitle(t){return t.split(/\s*:\s/)[0]||t;}
 export function titleKey(o){return norm(o.Title)+'|'+norm(o.Author);}
 /* The details that can be edited: the ones the Add book form asks for. */
-export var FIELDS=['Title','Author','Publication Year','Page Count','Date Read','Star Rating'];
+export var FIELDS=['Title','Spine Title','Author','Publication Year','Page Count','Date Read','Star Rating'];
 /* The CSV rows, then any hand-added book the CSV does not have yet.
    Edits are laid over each record. A book keeps the id and key of the record as it came, so it stays where it is, looking as it did. */
 export function buildBooks(csv){
@@ -49,7 +51,7 @@ export function buildBooks(csv){
     var r=rng(hash(key+'size'));
     return {
       id:id, key:key, added:i>=csv.length, rec:rec,
-      title:o.Title, spine:(edit&&edit.Title?'':o['Spine Title'])||o.Title, author:o.Author,
+      title:o.Title, spine:(edit&&edit.Title&&edit['Spine Title']===undefined?'':o['Spine Title'])||shortTitle(o.Title), author:o.Author,
       pub:num(o['Publication Year']), pages:pages, sizePages:pages||median,
       read:o['Date Read'], rating:num(o['Star Rating']),
       w:Math.round((11+(pages||median)*.052)*2)/2,
